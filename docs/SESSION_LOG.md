@@ -12,7 +12,7 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## Active work
 
-- Expo 54 to 58 upgrade on `upgrade/expo-58`. Plan: `docs/work/expo-58.md`. SDK 57 checks passed and the iOS 18.6 simulator launched. SDK 58 is next.
+- Expo 54 to 58 upgrade on `upgrade/expo-58`. Handoff: `docs/work/expo-58.md`. SDK 58 is committed. Independent Tester verification is next.
 
 ## Next
 
@@ -35,5 +35,5 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## Known broken
 
-- Local Xcode 27 builds close on iOS 27: UIScene life cycle is required. Test on iOS 18.6 or 26.5.
+- SDK 58 launched on the iOS 27.3 simulator in Developer smoke. Independent Tester confirmation is still pending.
 - Both Maestro flows look for the text "Relax", which is no longer on the home screen.

@@ -4,7 +4,7 @@ import {
   soundscapeEnvironmentCard,
 } from "@/components/settingsScreenTokens";
 import { useTheme } from "@/components/Theme";
-import { Image } from "expo-image";
+import { Image, type ImageProps } from "expo-image";
 import React, { useId, useMemo } from "react";
 import {
   ImageSourcePropType,
@@ -197,7 +197,7 @@ export function EnvironmentImageCard({
           <>
             {imageSource ? (
               <Image
-                source={imageSource}
+                source={imageSource as ImageProps["source"]}
                 style={styles.image}
                 contentFit="cover"
                 contentPosition="center"

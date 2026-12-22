@@ -98,7 +98,7 @@ export function useGlobalPresence({
       if (status === "background") socket.stop();
       else socket.start();
     };
-    sync(AppState.currentState);
+    sync((AppState.currentState ?? "active") as AppStateStatus);
     const subscription = AppState.addEventListener("change", sync);
 
     return () => {

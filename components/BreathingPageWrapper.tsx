@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Dimensions, ScrollView, StyleSheet, View } from 'react-native';
+import { Dimensions, ScrollView, type ScrollViewInstance, StyleSheet, View } from 'react-native';
 import { useTheme } from './Theme';
 
 interface BreathingPageWrapperProps {
@@ -14,7 +14,7 @@ export default function BreathingPageWrapper({
   onPageChange 
 }: BreathingPageWrapperProps) {
   const { tokens } = useTheme();
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
   const [currentPage, setCurrentPage] = useState(initialPage);
   const screenWidth = Dimensions.get('window').width;
 

@@ -22,6 +22,7 @@ import {
   Platform,
   Pressable,
   ScrollView,
+  type ScrollViewInstance,
   StyleSheet,
   View,
 } from "react-native";
@@ -65,7 +66,7 @@ export default function Index() {
     closeAllSheets,
   } = useBreathingSheets();
   const { backgroundImage } = useAppSettings();
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
   const [currentPageIndex, setCurrentPageIndex] = useState(1); // Start at Relax
 
   // Android has no ScrollView contentOffset; iOS uses contentOffset on the ScrollView below.

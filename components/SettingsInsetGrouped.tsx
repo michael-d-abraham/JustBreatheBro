@@ -232,7 +232,7 @@ function CloseButton({
       hitSlop={8}
       style={[styles.closeButton, style]}
     >
-      <Ionicons name="close" size={CLOSE_ICON_SIZE} color={color} />
+      <Ionicons name="close" size={CLOSE_ICON_SIZE} color={color as string} />
     </Pressable>
   );
 }
@@ -248,7 +248,7 @@ function BackButton({
 }) {
   return (
     <Pressable onPress={onPress} hitSlop={8} style={styles.backButton}>
-      <Ionicons name="chevron-back" size={20} color={color} />
+      <Ionicons name="chevron-back" size={20} color={color as string} />
       <Text style={[styles.backText, { color }]}>{label}</Text>
     </Pressable>
   );
