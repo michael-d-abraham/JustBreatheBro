@@ -18,6 +18,10 @@ The Overseer is a chat with Michael. The other three are subagents it launches a
 returns one report. It cannot ask Michael questions. Separate chats share only repo files and what is
 pasted into them.
 
+**New work goes to the Overseer.** A subagent's chat opens inside its Overseer chat and looks like any other,
+but the Overseer does not see what is said there. If Michael gives a subagent new work, or an approval meant
+for the Overseer, it says which role it is and sends him back to the Overseer chat.
+
 ## Choose the shortest safe path
 
 | Work | Path |
