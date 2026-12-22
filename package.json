@@ -13,6 +13,7 @@
     "test:watch": "jest --watch",
     "typecheck": "tsc --noEmit",
     "check": "npm run lint && npm run typecheck && npm test",
+    "postinstall": "node scripts/patchExpoCliDeviceHub.js",
     "generate:world-map": "node scripts/generateDottedWorldMap.mjs",
     "session:ios": "expo start --dev-client",
     "e2e:ios": "maestro test .maestro/flows",
