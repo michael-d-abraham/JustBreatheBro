@@ -19,6 +19,8 @@ Add one line per decision: date, choice, reason. Do not reopen one without new i
 | 2026-10 | Did not adopt `react-native-simple-worldmap` | 864 KB, a touch handler per country, fixed colors, unknown projection |
 | 2026-11 | Profile menu hidden until its screen is ready | Unfinished |
 | 2026-12 | `AGENTS.md` is the only always-loaded file; `.cursorrules` was merged into it | Less repeated context, one owner per fact |
+| 2026-12 | Agent roles are one Overseer skill plus three project subagents, not a Cursor Project | Projects run in the cloud, the simulator is on Michael's Mac, and their shared context would be a second knowledge base |
+| 2026-12 | Storybook approved as a development-only dependency | For prototyping; it must stay out of release builds |
 
 ## Released versions
 
@@ -46,6 +48,19 @@ Add one line per decision: date, choice, reason. Do not reopen one without new i
 `EXPO_PUBLIC_BREATH_ROOM_WS_URL=ws://localhost:8085` (`ws://10.0.2.2:8085` on Android). Restart Metro after
 changing it. To place dots in other countries, connect a `ws` client with a header such as
 `cf-ipcountry: BR`.
+
+## Driving the app
+
+What agents can use on Michael's Mac to see and operate the app in the simulator.
+
+- **Launch and screenshot:** `xcrun simctl` works for install, launch, `openurl` and
+  `io booted screenshot <path>`.
+- **Tap through screens:** a temporary XCUITest project outside the repo works. Looping animations never go
+  idle, so some taps wait about 60 seconds. Tapping the breathing ring toggles pause. Delete old test builds
+  first, or a stale one may run.
+- **Computer Use:** needs Accessibility and Screen Recording permission for Cursor. Not yet tried with this
+  app.
+- **Maestro:** see `MAESTRO.md` for its current state.
 
 ## Tooling quirks
 

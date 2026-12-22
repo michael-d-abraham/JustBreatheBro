@@ -12,8 +12,12 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## Active work
 
-- **Stabilization sprint** (`chore/stabilization-sprint`): docs, agent roles, type checking and CI. In a PR
-  into `make_it_urs`; do not merge until Michael approves.
+- **Agent roles** (`chore/agent-roles`): four roles replace the old three. In a PR into `make_it_urs`.
+
+## Next
+
+1. Fix `npm run ios` on Xcode 27.3, as the first trial of the roles. Proposed; Michael has not said go.
+2. Add Storybook (approved). Check it works with Expo 54 and Sentry's Metro config.
 
 ## Paused
 
@@ -30,4 +34,6 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## Known broken
 
+- `npm run ios` on Xcode 27.3: Expo cannot find the Simulator app, and five pods target iOS versions below
+  15.0. Building with `xcodebuild` and `IPHONEOS_DEPLOYMENT_TARGET=15.1` works for now.
 - Both Maestro flows look for the text "Relax", which is no longer on the home screen.

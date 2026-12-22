@@ -12,7 +12,7 @@ Each fact has one owner. Update the owner; link to it from elsewhere instead of 
 | Need | Read |
 |---|---|
 | What is happening now, recent decisions, blockers | `docs/SESSION_LOG.md` (read at session start) |
-| Roles, starting/ending sessions, handoffs | `docs/DEV_SESSION.md` |
+| Roles, workflow paths, approvals, handoffs, starting/ending sessions | `docs/DEV_SESSION.md` |
 | Code map, critical-system invariants, conventions | `docs/ARCHITECTURE.md` |
 | Accessibility, lifecycle, audio, haptics, performance, release | `docs/IOS_STANDARDS.md` |
 | Settled decisions, backend, persistence, tooling quirks | `docs/PROJECT_KNOWLEDGE.md` |
@@ -29,9 +29,9 @@ Each fact has one owner. Update the owner; link to it from elsewhere instead of 
 `docs/DEV_SESSION.md`. In this repo that protocol replaces any personal or global session skill; do
 not create `.claude/handoff.md` or a second log.
 
-Roles: **Overseer** (direction, delegation), **Task Planner** (investigate, plan, review),
-**Builder** (execute an approved plan). If no role is given, act as Planner and Builder for a small,
-clear task; otherwise ask which role applies.
+Roles: **Overseer** (plans, delegates, reviews), **Prototyper** (design), **Developer** (production code),
+**Tester** (independent checks). If you were launched as one, follow your handoff. If no role is given, do
+a small, clear task directly; for anything larger, suggest an `/overseer` session.
 
 ## Rules
 
