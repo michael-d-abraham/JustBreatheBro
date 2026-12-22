@@ -85,7 +85,8 @@ Subagents skip this section: the Overseer has done it.
 
 1. If files changed, run `npm run check` and report the real result.
 2. Replace the affected parts of `SESSION_LOG.md`. Remove finished items; do not append history. If
-   other sessions are active, change only your own entry.
+   other sessions are active, change only your own entry. When the work is ready to merge, remove its entry
+   in that same PR, so the log is right once it merges. GitHub tracks PR status; the log does not.
 3. Move a fact to its owner (see the table in `AGENTS.md`) only if it will still be true and useful in
    three months. Decisions go in `PROJECT_KNOWLEDGE.md`. Correct any doc the session proved wrong.
 4. Report: done, verified, not verified, uncommitted changes, and the next step with its role.

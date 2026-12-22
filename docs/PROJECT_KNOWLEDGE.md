@@ -70,5 +70,7 @@ What agents can use on Michael's Mac to see and operate the app in the simulator
 - Hook tests: advance fake time in small `act` steps, and unmount every harness in `afterEach`. One large
   jump, or a leaked `AppState` listener, breaks later tests.
 - `react-test-renderer` prints deprecation warnings during tests. They are harmless.
+- `gh` commands can fail with "Forbidden" inside Cursor's sandbox, even when `git push` works. Rerun them
+  outside the sandbox.
 - `ios/` and `android/` are generated and ignored by git. Change native settings through `app.json`.
 - `expo start --web` is not a valid check: audio, haptics and sheets behave differently there.
