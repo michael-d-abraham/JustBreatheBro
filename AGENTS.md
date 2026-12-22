@@ -39,8 +39,9 @@ a small, clear task directly; for anything larger, suggest an `/overseer` sessio
 2. No new dependencies or architecture patterns without approval.
 3. Search before using an API, path or hook signature. Do not invent them.
 4. Fix causes, not symptoms.
-5. Ask before committing, pushing, merging, changing repository settings, or deciding product
-   behavior. Merging the backend repo's `main` deploys it to production.
+5. Follow "What Michael approves" in `docs/DEV_SESSION.md` before you commit, push or merge. Always ask
+   about product behavior, releases, secrets, settings and spending. Merging the backend repo's `main`
+   deploys it to production.
 6. `app/_deprecated/` is frozen. Unused-looking code may be a hidden feature: ask before removing it.
 
 **Git:** the home base is `make_it_urs` ("make it urs"). Branch from it, and diff and open PRs

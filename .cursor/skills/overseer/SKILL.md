@@ -43,9 +43,9 @@ and handoff format used below.
 ## Final review
 
 Compare the diff with the objective and the definition of done in `AGENTS.md`. Read the evidence; do not
-repeat the Tester's work. Then tell Michael what changed, what was verified, what was not, and which
-approval you need next: commit, push, merge or release. For a release, use "Release verification" in
-`docs/IOS_STANDARDS.md`.
+repeat the Tester's work. Then commit, push and open the PR. Merge it yourself only where "What Michael
+approves" in `DEV_SESSION.md` allows; otherwise ask. Tell him what changed, what was verified, what was not,
+and any approval you need. For a release, use "Release verification" in `docs/IOS_STANDARDS.md`.
 
 ## Staying current
 
