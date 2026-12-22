@@ -12,7 +12,7 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## Active work
 
-- Expo 54 to 58 upgrade on `upgrade/expo-58`. Plan: `docs/work/expo-58.md`. SDK 56 checks passed and the iOS 18.6 simulator launched. SDK 57 is next.
+- Expo 54 to 58 upgrade on `upgrade/expo-58`. Plan: `docs/work/expo-58.md`. SDK 57 checks passed and the iOS 18.6 simulator launched. SDK 58 is next.
 
 ## Next
 
