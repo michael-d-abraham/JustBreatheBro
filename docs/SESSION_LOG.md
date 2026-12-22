@@ -12,9 +12,7 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## Active work
 
-- **`npm run ios` on Xcode 27.3** (`fix/npm-run-ios-xcode-27.3`): Expo 54 kept. Config plugin raises pod
-  targets to 15.1; install patches the CLI for Device Hub. Tester is verifying `npm run ios` without
-  waiting for Metro to exit. Nothing is committed.
+- None.
 
 ## Next
 
@@ -34,6 +32,4 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## Known broken
 
-- `npm run ios` on Xcode 27.3 is unverified on this branch. Until then, `xcodebuild` with
-  `IPHONEOS_DEPLOYMENT_TARGET=15.1` is the workaround.
 - Both Maestro flows look for the text "Relax", which is no longer on the home screen.
