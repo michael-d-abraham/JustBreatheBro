@@ -1,14 +1,36 @@
+import fs from "fs";
+import os from "os";
+import path from "path";
+
 import {
   ACTIVATE_ORIGINAL,
   OPEN_SIMULATOR_ORIGINAL,
   PROCESS_CHECK_ORIGINAL,
   SIMULATOR_ID_CHECK_ORIGINAL,
   SIMULATOR_PREREQUISITE_ORIGINAL,
+  applyExpoCliDeviceHubPatch,
   assertExpoCli54,
   patchAppleDeviceManager,
   patchEnsureSimulatorAppRunning,
   patchSimulatorAppPrerequisite,
 } from "@/lib/patchExpoCliDeviceHub";
+
+function writeFakeExpoCli(projectRoot: string, version: string) {
+  const cliRoot = path.join(
+    projectRoot,
+    "node_modules",
+    "expo",
+    "node_modules",
+    "@expo",
+    "cli",
+  );
+  fs.mkdirSync(cliRoot, { recursive: true });
+  fs.writeFileSync(
+    path.join(cliRoot, "package.json"),
+    JSON.stringify({ name: "@expo/cli", version }),
+  );
+  return cliRoot;
+}
 
 describe("assertExpoCli54", () => {
   it("accepts Expo CLI 54.x", () => {
@@ -83,6 +105,34 @@ describe("patchAppleDeviceManager", () => {
   it("fails loudly when the Simulator activate call is missing", () => {
     expect(() => patchAppleDeviceManager("await activateSomethingElse();")).toThrow(
       /not the Expo 54 source/,
+    );
+  });
+});
+
+describe("applyExpoCliDeviceHubPatch skip", () => {
+  let projectRoot: string;
+
+  beforeEach(() => {
+    projectRoot = fs.mkdtempSync(path.join(os.tmpdir(), "devicehub-patch-"));
+  });
+
+  afterEach(() => {
+    fs.rmSync(projectRoot, { recursive: true, force: true });
+  });
+
+  it("skips without throwing when @expo/cli is not 54.x", () => {
+    writeFakeExpoCli(projectRoot, "55.0.37");
+    expect(applyExpoCliDeviceHubPatch(projectRoot)).toEqual({
+      version: "55.0.37",
+      changed: [],
+      skipped: true,
+    });
+  });
+
+  it("fails loudly when CLI 54.x is present and the expected source is missing", () => {
+    writeFakeExpoCli(projectRoot, "54.0.19");
+    expect(() => applyExpoCliDeviceHubPatch(projectRoot)).toThrow(
+      /Cannot patch Expo CLI for Device Hub: missing/,
     );
   });
 });
