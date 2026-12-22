@@ -56,6 +56,11 @@ What agents can use on Michael's Mac to see and operate the app in the simulator
 
 - **Launch and screenshot:** `xcrun simctl` works for install, launch, `openurl` and
   `io booted screenshot <path>`.
+- **Change conditions:** `xcrun simctl ui booted appearance dark` and `… content_size
+  accessibility-extra-large`. VoiceOver: `xcrun devicectl device settings voiceover --device <id> --enable`.
+  Put settings back afterwards.
+- **Record motion:** `xcrun simctl io booted recordVideo <path>`; stop it with Ctrl+C.
+- If several simulators are running, use the device ID instead of `booted`.
 - **Tap through screens:** a temporary XCUITest project outside the repo works. Looping animations never go
   idle, so some taps wait about 60 seconds. Tapping the breathing ring toggles pause. Delete old test builds
   first, or a stale one may run.

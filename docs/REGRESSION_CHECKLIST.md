@@ -19,7 +19,8 @@ Run the tier that matches the change. Report any tier you did not run.
 | Navigation, routes | 7 | No |
 | Docs, tests or tooling only | None; run `npm run check` | No |
 
-The simulator cannot verify haptics, lock-screen audio or the silent switch.
+The simulator cannot verify haptics, lock-screen audio, the silent switch or real speed. Judge smoothness on a
+real iPhone in a release build. How to operate the app: "Using the device" in `IOS_STANDARDS.md`.
 
 ## Tier A: 30-second check
 
@@ -116,16 +117,16 @@ The simulator cannot verify haptics, lock-screen audio or the silent switch.
 
 ### 3b. Audio stops correctly
 
-- [ ] Lock the device screen (or send app to background); ambient soundscape **pauses** while
-  backgrounded (`useBackgroundSoundscape` AppState handler).
+- [ ] Lock the screen, send the app to the background, or switch to another app; ambient soundscape
+  **pauses** while backgrounded (`useBackgroundSoundscape` AppState handler).
 - [ ] Unlock / return to foreground; soundscape **resumes** from where it left off (if sound still
   enabled and soundscape is not "Off").
 - [ ] Lock during a breathing session; **no new** inhale/exhale cues fire in background
   (`useBreathingAudio` foreground guard). A cue already playing may finish briefly.
 - [ ] Force-close the app; no audio continues playing.
-- [ ] Switch to another app mid-session; same pause/resume behavior as lock screen.
+- [ ] Take a call or let an alarm ring, and disconnect headphones mid-session: audio recovers, and nothing
+  doubles or gets stuck.
 - [ ] Hardware mute switch: soundscape should still play when foreground (`playsInSilentMode: true`).
-- [ ] Exit breathing session to home; breathing cues stop; soundscape continues on home (by design).
 
 ---
 

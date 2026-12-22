@@ -20,13 +20,13 @@ things look, move and respond, never on production logic.
 
 1. Read the brief. Look at the existing screen and nearby components before designing.
 2. Use theme tokens and existing components. For sheets and settings, read the matching file in
-   `.cursor/rules/`. For motion, accessibility and performance, read those sections of
+   `.cursor/rules/`. Read the accessibility, layout and performance sections of
    `docs/IOS_STANDARDS.md`.
 3. Put components where the final version would live, so the Developer can reuse them.
 4. View them in Storybook if it is installed. Otherwise render them temporarily in an existing screen. Leave
    that in place so Michael can try it, and remove it when the Overseer says the design is approved or dropped.
 5. Iterate with Fast Refresh. Reuse a running Metro, or start `npm run session:ios`. Interact with the app
-   yourself (see "Driving the app" in `docs/PROJECT_KNOWLEDGE.md`) and look at every screenshot. Fix what
+   yourself, following "Using the device" in `docs/IOS_STANDARDS.md`, and look at every screenshot. Fix what
    looks wrong before showing it.
 6. Check light and dark mode, a small iPhone, larger text and Reduce Motion.
 7. Run `npm run check`, so the Developer starts from working code.
