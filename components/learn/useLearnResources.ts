@@ -17,7 +17,9 @@ export function useLearnResources() {
   }, []);
 
   useEffect(() => {
-    loadResources();
+    void (async () => {
+      await loadResources();
+    })();
   }, [loadResources]);
 
   return { resources, loading };

@@ -73,7 +73,7 @@ const LOW_RESOURCE_BUNDLES = `
 `;
 
 describe("applyPodDeploymentTargetToPodfile", () => {
-  it("raises every pods target, including resource bundles, to 15.1", () => {
+  it("raises every pods target, including resource bundles, to 16.4", () => {
     const patched = applyPodDeploymentTargetToPodfile(PODFILE);
     expect(patched).toContain(
       `build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '${IOS_POD_DEPLOYMENT_TARGET}'`,

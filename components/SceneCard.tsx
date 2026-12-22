@@ -160,7 +160,7 @@ export function EnvironmentImageCard({
           letterSpacing: -0.2,
         },
         selectionRing: {
-          ...StyleSheet.absoluteFillObject,
+          ...StyleSheet.absoluteFill,
           borderRadius: cardStyle.radius,
           borderWidth: cardStyle.selectedRingWidth,
           borderColor: tokens.mode.selectionRing,

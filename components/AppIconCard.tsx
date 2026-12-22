@@ -76,7 +76,7 @@ export default function AppIconCard({
           textAlign: "center",
         },
         selectionRing: {
-          ...StyleSheet.absoluteFillObject,
+          ...StyleSheet.absoluteFill,
           borderRadius: cardStyle.radius,
           borderWidth: cardStyle.selectedRingWidth,
           borderColor: tokens.mode.selectionRing,

@@ -79,6 +79,8 @@ export function useBackgroundSoundscape({
   useEffect(() => {
     if (!player) return;
     try {
+      // expo-audio looping is a player property assignment.
+      // eslint-disable-next-line react-hooks/immutability -- AudioPlayer.loop
       player.loop = true;
     } catch {
       // Ignore if loop is unsupported.

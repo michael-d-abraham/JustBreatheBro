@@ -16,7 +16,7 @@ import {
   ReconnectingSocket,
   type SocketConnectionState,
 } from "@/lib/reconnectingSocket";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AppState, type AppStateStatus } from "react-native";
 
 /** Ignore a second tap that lands before the server has had a chance to answer the first. */
@@ -53,7 +53,9 @@ export function useGlobalPresence({
 
   const stateRef = useRef(state);
   const onPulseRef = useRef(onPulse);
-  onPulseRef.current = onPulse;
+  useLayoutEffect(() => {
+    onPulseRef.current = onPulse;
+  }, [onPulse]);
   const socketRef = useRef<ReconnectingSocket | null>(null);
   const lastSentAtRef = useRef(0);
 

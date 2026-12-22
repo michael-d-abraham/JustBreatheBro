@@ -39,7 +39,9 @@ export default function LearnTabContent({
   }, []);
 
   useEffect(() => {
-    loadResources();
+    void (async () => {
+      await loadResources();
+    })();
   }, [loadResources]);
 
   const featuredPosts = useMemo(

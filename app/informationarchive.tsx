@@ -62,7 +62,9 @@ export default function InformationArchiveScreen() {
   }, []);
 
   useEffect(() => {
-    loadResources();
+    void (async () => {
+      await loadResources();
+    })();
   }, [loadResources]);
 
   const cardBackground = hexWithAlpha(tokens.surface, CARD_SURFACE_ALPHA);

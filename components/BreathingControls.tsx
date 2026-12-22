@@ -1,13 +1,13 @@
 import { useWallpaperForeground } from "@/components/Theme";
 import { Ionicons } from '@expo/vector-icons';
 import React from "react";
-import { Pressable, StyleProp, ViewStyle } from "react-native";
+import { Pressable } from "react-native";
 import Animated from "react-native-reanimated";
 
 interface BreathingControlsProps {
   isRunning: boolean;
   isUIVisible: boolean;
-  animatedStyle: StyleProp<ViewStyle>;
+  animatedStyle: React.ComponentProps<typeof Animated.View>["style"];
   onSettingsPress: () => void;
   onPlayPause: () => void;
   onStopPress: () => void;

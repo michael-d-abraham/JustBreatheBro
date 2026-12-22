@@ -1,6 +1,6 @@
 import type { PulseEvent } from "@/lib/globalPresenceState";
 import * as Haptics from "expo-haptics";
-import { useCallback, useRef } from "react";
+import { useCallback, useLayoutEffect, useRef } from "react";
 
 /**
  * Pulses that arrive closer together than this share one tap. Several people pulsing in the same
@@ -29,7 +29,9 @@ type Options = {
 export function useGlobalPulseHaptics({ hapticsEnabled }: Options) {
   // Read through a ref so the callback stays stable and always sees the latest preference.
   const enabledRef = useRef(hapticsEnabled);
-  enabledRef.current = hapticsEnabled;
+  useLayoutEffect(() => {
+    enabledRef.current = hapticsEnabled;
+  }, [hapticsEnabled]);
   const lastTapAtRef = useRef(0);
 
   const playPulseHaptic = useCallback((pulse: PulseEvent): boolean => {

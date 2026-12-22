@@ -12,11 +12,11 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## Active work
 
-- Expo 54 to 58 upgrade on `upgrade/expo-58`. Plan: `docs/work/expo-58.md`. SDK 55 JS checks passed. Local `npm run ios` on SDK 55 fails because CLI 55 still looks for Simulator.app.
+- Expo 54 to 58 upgrade on `upgrade/expo-58`. Plan: `docs/work/expo-58.md`. SDK 56 checks passed and the iOS 18.6 simulator launched. SDK 57 is next.
 
 ## Next
 
-1. Finish the Expo 58 upgrade, then Michael checks it on his iPhone before merge.
+1. Finish the Expo 58 upgrade, then the approved final cleanup, then Michael checks it on his iPhone before merge.
 2. Add Storybook after the upgrade.
 3. Plan a release later.
 4. Later: session screen VoiceOver, contrast, and pause-hide issues in `IOS_STANDARDS.md`.

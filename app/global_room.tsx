@@ -21,8 +21,7 @@ import { useGlobalPresence } from "@/hooks/useGlobalPresence";
 import { useGlobalPulseHaptics } from "@/hooks/useGlobalPulseHaptics";
 import { fitMapWidth } from "@/lib/globalRoomLayout";
 import { Ionicons } from "@expo/vector-icons";
-import { useFocusEffect, useIsFocused } from "@react-navigation/native";
-import { router } from "expo-router";
+import { router, useFocusEffect, useIsFocused } from "expo-router";
 import React, { useCallback, useLayoutEffect, useState } from "react";
 import {
   Pressable,
@@ -83,6 +82,8 @@ export default function GlobalRoomPage() {
 
   useFocusEffect(
     useCallback(() => {
+      // Reanimated shared values are mutated by design; keep the existing enter animation.
+      // eslint-disable-next-line react-hooks/immutability -- shared value write
       enterProgress.value = 0;
       enterProgress.value = withTiming(1, {
         duration: ENTER_MS,
@@ -159,7 +160,7 @@ export default function GlobalRoomPage() {
       <Animated.View
         pointerEvents="none"
         style={[
-          StyleSheet.absoluteFillObject,
+          StyleSheet.absoluteFill,
           { backgroundColor: tokens.sceneBackground },
           sceneFadeStyle,
         ]}

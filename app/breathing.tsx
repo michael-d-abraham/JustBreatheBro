@@ -8,9 +8,8 @@ import { useBreathingAudio } from "@/hooks/useBreathingAudio";
 import { BreathingPhase, useBreathingCycle } from "@/hooks/useBreathingCycle";
 import { BeginBreathingPhaseHapticsArgs, useBreathingHaptics } from "@/hooks/useBreathingHaptics";
 import { trackBreathingEntered, trackBreathingExited, trackBreathingStarted } from "@/utils/sentryTracking";
-import { useFocusEffect } from "@react-navigation/native";
 import * as Haptics from "expo-haptics";
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AppState, AppStateStatus, Platform, StatusBar } from "react-native";
 import { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
@@ -138,12 +137,12 @@ export default function BreathingPage() {
   const { beginPhase: beginPhaseHaptics, cancel: cancelHaptics } = useBreathingHaptics({
     hapticsEnabled: settings.hapticsEnabled,
   });
-  beginPhaseHapticsRef.current = beginPhaseHaptics;
-  
+
   // ==========================================================================
   // Effects (wiring: keep latest callbacks in refs)
   // ==========================================================================
   useEffect(() => {
+    beginPhaseHapticsRef.current = beginPhaseHaptics;
     playInhaleSoundRef.current = playInhaleSound;
     playExhaleSoundRef.current = playExhaleSound;
     stopSoundRef.current = stopSound;
@@ -155,7 +154,7 @@ export default function BreathingPage() {
     if (breathingReadyTimeRef.current === null) {
       breathingReadyTimeRef.current = Date.now();
     }
-  }, [playInhaleSound, playExhaleSound, stopSound, forceStopSound, pauseAnimation, resumeAnimation]);
+  }, [beginPhaseHaptics, playInhaleSound, playExhaleSound, stopSound, forceStopSound, pauseAnimation, resumeAnimation]);
 
   // ==========================================================================
   // Effects (UI visibility controller)
