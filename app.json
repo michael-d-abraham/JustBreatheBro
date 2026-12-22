@@ -58,7 +58,8 @@
           "organization": "breath-bro"
         }
       ],
-      "expo-web-browser"
+      "expo-web-browser",
+      "./plugins/withIosPodDeploymentTarget"
     ],
     "experiments": {
       "typedRoutes": true,

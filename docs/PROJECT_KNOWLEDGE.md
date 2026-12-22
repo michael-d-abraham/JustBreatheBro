@@ -71,4 +71,5 @@ What agents can use on Michael's Mac to see and operate the app in the simulator
   jump, or a leaked `AppState` listener, breaks later tests.
 - `react-test-renderer` prints deprecation warnings during tests. They are harmless.
 - `ios/` and `android/` are generated and ignored by git. Change native settings through `app.json`.
+- Xcode 27 replaced Simulator.app with Device Hub. `npm install` patches Expo 54 CLI lookups, and `./plugins/withIosPodDeploymentTarget` raises every pod target, including resource bundles, to iOS 15.1.
 - `expo start --web` is not a valid check: audio, haptics and sheets behave differently there.
