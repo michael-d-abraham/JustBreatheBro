@@ -1,31 +1,33 @@
-# Session Log
+# Current context
 
-> Dated notes from dev sessions. Appended on **"Mr cursor end session"**.  
-> Durable facts get consolidated into `docs/PROJECT_KNOWLEDGE.md` and simplified across `AGENTS.md` / `.cursorrules`.
+A snapshot, not a history or a task list. Replace entries as they change and keep it under 40 lines.
+Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work in git.
 
----
+**Updated:** 2026-12-21
 
-## 2026-06-10 — Session infrastructure + knowledge base
+## State
 
-**Shipped (this commit)**
-- Dev session protocol: `.cursor/rules/dev-session.mdc`, `docs/DEV_SESSION.md`
-- Home-base branch rule: `.cursor/rules/home-base-branch.mdc` → `make_it_urs`
-- npm scripts: `check`, `test:watch`, `session:ios`
-- Fixed `REGRESSION_CHECKLIST.md` §3b (soundscape pauses on lock/background)
-- Living KB: `docs/PROJECT_KNOWLEDGE.md`
-- End-session protocol: scan docs, merge/simplify stale notes
+- The App Store has 3.0.0. `make_it_urs` contains substantial unreleased work: Global Room, Explore, Tips
+  and Tricks, the new home and settings, and phase dots.
 
-**Verified**
-- `npm run check`: lint pass, **76/76** tests
+## Active work
 
-**Learnings consolidated into PROJECT_KNOWLEDGE.md**
-- Testing pyramid: Jest / Maestro (planned) / device manual
-- `expo-dev-client` missing — Metro warns on `session:ios`
-- Zero `testID`s — Maestro needs small UI hook pass before reliable E2E
-- Audio background behavior from bb488eb
-- Settings mostly in-memory; only wallpaper + animation theme + exercise persist
-- AGENTS.md had duplicate contradictory `settings.tsx` orphan entries — removed
+- **Stabilization sprint** (`chore/stabilization-sprint`): docs, agent roles, type checking and CI. In a PR
+  into `make_it_urs`; do not merge until Michael approves.
 
-**Next**
-- Maestro implementation (separate agent)
-- User picks first cleanup chunk on `make_it_urs`
+## Paused
+
+- **Apple Health** ([PR #48](https://github.com/michael-d-abraham/JustBreatheBro/pull/48)): draft with
+  conflicts. Built on the older settings sheet, and needs a native rebuild and iPhone test. Update or
+  rebuild it: undecided.
+
+## Waiting on Michael
+
+- Should the home timer end a session, or be hidden until it does?
+- Should a session pause when the app goes to the background?
+- `interruptionMode: "doNotMix"` stops other audio, but `project.md` says "Does not stop your music!"
+- The Terms of Service link in `SupportSheet.tsx` opens a YouTube video.
+
+## Known broken
+
+- Both Maestro flows look for the text "Relax", which is no longer on the home screen.

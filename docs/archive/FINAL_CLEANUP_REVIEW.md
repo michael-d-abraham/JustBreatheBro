@@ -1,11 +1,13 @@
 # JustBreatheBro — Final Cleanup Review
 
+> **ARCHIVED (Dec 2026).** Historical record. Do not use as current guidance; see `AGENTS.md`.
+
 > Recorded: 2026-06-23. Read-only review performed after the cleanup initiative and the
 > live-room test additions. No code was changed to produce this document.
 >
 > Baseline for comparison: [docs/BASELINE_STATUS.md](BASELINE_STATUS.md) (recorded at cleanup start).
-> Where the older [docs/ARCHITECTURE.md](ARCHITECTURE.md) disagrees with this file or
-> [AGENTS.md](../AGENTS.md), this file is the most current.
+> Where the older [docs/ARCHITECTURE.md](ARCHITECTURE_2026-06.md) disagrees with this file or
+> [AGENTS.md](../../AGENTS.md), this file is the most current.
 
 ---
 
@@ -34,7 +36,7 @@ Confirmed against the baseline and current source:
 - **Dead code removed.** `hooks/useSwipeNavigation.ts` (unused, referenced non-existent `/calm`
   and `/energize` routes, had a `Gesture`-as-type bug) is deleted. `tsc` errors dropped 5 -> 3.
 - **Broken script removed.** The `reset-project` entry that pointed at a non-existent
-  `scripts/reset-project.js` is gone from [package.json](../package.json); `scripts/` no longer
+  `scripts/reset-project.js` is gone from [package.json](../../package.json); `scripts/` no longer
   exists. No broken npm script remains.
 - **Stray file removed.** `dummy.ipynb` is no longer in the repo root.
 - **Naming normalized to PascalCase.** Components are uniformly PascalCase
@@ -43,18 +45,18 @@ Confirmed against the baseline and current source:
 - **`_deprecated/` imports are clean.** Both `app/_deprecated/breathsetup.tsx` and
   `app/_deprecated/exercises.tsx` now use `@/` alias imports (e.g. `import StartButton from
   "@/components/StartButton"`). The risky snake_case relative import called out in
-  [AGENTS.md](../AGENTS.md) §9.7 (`../components/startbutton`) no longer exists.
+  [AGENTS.md](../../AGENTS.md) §9.7 (`../components/startbutton`) no longer exists.
 - **Picker duplication collapsed via a `variant` prop.** `SoundPicker`, `SoundscapePicker`,
   `ThemePicker`, and `AppearancePicker` each take `variant?: 'page' | 'bottomSheet'` and swap the
   button component (`CircularOptionButton` vs `BottomSheetCircularButton`) internally — see
-  [components/AppearancePicker.tsx](../components/AppearancePicker.tsx). The separate
+  [components/AppearancePicker.tsx](../../components/AppearancePicker.tsx). The separate
   `BottomSheetSoundPicker` / `BottomSheetSoundscapePicker` / `BottomSheetThemePicker` components
   the architecture doc describes no longer exist.
 - **Single source of truth for wallpaper/scene data.** `WALLPAPER_IMAGES` / `ZENSCAPE_IMAGE_MAP`
-  are defined only in [constants/wallpapers.ts](../constants/wallpapers.ts); all consumers
+  are defined only in [constants/wallpapers.ts](../../constants/wallpapers.ts); all consumers
   (`contexts/appSettingsContext.tsx`, `components/WallpaperCarousel.tsx`) import them. No inline
   redefinition (commit `415cdcd "consolidate wallpaper and zensacpe data"`).
-- **Feature-color constants are DRY and well-scoped.** [constants/featureColors.ts](../constants/featureColors.ts)
+- **Feature-color constants are DRY and well-scoped.** [constants/featureColors.ts](../../constants/featureColors.ts)
   derives `SOUNDSCAPE_COLORS` from `SOUNDSCAPE_PALETTES` and documents that these are preview-only
   swatches, not UI tokens — no overlap/duplication with `themeTokens.ts` palettes.
 - **Orphan routes removed.** `app/wallpaper.tsx` and the `_tabs/` group described in the older docs
@@ -75,16 +77,16 @@ Confirmed against the baseline and current source:
 
 ### Type safety
 
-- **3 pre-existing `TS2367` errors persist** in [hooks/useBreathingCycle.ts](../hooks/useBreathingCycle.ts)
+- **3 pre-existing `TS2367` errors persist** in [hooks/useBreathingCycle.ts](../../hooks/useBreathingCycle.ts)
   (lines 104, 115, 126) — unreachable `else if` literal comparisons in the phase chain. Runtime is
   unaffected, but `tsc --noEmit` is not green. Jest currently masks these via
-  `diagnostics: { ignoreCodes: [2367] }` in [jest.config.js](../jest.config.js); the type-check gate
+  `diagnostics: { ignoreCodes: [2367] }` in [jest.config.js](../../jest.config.js); the type-check gate
   still fails. This is baseline "Priority 2" and is still open.
-- **`any`-typed token fields.** [components/ThemeProvider.tsx](../components/ThemeProvider.tsx) types
+- **`any`-typed token fields.** [components/ThemeProvider.tsx](../../components/ThemeProvider.tsx) types
   several `PlatformColor` tokens (`separator`, `systemBg`, `bottomSheetBg`, etc.) as `any`. Works,
   but it is a typing hole worth tightening (e.g. an `OpaqueColorValue` type).
-- **`router.push(path as any)`** casts in [components/StartButton.tsx](../components/StartButton.tsx)
-  and [components/RoundButton.tsx](../components/RoundButton.tsx) bypass Expo Router's typed routes.
+- **`router.push(path as any)`** casts in [components/StartButton.tsx](../../components/StartButton.tsx)
+  and [components/RoundButton.tsx](../../components/RoundButton.tsx) bypass Expo Router's typed routes.
 
 ### Orphan routes (still present, intentional-but-unresolved)
 
@@ -102,20 +104,20 @@ Confirmed against the baseline and current source:
   `variant` pattern used by the other pickers. Both read `useAppSettings()` and render Sound +
   Haptics toggles; they differ only in the toggle component (`ToggleButton` vs
   `BottomSheetToggleButton`) and layout wrapper. See
-  [components/SoundHapticsPicker.tsx](../components/SoundHapticsPicker.tsx) and
-  [components/BottomSheetSoundHapticsPicker.tsx](../components/BottomSheetSoundHapticsPicker.tsx).
+  [components/SoundHapticsPicker.tsx](../../components/SoundHapticsPicker.tsx) and
+  [components/BottomSheetSoundHapticsPicker.tsx](../../components/BottomSheetSoundHapticsPicker.tsx).
   This is the last remaining picker duplicate.
 
 ### Confusing names
 
-- **`AppearanceButton` is a misnomer.** [components/AppearanceButton.tsx](../components/AppearanceButton.tsx)
+- **`AppearanceButton` is a misnomer.** [components/AppearanceButton.tsx](../../components/AppearanceButton.tsx)
   is a generic styled pressable used by `ToggleButton` (sound/haptics) — it is not appearance-specific.
   The actual appearance picker uses `CircularOptionButton` / `BottomSheetCircularButton`, not
   `AppearanceButton`. The name suggests a coupling that does not exist.
 - **`Theme.tsx` vs `ThemeProvider.tsx` is inverted relative to the docs.** The real
   `ThemeProvider`, `ThemeContext`, `useTheme`, and `useWallpaperForeground` implementation lives in
-  [components/ThemeProvider.tsx](../components/ThemeProvider.tsx) (107 lines), while
-  [components/Theme.tsx](../components/Theme.tsx) is the barrel that re-exports them. AGENTS.md §3
+  [components/ThemeProvider.tsx](../../components/ThemeProvider.tsx) (107 lines), while
+  [components/Theme.tsx](../../components/Theme.tsx) is the barrel that re-exports them. AGENTS.md §3
   describes the opposite ("`ThemeProvider.tsx` Re-exports ThemeProvider (thin shim)").
 - **`appSettingsContext.tsx` (formerly `themeContext.tsx`)** still trips people up: it exports
   `AppProvider` / `useAppSettings` (settings + wallpaper), NOT visual tokens. Visual tokens are
@@ -132,15 +134,15 @@ Confirmed against the baseline and current source:
 
 ### Outdated docs
 
-- **[docs/ARCHITECTURE.md](ARCHITECTURE.md) is stale.** It still lists `app/wallpaper.tsx` and the
+- **[docs/ARCHITECTURE.md](ARCHITECTURE_2026-06.md) is stale.** It still lists `app/wallpaper.tsx` and the
   `_tabs/` group (both removed), the `BottomSheetSoundPicker` family (consolidated away), and a
   pre-cleanup file tree. AGENTS.md already warns about this, but the doc itself has not been updated.
-- **[AGENTS.md](../AGENTS.md) line drift.** It cites `breathing.tsx` ~654 and `global_room.tsx`
+- **[AGENTS.md](../../AGENTS.md) line drift.** It cites `breathing.tsx` ~654 and `global_room.tsx`
   ~600 (now 496 / 495), still lists `useSwipeNavigation.ts` and `app/_deprecated/breathsetup.tsx`'s
   snake_case import as live risks (both resolved), and inverts the `Theme.tsx` / `ThemeProvider.tsx`
   roles. The known-issues counts ("21 tests in 2 suites", "3 known pre-existing errors") are partly
   stale (76 tests / 6 suites; 3 TS errors is still accurate).
-- **[README.md](../README.md)** says "21 tests across 2 suites" (line 111) — now 76 / 6.
+- **[README.md](../../README.md)** says "21 tests across 2 suites" (line 111) — now 76 / 6.
 - **[docs/BASELINE_STATUS.md](BASELINE_STATUS.md)** is a point-in-time baseline; several of its
   "Recommended next fixes" (Priorities 1, 3, 4, and most of 5) are now done. It is fine as a
   historical record but should not be read as the current TODO list.
@@ -159,7 +161,7 @@ Confirmed against the baseline and current source:
 ## 3. Risky changes that should be manually tested
 
 These areas are either large, lightly tested, or governed by tight invariants. Any future change
-here should run the full [docs/REGRESSION_CHECKLIST.md](REGRESSION_CHECKLIST.md).
+here should run the full [docs/REGRESSION_CHECKLIST.md](../REGRESSION_CHECKLIST.md).
 
 - **Live room (`hooks/useGlobalBreathingRoom.ts` + `app/global_room.tsx`).** The new automated tests
   cover the socket lifecycle with a mock, but they do not exercise real network timing, clock drift
@@ -182,7 +184,7 @@ here should run the full [docs/REGRESSION_CHECKLIST.md](REGRESSION_CHECKLIST.md)
 
 1. **Fix the 3 `TS2367` errors in `hooks/useBreathingCycle.ts`** (baseline Priority 2). Restructure
    the unreachable `else if` chain without changing runtime behavior; then remove the
-   `ignoreCodes: [2367]` escape hatch in [jest.config.js](../jest.config.js) so the type-check gate
+   `ignoreCodes: [2367]` escape hatch in [jest.config.js](../../jest.config.js) so the type-check gate
    is genuinely green. Verify all 76 tests still pass and `tsc --noEmit` exits 0.
 2. **Resolve `app/settings.tsx`.** Compare its sections against `SettingsSheet`; either add an entry
    point, fold its unique Appearance / Sound & Haptics sections into the sheet, or delete the route.
@@ -194,10 +196,10 @@ here should run the full [docs/REGRESSION_CHECKLIST.md](REGRESSION_CHECKLIST.md)
    match its actual role, and update the AGENTS.md / ARCHITECTURE.md description of the
    `Theme.tsx` vs `ThemeProvider.tsx` split (the barrel is `Theme.tsx`; the implementation is
    `ThemeProvider.tsx`). Do the rename and behavior change in separate commits per AGENTS.md §10.
-5. **Refresh the docs to current reality.** Update [docs/ARCHITECTURE.md](ARCHITECTURE.md) (drop
+5. **Refresh the docs to current reality.** Update [docs/ARCHITECTURE.md](ARCHITECTURE_2026-06.md) (drop
    `wallpaper.tsx`, `_tabs/`, and the `BottomSheet*Picker` family; fix the file tree), update the
-   line-count / test-count / dead-code references in [AGENTS.md](../AGENTS.md), and fix the
-   "21 tests / 2 suites" line in [README.md](../README.md).
+   line-count / test-count / dead-code references in [AGENTS.md](../../AGENTS.md), and fix the
+   "21 tests / 2 suites" line in [README.md](../../README.md).
 
 ---
 

@@ -1,180 +1,72 @@
-# Dev Session Protocol
+# Sessions and agent roles
 
-> How to start and end a focused cleanup/dev session with Cursor.  
-> Trigger phrases are wired in `.cursor/rules/dev-session.mdc`.
+One session has one role and one objective. Start a new chat when the objective changes.
 
----
+## Roles
 
-## Start a session
+| | Overseer | Task Planner | Builder |
+|---|---|---|---|
+| **Owns** | Direction, architecture, sequencing, delegation | Investigation, solution, plan, test approach, review | Carrying out an approved plan |
+| **Decides** | What to work on next and how to split it | How to solve it within existing architecture | Local code details within the plan |
+| **Does not** | Write app code | Write app code, except in small-task mode | Widen scope or redesign |
+| **Hands off** | Brief | Plan, then a review | Build report |
 
-Say in chat:
+**Michael decides:** product behavior, architecture changes, new dependencies, repository settings,
+commits, pushes, merges and releases. He approves plans before a Builder starts.
 
-```text
-Mr cursor start up a session
-```
+**Small-task mode:** for a clear change in about three files or fewer, outside the critical systems in
+`ARCHITECTURE.md`, one session may plan and build. State the plan in a few lines first.
 
-Optionally add today's chunk:
+**Builder stops and reports back when** the plan does not match the code, a file outside the plan
+needs changing, a "Never break" rule is at risk, or the same fix has failed twice.
 
-```text
-Mr cursor start up a session — today's chunk is merge sound pickers
-```
+**Review** is done by a Planner session that did not write the code. It checks the diff against the
+plan and the definition of done, and returns "approved" or specific fixes.
 
-Cursor will:
+## Start
 
-1. Run `npm run check` (lint + all Jest tests)
-2. Start **test watch** in a background terminal
-3. Start **Expo dev client / Metro** in a background terminal
-4. Post a briefing: scope, tests to watch, manual tier, device yes/no
+> Mr cursor start up a session as Builder. Objective: …
 
----
+1. Read `SESSION_LOG.md`, plus the handoff if one was provided.
+2. Check `git status` and the current branch. Mention it if work is off a stale or unexpected branch.
+3. Read only the docs and files the objective needs. Treat handoff findings as established; recheck one
+   only if the code contradicts it.
+4. Builder only: run `npm run check` before editing. If it fails, report that first.
+5. Start Metro (`npm run session:ios`) only when the work needs the simulator. Never run it alongside
+   `npm run ios`.
+6. Reply with role, objective, out of scope, files or areas, and manual test tier. Ask for the
+   objective if it is missing.
 
-## Terminals
+## During
 
-| Terminal | Command | Purpose |
-|----------|---------|---------|
-| T0 (once) | `npm run check` | Baseline gate — must pass before coding |
-| T1 | `npm run test:watch` | Re-run tests on file save |
-| T2 | `npm run session:ios` | `npx expo start --dev-client` — daily loop |
-| T2b | `npm run ios` | `npx expo run:ios` — native rebuild when needed |
+- New idea or unrelated bug: note it for the final report and carry on.
+- Read a large file once, by section. `SettingsInsetGrouped.tsx` and `breathing.tsx` are the big ones.
+- Use a subagent for broad searches so only the answer enters the main chat.
+- If the chat gets long or drifts, write a handoff and start a new one.
 
-### When to use `npm run ios` instead of `session:ios`
+## Handoffs
 
-- First time on a machine / simulator has no dev client installed
-- After changing native modules or `app.json` plugins
-- Simulator app crashes on launch with "dev client not found"
+Paste the handoff into the next chat, or give it to a subagent. Include file paths so nothing has to be
+found twice.
 
-`expo run:ios` builds the native app **and** starts Metro (~2–5 min).  
-`session:ios` only starts Metro (~10 sec) — use it for most sessions.
+**Brief** (Overseer → Planner): objective and why · in and out of scope · constraints and decisions
+already made · what success looks like.
 
-Press **`i`** in the Metro terminal if the iOS simulator does not open automatically.
+**Plan** (Planner → Michael → Builder): findings with `file:line` · approach, and why not the obvious
+alternative · exact files and steps · tests and manual tier · risks and open decisions.
 
----
+**Build report** (Builder → Planner): what changed by file · differences from the plan · check results
+as run · what was not tested · follow-ups noticed.
 
-## End a session
+## End
 
-Say:
+> Mr cursor end session
 
-```text
-Mr cursor end session
-```
+1. If files changed, run `npm run check` and report the real result.
+2. Replace the affected parts of `SESSION_LOG.md`. Remove finished items; do not append history. If
+   other sessions are active, change only your own entry.
+3. Move a fact to its owner (see the table in `AGENTS.md`) only if it will still be true and useful in
+   three months. Decisions go in `PROJECT_KNOWLEDGE.md`. Correct any doc the session proved wrong.
+4. Report: done, verified, not verified, uncommitted changes, and the next step with its role.
 
-Cursor will re-run `npm run check`, append to `docs/SESSION_LOG.md`, **scan and simplify** docs
-(`PROJECT_KNOWLEDGE.md`, `AGENTS.md`, checklists), and summarize.
-
----
-
-## Manual testing tiers
-
-### Tier A — 30-second sim smoke (every commit)
-
-**Automated (nav path):** after Maestro CLI is installed and the sim app is built, run
-`npm run e2e:ios` (see `docs/MAESTRO.md`). That covers Start → pause → resume → exit and
-home → Scenes → close. Soundscape still needs a human listen.
-
-Run on **iOS Simulator** after each change (manual or via Maestro + soundscape check):
-
-- [ ] App launches → home shows wallpaper + technique name
-- [ ] Tap **Start** → ring animates, phase label visible, timer counts down
-- [ ] Tap screen → controls appear, then auto-hide
-- [ ] **Pause** → ring freezes, timer stops
-- [ ] **Resume** → continues from frozen position (no restart from idle)
-- [ ] **Exit** → home cleanly; no ghost ring on home
-- [ ] Soundscape audible on home (if sound enabled)
-
-### Tier B — Area-specific (when touching that subsystem)
-
-#### Navigation / routes
-
-- [ ] Home → Scenes → close → home
-- [ ] Home → Information Archive → back
-- [ ] Home → One Breath picker → back
-- [ ] Deep link `/support` → redirects to home
-
-#### Settings / sheets
-
-- [ ] In-session SettingsSheet opens; session keeps running behind it
-- [ ] Change soundscape on Scenes → ambient switches
-- [ ] Change animation theme → ring colors update on next session
-- [ ] Change wallpaper → persists after force-quit and reopen
-
-#### Audio (sim + device)
-
-Sim:
-
-- [ ] Inhale/exhale cues on phase transitions (sound on)
-- [ ] Toggle sound off → no cues; on → cues return
-- [ ] Exit session → cues stop; ambient continues on home
-
-**Device only:**
-
-- [ ] Lock phone → soundscape **pauses**; unlock → **resumes**
-- [ ] Lock phone mid-session → no **new** breathing cues in background
-- [ ] Hardware mute switch → soundscape still plays (`playsInSilentMode: true`)
-
-#### Haptics (**device only**)
-
-- [ ] Pulses during phases (haptics on)
-- [ ] Pause → pulses stop immediately
-- [ ] Resume → no double pulse burst
-
-#### Global room
-
-- [ ] Home → Join → map opens, status reaches "Just you here…"/"N people here"; your dot is visible
-- [ ] Pulse button → your ripple (no haptic for your own pulse); ~5 s rest; **device:** receiver feels one soft tap
-- [ ] Back → home; rejoin works; no duplicate soundscape (full list: REGRESSION_CHECKLIST §5)
-
-#### Storage
-
-- [ ] Change technique → session uses new timing
-- [ ] Force-quit → reopen → technique + wallpaper persist
-- [ ] Note: sound/haptics toggles are in-memory unless you changed persistence
-
-### Tier C — Full regression
-
-Run entire [`REGRESSION_CHECKLIST.md`](REGRESSION_CHECKLIST.md) on sim + device before App Store builds or large merges.
-
----
-
-## Chunk → tier quick map
-
-| Work area | Tier |
-|-----------|------|
-| Docs / comments only | A |
-| Navigation cleanup | A + B nav |
-| Dead code removal | A + B nav |
-| Picker consolidation | A + B settings |
-| Breathing extraction | A + full checklist §1 |
-| Audio / AppState | A + B audio + **device** |
-| Global room (presence/pulses) | A + B global room + **device** (haptics) |
-| Haptics changes | A + **device** |
-
----
-
-## What sim cannot test
-
-| Behavior | Where to test |
-|----------|---------------|
-| Haptic feel / double pulses | Physical iPhone |
-| Lock-screen soundscape pause/resume | Physical iPhone |
-| Silent switch + ambient audio | Physical iPhone |
-| WebSocket cold start (Render) | Sim OK (needs network) |
-
-Do **not** use `expo start --web` as primary QA — native audio, haptics, and sheets diverge from iOS.
-
----
-
-## Git home base
-
-**Branch:** `make_it_urs` ("make it urs") — canonical integration branch; treat like `main`.
-Feature branches come off this; PRs merge back here. See `.cursor/rules/home-base-branch.mdc`.
-
----
-
-## Related docs
-
-| Doc | Use |
-|-----|-----|
-| [`REGRESSION_CHECKLIST.md`](REGRESSION_CHECKLIST.md) | Full manual checklist |
-| [`SESSION_LOG.md`](SESSION_LOG.md) | Dated session notes |
-| [`AGENTS.md`](../AGENTS.md) | Project map + risky areas |
-| [`.cursorrules`](../.cursorrules) | Agent guardrails |
+Do not commit or push unless asked.

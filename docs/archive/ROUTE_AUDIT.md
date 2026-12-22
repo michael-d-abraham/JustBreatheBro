@@ -1,5 +1,7 @@
 # JustBreatheBro — Route Audit
 
+> **ARCHIVED (Dec 2026).** Historical record. Do not use as current guidance; see `AGENTS.md`.
+
 > Recorded: 2026-06-23. Part of the codebase cleanup initiative.
 > Last updated: 2026-06-23 after orphan route cleanup.
 >

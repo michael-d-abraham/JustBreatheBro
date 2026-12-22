@@ -1,47 +1,17 @@
 ---
+description: Color tokens for bottom sheets and settings UI. Use when creating or styling a sheet.
+globs: components/*Sheet*.tsx,components/Settings*.tsx,components/settingsScreenTokens.ts,components/bottomSheetTheme.ts
 alwaysApply: false
-description: Bottom sheet component color token rules
 ---
 
-# Bottom Sheet Token Rules
+# Sheet color tokens
 
-Bottom sheet components MUST use ONLY these tokens:
-- tokens.bottomSheetBg
-- tokens.bottomSheetText
-- tokens.bottomSheetSecondaryText
-- tokens.bottomSheetSeparator
+Every sheet is built on `BaseBottomSheet`. Tokens come from `useTheme()`; never use literal colors.
 
-NEVER use in bottom sheets:
-- tokens.sceneBackground
-- tokens.surface
-- tokens.accentPrimary
-- tokens.accentMuted
-- tokens.textOnAccent
-- tokens.borderSubtle
+| UI | Tokens |
+|---|---|
+| Settings-style sheets (`SupportSheet`, `ScenesSheet`, Tips) | `settingsSheetBackground`, `settingsLabel`, `settingsSecondaryLabel`, `settingsTertiaryLabel`, `settingsLink`, `settingsSeparator` |
+| Older sheets (`SettingsSheet`, `ExerciseDetailSheet`) | `bottomSheetBg`, `bottomSheetText`, `bottomSheetSecondaryText`, `bottomSheetSeparator` |
 
-Inset-grouped settings UI (`SettingsInsetGrouped.tsx`, Support sheet, Scenes) may also use:
-- tokens.systemGroupedBg
-- tokens.systemSecondaryGroupedBg
-
-These themed tokens are for the main app UI only.
-
-## Bottom Sheet Components
-
-All components in the bottom sheet system:
-- BaseBottomSheet.tsx - Core template component
-- BottomSheetDivider.tsx - Separator line primitive
-- BottomSheetSectionTitle.tsx - Section header primitive
-- BottomSheetRow.tsx - Pressable row primitive
-- SupportSheet.tsx - Support page (migrated)
-- SettingsSheet.tsx - Settings page (to be migrated)
-- ExerciseSelectionSheet.tsx - Exercise selection (to be migrated)
-- ExerciseDetailSheet.tsx - Exercise details (to be migrated)
-
-## Why This Separation Matters
-
-Bottom sheets use system colors (PlatformColor) that adapt to light/dark mode automatically and are completely independent of the app's theme palettes (grounded/calm/uplifting). This ensures:
-
-1. Consistent minimal aesthetic across all bottom sheets
-2. Proper light/dark mode support
-3. No color mixing between main app UI and bottom sheets
-4. Native iOS-style appearance
+Avoid `sceneBackground`, `accentPrimary`, `accentMuted`, `textOnAccent` and `borderSubtle` in sheets, so they
+stay neutral across the grounded, calm and uplifting themes. An accent may appear inside a preview swatch.

@@ -1,5 +1,7 @@
 # JustBreatheBro — Baseline Status
 
+> **ARCHIVED (Dec 2026).** Historical record. Do not use as current guidance; see `AGENTS.md`.
+
 > **Historical snapshot** recorded 2026-06-23 at cleanup start. **Do not update test counts here.**  
 > Current baseline: run `npm run check` — see `AGENTS.md` §6 and `docs/PROJECT_KNOWLEDGE.md`.
 

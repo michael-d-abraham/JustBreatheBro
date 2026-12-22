@@ -2,6 +2,9 @@
 
 Local iOS Simulator smoke tests for Tier A navigation (home → breathing pause/resume/exit, home → Scenes → close). Not run in CI yet.
 
+> **Status (Dec 2026): both flows are expected to fail.** They look for the text "Relax", which is no longer
+> on the home screen. Match `home.start-button` instead, then confirm with three passes.
+
 **appId:** `com.michaelabraham.breathbro`
 
 Maestro is a **CLI on your Mac**, not an npm dependency. Do not add `maestro` to `package.json`.
@@ -64,7 +67,7 @@ Aim for **3 consecutive passes** before trusting a change.
 | `breathing.back-button` | Exit ← (calls `onStopAndExit`) |
 | `breathing.pause-button` | Play/pause (same ID for both icons) |
 | `breathing.stop-button` | Stop (also exits) |
-| `scenes.close-button` | Scenes X |
+| `scenes.close-button` | Scenes sheet dismiss control (accessibility element, no visible X) |
 
 Out of scope for v1: settings sheet, technique picker, live rooms, audio/haptics asserts.
 
@@ -79,7 +82,7 @@ On the breathing screen, header and controls hide after ~3s and use `pointerEven
 ### Flaky waits
 
 - After Start, wait for `"Inhale"` (Deep Breathing default; ~100ms `autoStart` + render). Use `extendedWaitUntil` (~5s).
-- After exit, wait briefly for `"Relax"` (`router.push('/')` is delayed ~50ms after teardown).
+- After exit, wait briefly for `home.start-button`.
 - Do not assert wallpaper or technique names — AsyncStorage may differ between runs.
 
 ### App not found / wrong app
@@ -99,13 +102,13 @@ Do **not** run `expo run:ios` and `expo start --dev-client` at the same time unl
 
 `npm run e2e:ios` will fail if `maestro` is not on `PATH`. Install the CLI (section above); it is not shipped via npm.
 
-### No CI yet
+### CI
 
-These flows are local-only. GitHub Actions would need a macOS runner + sim + prebuilt app.
+GitHub CI runs `npm run check` only. These flows are local.
 
 ---
 
 ## Related docs
 
-- Tier A manual checklist: `docs/DEV_SESSION.md`
-- Session invariants: `.cursorrules` / `AGENTS.md`
+- Manual tiers: `docs/REGRESSION_CHECKLIST.md`
+- Session invariants: `docs/ARCHITECTURE.md`

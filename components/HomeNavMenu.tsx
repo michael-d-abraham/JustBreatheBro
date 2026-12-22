@@ -27,7 +27,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
-type MenuItemId = "tipsAndTricks" | "profile" | "settings";
+type MenuItemId = "tipsAndTricks" | /* "profile" | */ "settings";
 
 type MenuItemConfig = {
   id: MenuItemId;

@@ -15,7 +15,7 @@ This project means a lot to me. Thanks for checking it out.
 - **App Store:** [Download JustBreatheBro](https://apps.apple.com/us/app/justbreathebro/id6756590863)
 - **Google Play:** not live yet
 - **BreathBot (content pipeline):** [github.com/michael-d-abraham/AIBreathBot](https://github.com/michael-d-abraham/AIBreathBot)
-- **WebSocket backend (live sessions):** [github.com/michael-d-abraham/breatheAppWebSocketBackEnd](https://github.com/michael-d-abraham/breatheAppWebSocketBackEnd)
+- **WebSocket backend (Global Room):** [github.com/michael-d-abraham/breatheAppWebSocketBackEnd](https://github.com/michael-d-abraham/breatheAppWebSocketBackEnd)
 
 ## Product preview
 
@@ -31,7 +31,7 @@ This project means a lot to me. Thanks for checking it out.
 - **Immersive experience:** custom animation + timed haptics + handcrafted audio cues.
 - **Ambient soundscapes:** background audio to support longer sessions.
 - **Information archive:** curated articles, videos, and books for mindfulness practice.
-- **Live breathing rooms:** real-time synchronized sessions over WebSockets.
+- **Global Room:** a live world map of everyone connected, where anyone can send a gentle pulse.
 
 ---
 
@@ -82,6 +82,7 @@ npm run web
 | `npm run web` | `expo start --web` | Run in browser |
 | `npm run lint` | `expo lint` | ESLint via Expo config |
 | `npm test` | `jest` | Runs the Jest test suite |
+| `npm run check` | lint + types + tests | Run before every commit; CI runs the same |
 
 ---
 
@@ -91,33 +92,33 @@ npm run web
 app/          Expo Router routes (file-based Stack navigation)
 components/   Presentational + bottom-sheet components
 contexts/     App-wide state (settings, current exercise)
-hooks/        Core logic (cycle, animation, audio, haptics, soundscape, live room)
+hooks/        Core logic (cycle, animation, audio, haptics, soundscape, Global Room)
 lib/          Storage wrappers, archive CRUD, WebSocket config
 constants/    Wallpaper images, theme color tables
 utils/        Sentry analytics helpers
 assets/       Sounds, soundscapes, backgrounds, icons
-docs/         Architecture map, route audit, regression checklist, hook reviews
+docs/         Architecture, iOS standards, testing, session guide
 ```
 
-For the full map — folder contents, active routes, naming conventions, risky areas, and
-refactor protocol — see [`AGENTS.md`](./AGENTS.md) and [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
+Start with [`AGENTS.md`](./AGENTS.md); it points to everything else.
 
 ---
 
 ## Testing and regression
 
 ```bash
-npm run check  # lint + 224 tests — must pass
+npm run check  # lint, type check and tests
 ```
 
-Before committing session/audio/navigation changes, run Tier A in [`docs/DEV_SESSION.md`](./docs/DEV_SESSION.md) or the full [`docs/REGRESSION_CHECKLIST.md`](./docs/REGRESSION_CHECKLIST.md).
+Manual testing tiers are in [`docs/REGRESSION_CHECKLIST.md`](./docs/REGRESSION_CHECKLIST.md).
 
 ---
 
 ## External services
 
-**Live rooms** are powered by a Node WebSocket service on Render. A single authoritative
-breathing timer broadcasts to all participants, keeping the group synchronized in real time.
+The **Global Room** runs on a Node WebSocket service on Render. The server tracks who is connected at
+country level and shares each pulse. The version currently on the App Store still uses the earlier
+synchronized breathing rooms shown below.
 
 <p align="center">
   <img src="assets/readMe/IpadOneBreath.gif" alt="iPad preview" width="350" />
