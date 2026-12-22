@@ -231,7 +231,7 @@ function previewTint(accent: unknown, alpha: number): string {
 /** Picker preview circle — accent color stays inside the ring only. */
 export function settingsPreviewCircleStyle(
   accentColor: unknown,
-  size = settingsPickerCard.previewCircleSize,
+  size: number = settingsPickerCard.previewCircleSize,
 ) {
   return {
     width: size,

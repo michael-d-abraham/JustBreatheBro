@@ -1,12 +1,14 @@
 # Navigation Decision — Which Navigation System to Keep
 
+> **ARCHIVED (Dec 2026).** Historical record. Do not use as current guidance; see `AGENTS.md`.
+
 > Recorded: 2026-06-23. Analysis only — no code was changed to produce this document.
 >
 > Scope requested: review `app/index.tsx`, `app/_tabs/index.tsx`, `app/_tabs/_layout.tsx`,
 > `app/_tabs/settings.tsx`, determine whether duplicate navigation systems exist, and recommend the
 > safest cleanup.
 >
-> **How this was verified:** Expo Router's generated [.expo/types/router.d.ts](../.expo/types/router.d.ts)
+> **How this was verified:** Expo Router's generated [.expo/types/router.d.ts](../../.expo/types/router.d.ts)
 > was read to confirm which files are registered as routes, and every `app/` source file was read to
 > confirm inbound `router.push` / `router.replace` / `<Link>` navigation.
 
@@ -19,18 +21,18 @@
 
 The app contains **two parallel home/navigation systems**:
 
-1. **Active system** — a flat `Stack` defined in [app/_layout.tsx](../app/_layout.tsx) with
-   [app/index.tsx](../app/index.tsx) as the home screen (route `/`). This is the system the running
+1. **Active system** — a flat `Stack` defined in [app/_layout.tsx](../../app/_layout.tsx) with
+   [app/index.tsx](../../app/index.tsx) as the home screen (route `/`). This is the system the running
    app actually uses.
-2. **Orphaned system** — a `Tabs` navigator in [app/_tabs/_layout.tsx](../app/_tabs/_layout.tsx)
-   wrapping a duplicate home ([app/_tabs/index.tsx](../app/_tabs/index.tsx)) and a duplicate settings
-   screen ([app/_tabs/settings.tsx](../app/_tabs/settings.tsx)). It is **registered as real routes**
+2. **Orphaned system** — a `Tabs` navigator in [app/_tabs/_layout.tsx](../../app/_tabs/_layout.tsx)
+   wrapping a duplicate home ([app/_tabs/index.tsx](../../app/_tabs/index.tsx)) and a duplicate settings
+   screen ([app/_tabs/settings.tsx](../../app/_tabs/settings.tsx)). It is **registered as real routes**
    (`/_tabs`, `/_tabs/settings`) but nothing in the app navigates to it, and its tab layout
    references screen files (`learn`, `meditate`) that **do not exist**.
 
 **Recommendation: keep the active Stack system and delete the entire `app/_tabs/` directory.**
 
-> Important correction to existing docs: [docs/ARCHITECTURE.md](./ARCHITECTURE.md) claims
+> Important correction to existing docs: [docs/ARCHITECTURE.md](ARCHITECTURE_2026-06.md) claims
 > `app/_tabs/` is "EXCLUDED from routing" because of the leading underscore. **This is incorrect.**
 > The generated `router.d.ts` registers `/_tabs` and `/_tabs/settings` as valid routes (see below).
 > Underscore-prefixed *files* (`_layout.tsx`) are special conventions, but an underscore-prefixed
@@ -43,7 +45,7 @@ The app contains **two parallel home/navigation systems**:
 
 ### Root layout
 
-[app/_layout.tsx](../app/_layout.tsx) wraps the whole app in providers
+[app/_layout.tsx](../../app/_layout.tsx) wraps the whole app in providers
 (`ThemeProvider` → `AppProvider` → `BreathingProvider`), mounts a single global
 `BackgroundSoundscapePlayer`, and defines navigation as a flat **`Stack`** (`RootContent`):
 
@@ -71,20 +73,20 @@ Because it is a flat `Stack` with no nested group layout, every non-underscore f
 
 ### Active routes (the Stack system) and how they are reached
 
-- `/` — [app/index.tsx](../app/index.tsx) — home; start session, pick technique, open archive,
+- `/` — [app/index.tsx](../../app/index.tsx) — home; start session, pick technique, open archive,
   enter global room. Pushes to `/breathing`, `/scenes`, `/informationarchive`,
   `/global_room_picker`.
-- `/breathing` — [app/breathing.tsx](../app/breathing.tsx) — solo session. Reached from `index.tsx`
+- `/breathing` — [app/breathing.tsx](../../app/breathing.tsx) — solo session. Reached from `index.tsx`
   Start button (with `params.autoStart: "true"`).
-- `/scenes` — [app/scenes.tsx](../app/scenes.tsx) — scene/soundscape/theme/appearance picker.
+- `/scenes` — [app/scenes.tsx](../../app/scenes.tsx) — scene/soundscape/theme/appearance picker.
   Reached from `index.tsx` circle press.
-- `/informationarchive` — [app/informationarchive.tsx](../app/informationarchive.tsx) — content
+- `/informationarchive` — [app/informationarchive.tsx](../../app/informationarchive.tsx) — content
   archive. Reached from `index.tsx`.
-- `/global_room_picker` — [app/global_room_picker.tsx](../app/global_room_picker.tsx) — choose a
+- `/global_room_picker` — [app/global_room_picker.tsx](../../app/global_room_picker.tsx) — choose a
   live room. Reached from `index.tsx`.
-- `/global_room` — [app/global_room.tsx](../app/global_room.tsx) — live synchronized session.
+- `/global_room` — [app/global_room.tsx](../../app/global_room.tsx) — live synchronized session.
   Reached from the picker.
-- `/support` — [app/support.tsx](../app/support.tsx) — intentional legacy `<Redirect href="/" />`
+- `/support` — [app/support.tsx](../../app/support.tsx) — intentional legacy `<Redirect href="/" />`
   for old deep links.
 
 ### Registered-but-orphaned routes (not the focus, listed for completeness)
@@ -95,7 +97,7 @@ routes with no inbound navigation. These are out of scope for this decision (cov
 
 ### The second navigation system — `app/_tabs/`
 
-[app/_tabs/_layout.tsx](../app/_tabs/_layout.tsx) defines a **`Tabs`** navigator with three tab
+[app/_tabs/_layout.tsx](../../app/_tabs/_layout.tsx) defines a **`Tabs`** navigator with three tab
 screens: `learn`, `index`, `meditate`.
 
 ```42:62:app/_tabs/_layout.tsx
@@ -168,11 +170,11 @@ flowchart TD
 
 ## 2. Duplicate or conflicting routes
 
-Confirmed from [.expo/types/router.d.ts](../.expo/types/router.d.ts), both `/_tabs` and
+Confirmed from [.expo/types/router.d.ts](../../.expo/types/router.d.ts), both `/_tabs` and
 `/_tabs/settings` are registered route entries alongside `/` and `/settings`.
 
-- **Duplicate home screen** — `/_tabs` ([app/_tabs/index.tsx](../app/_tabs/index.tsx)) duplicates `/`
-  ([app/index.tsx](../app/index.tsx)). The `_tabs` version is a strictly inferior, earlier copy:
+- **Duplicate home screen** — `/_tabs` ([app/_tabs/index.tsx](../../app/_tabs/index.tsx)) duplicates `/`
+  ([app/index.tsx](../../app/index.tsx)). The `_tabs` version is a strictly inferior, earlier copy:
   - Hardcodes "Deep Breathing" instead of reading `currentExercise` from `useBreathing()`.
   - No `BreathingPageHeader` (so no support / scenes / archive / global-room entry points).
   - No `ExerciseSelectionSheet` and no `SupportSheet` (only an `ExerciseDetailSheet`).
@@ -187,12 +189,12 @@ Confirmed from [.expo/types/router.d.ts](../.expo/types/router.d.ts), both `/_ta
   - `BreathingPageHeader` with nav buttons: `app/index.tsx` yes — `app/_tabs/index.tsx` no.
   - `autoStart` param on Start: `app/index.tsx` yes — `app/_tabs/index.tsx` no.
 
-- **Duplicate settings screen** — `/_tabs/settings` ([app/_tabs/settings.tsx](../app/_tabs/settings.tsx))
-  is near-identical to `/settings` ([app/settings.tsx](../app/settings.tsx)). The only difference is
+- **Duplicate settings screen** — `/_tabs/settings` ([app/_tabs/settings.tsx](../../app/_tabs/settings.tsx))
+  is near-identical to `/settings` ([app/settings.tsx](../../app/settings.tsx)). The only difference is
   import style: `_tabs/settings.tsx` uses `@/...` absolute imports, `app/settings.tsx` uses `../...`
   relative imports. Same components, layout, and styles otherwise.
 
-- **Broken tab layout** — [app/_tabs/_layout.tsx](../app/_tabs/_layout.tsx) declares `learn` and
+- **Broken tab layout** — [app/_tabs/_layout.tsx](../../app/_tabs/_layout.tsx) declares `learn` and
   `meditate` tab screens with no backing files. If `/_tabs` were ever navigated to, those tabs would
   be broken/missing.
 
@@ -208,7 +210,7 @@ Confirmed from [.expo/types/router.d.ts](../.expo/types/router.d.ts), both `/_ta
 
 ## 3. Recommended system to keep
 
-**Keep the active flat `Stack` system rooted at [app/index.tsx](../app/index.tsx).**
+**Keep the active flat `Stack` system rooted at [app/index.tsx](../../app/index.tsx).**
 
 Rationale:
 
@@ -232,10 +234,10 @@ duplicate `_tabs` navigation system.
 
 ### Deleted
 
-- [app/_tabs/_layout.tsx](../app/_tabs/_layout.tsx) — orphaned `Tabs` navigator (references missing
+- [app/_tabs/_layout.tsx](../../app/_tabs/_layout.tsx) — orphaned `Tabs` navigator (references missing
   `learn`/`meditate`).
-- [app/_tabs/index.tsx](../app/_tabs/index.tsx) — duplicate, inferior home screen.
-- [app/_tabs/settings.tsx](../app/_tabs/settings.tsx) — near-duplicate of `app/settings.tsx`.
+- [app/_tabs/index.tsx](../../app/_tabs/index.tsx) — duplicate, inferior home screen.
+- [app/_tabs/settings.tsx](../../app/_tabs/settings.tsx) — near-duplicate of `app/settings.tsx`.
 
 After deleting all three, the `app/_tabs/` directory is empty and should be removed entirely.
 
@@ -243,13 +245,13 @@ After deleting all three, the `app/_tabs/` directory is empty and should be remo
 
 - None required in source code. No file imports from `app/_tabs/*` (verified: the only references to
   `_tabs` / `learn` / `meditate` in the repo are inside the `_tabs` files themselves and in the docs).
-- [.expo/types/router.d.ts](../.expo/types/router.d.ts) will regenerate automatically on the next
+- [.expo/types/router.d.ts](../../.expo/types/router.d.ts) will regenerate automatically on the next
   Expo Router run and drop `/_tabs` and `/_tabs/settings`. It is a generated artifact — do not edit
   by hand.
 
 ### Documentation to update (optional but recommended)
 
-- [docs/ARCHITECTURE.md](./ARCHITECTURE.md) — correct the inaccurate claim that `_tabs/` is excluded
+- [docs/ARCHITECTURE.md](ARCHITECTURE_2026-06.md) — correct the inaccurate claim that `_tabs/` is excluded
   from routing, and mark the directory as removed once the deletion lands.
 
 ---
@@ -287,14 +289,14 @@ Overall risk: **Low.** The deleted routes have no inbound navigation and are not
    - Confirm `learn.tsx` / `meditate.tsx` do not exist under `app/_tabs/`.
 
 2. **Delete the duplicate navigation files**
-   - Remove [app/_tabs/_layout.tsx](../app/_tabs/_layout.tsx)
-   - Remove [app/_tabs/index.tsx](../app/_tabs/index.tsx)
-   - Remove [app/_tabs/settings.tsx](../app/_tabs/settings.tsx)
+   - Remove [app/_tabs/_layout.tsx](../../app/_tabs/_layout.tsx)
+   - Remove [app/_tabs/index.tsx](../../app/_tabs/index.tsx)
+   - Remove [app/_tabs/settings.tsx](../../app/_tabs/settings.tsx)
    - Remove the now-empty `app/_tabs/` directory.
 
 3. **Regenerate / refresh router types**
    - Start the dev server (or run typecheck) so Expo Router regenerates
-     [.expo/types/router.d.ts](../.expo/types/router.d.ts); confirm `/_tabs` and `/_tabs/settings`
+     [.expo/types/router.d.ts](../../.expo/types/router.d.ts); confirm `/_tabs` and `/_tabs/settings`
      are gone and no other route entries changed.
 
 4. **Static checks**
@@ -314,7 +316,7 @@ npx tsc --noEmit   # if a typecheck script/path is available
    - Back navigation from each screen returns to home.
 
 6. **Update docs**
-   - Correct the `_tabs` routing claim in [docs/ARCHITECTURE.md](./ARCHITECTURE.md) and note the
+   - Correct the `_tabs` routing claim in [docs/ARCHITECTURE.md](ARCHITECTURE_2026-06.md) and note the
      directory was removed. Cross-link this decision.
 
 7. **Commit (only when asked)**

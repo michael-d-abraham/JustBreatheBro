@@ -10,8 +10,8 @@ type SettingsSheetScreenProps = {
   /** Secondary copy below the large title. */
   subtitle?: string;
   onClose: () => void;
-  children: React.ReactNode;
-  closeTestID: string;
+  children?: React.ReactNode;
+  closeTestID?: string;
   closeAccessibilityLabel?: string;
   onBack?: () => void;
   backLabel?: string;

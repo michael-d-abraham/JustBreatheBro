@@ -1,12 +1,14 @@
 > **Historical (retired 2026-10).** This reviews `hooks/useGlobalBreathingRoom.ts`, the server-clocked three-room breathing hook, which was deleted in the Global Room redesign (presence + pulses). Kept only as a record; for the current design see `AGENTS.md` §4c and `hooks/useGlobalPresence.ts`.
 
+> **ARCHIVED (Dec 2026).** Historical record. Do not use as current guidance; see `AGENTS.md`.
+
 # `useGlobalBreathingRoom` — Code Review
 
-Review of [`hooks/useGlobalBreathingRoom.ts`](../hooks/useGlobalBreathingRoom.ts).
+Review of [`hooks/useGlobalBreathingRoom.ts`](../../hooks/useGlobalBreathingRoom.ts).
 
 This is a **review/documentation-only** artifact. No source code was changed. Line numbers reference the hook file at the time of review (~553 lines).
 
-Primary consumer: [`app/global_room.tsx`](../app/global_room.tsx). Catalog/stats helpers are also used by [`app/global_room_picker.tsx`](../app/global_room_picker.tsx).
+Primary consumer: [`app/global_room.tsx`](../../app/global_room.tsx). Catalog/stats helpers are also used by [`app/global_room_picker.tsx`](../../app/global_room_picker.tsx).
 
 ---
 
@@ -26,7 +28,7 @@ It also exports standalone helpers that are **not** part of the hook's runtime s
 - `BREATH_ROOM_CATALOG`, `BREATH_ROOM_DEEP`, `BREATH_ROOM_BOX`, `BREATH_ROOM_EXTENDED_EXHALE`
 - `getBreathRoomCatalogEntry`, `isCanonicalBreathRoomId`
 - `fetchBreathRoomStats` (HTTP `GET /api/rooms`, used by the room picker)
-- Re-exports `getBreathRoomApiBaseUrl`, `getBreathRoomWsUrl` from [`lib/breathRoomBackend.ts`](../lib/breathRoomBackend.ts)
+- Re-exports `getBreathRoomApiBaseUrl`, `getBreathRoomWsUrl` from [`lib/breathRoomBackend.ts`](../../lib/breathRoomBackend.ts)
 
 ### Message types consumed (`s.onmessage`, lines 436-461)
 
@@ -109,7 +111,7 @@ State is split between values the screen actually reads and values that are comp
   - Phase dedupe key is `` `${rId}:${pSeq}` `` (line 253). A repeated key is ignored so a single phase never triggers `onPhaseStep` twice; the same `phaseSeq` in a *different* room is treated as new.
   - `skipBreathCueAudio` is set true on the first step after a room change (`roomChangedForAudio`, lines 256-257, 272) so inhale/exhale cue audio does not fire out of sync with the wall clock immediately after connect/switch.
 - **Room changes today happen via remount, not `switchRoom`**:
-  - `GlobalRoomPage` ([`app/global_room.tsx`](../app/global_room.tsx) lines ~475-495) holds `sessionKey` and `sessionRoomId`. `onReconnect` bumps `sessionKey`, fully remounting `GlobalRoomInner` (and thus the hook).
+  - `GlobalRoomPage` ([`app/global_room.tsx`](../../app/global_room.tsx) lines ~475-495) holds `sessionKey` and `sessionRoomId`. `onReconnect` bumps `sessionKey`, fully remounting `GlobalRoomInner` (and thus the hook).
   - The `initialRoomId` effect (lines 195-205) updates `selectedRoomId` and, if a socket is already open, re-sends `join` for the new room.
   - `switchRoom` (lines 500-515) is the intended in-place switch path but no consumer calls it (see Risks).
 
@@ -123,7 +125,7 @@ State is split between values the screen actually reads and values that are comp
 - **Error message clobbering**: `scheduleReconnect` always sets `wsError = "Connection lost — retrying…"`, which can briefly overwrite a more specific prior error (e.g. "Invalid WebSocket URL").
 - **Unbounded `attempt` counter**: the *delay* is capped at 45s, but `attempt` and `2 ** attempt` keep growing across a long outage. Cosmetic (clamped by `Math.min`) but worth noting.
 - **Many concerns in one file**: socket management, exponential backoff, clock sync, phase dedupe, presence, snapshot parsing, and the room catalog/stats helpers all live in one ~550-line module.
-- **Thin test coverage**: existing tests ([`hooks/__tests__/useGlobalBreathingRoom.test.ts`](../hooks/__tests__/useGlobalBreathingRoom.test.ts)) cover only URL/config resolution in `breathRoomBackend`, not the hook's state machine, dedupe, or timing logic.
+- **Thin test coverage**: existing tests ([`hooks/__tests__/useGlobalBreathingRoom.test.ts`](../../hooks/__tests__/useGlobalBreathingRoom.test.ts)) cover only URL/config resolution in `breathRoomBackend`, not the hook's state machine, dedupe, or timing logic.
 
 ---
 

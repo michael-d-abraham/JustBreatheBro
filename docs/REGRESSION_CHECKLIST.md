@@ -1,7 +1,34 @@
-# JustBreatheBro — Manual Regression Checklist
+# Manual testing
 
-> Run this checklist before any commit that touches session logic, audio, haptics, animation,
-> navigation, or settings. The "Run before commit" section at the bottom applies to every commit.
+Run the tier that matches the change. Report any tier you did not run.
+
+| Tier | When | What |
+|---|---|---|
+| **A** | Every app code change | The 30-second check below |
+| **B** | The change touches an area | A, plus that area's section |
+| **C** | App Store release or large merge | Everything, on the simulator and a real iPhone |
+
+| Area changed | Section | Real iPhone? |
+|---|---|---|
+| Session, timers, animation | 1 | For haptics |
+| Settings, sheets, storage | 2 | No |
+| Audio, app lifecycle | 3 | **Yes** |
+| Scenes, wallpaper | 4 | No |
+| Global Room | 5 | **Yes**, for haptics |
+| Explore, archive | 6 | No |
+| Navigation, routes | 7 | No |
+| Docs, tests or tooling only | None; run `npm run check` | No |
+
+The simulator cannot verify haptics, lock-screen audio or the silent switch.
+
+## Tier A: 30-second check
+
+- [ ] The app opens to home with the wallpaper and technique name.
+- [ ] **Start**: the ring animates, the phase label matches it, and the countdown runs.
+- [ ] Tapping the screen shows the controls, which then hide.
+- [ ] **Pause**: ring and countdown freeze; no audio or haptics follow.
+- [ ] **Resume**: continues from the frozen position, with nothing doubled.
+- [ ] **Exit**: returns home cleanly, and the soundscape keeps playing.
 
 ---
 
@@ -58,7 +85,7 @@
 
 ### 2b. Change breathing technique
 
-- [ ] On the home screen, open the exercise selection sheet.
+- [ ] On the home screen, open the technique dropdown.
 - [ ] Select a different breathing technique (e.g. switch from Deep Breathing to Box Breathing).
 - [ ] The selected technique name updates in the UI.
 - [ ] Tap start — the new timing is used in session (4-4-4-4 for Box, etc.).
@@ -66,12 +93,13 @@
 
 ### 2c. Save settings changes
 
-- [ ] Toggle sound off in settings; start a session — no audio cues play.
+- [ ] Home menu → Settings → Sounds & Haptics: toggle sound off; start a session — no audio cues play.
 - [ ] Toggle sound back on; start a session — cues play again.
 - [ ] Toggle haptics off; start a session — no haptic pulses.
 - [ ] Toggle haptics back on; start a session — pulses resume.
-- [ ] Change animation theme (grounded / calm / uplifting); ring colors update.
-- [ ] Close and reopen the app; all changed settings persist.
+- [ ] Change theme (grounded / calm / uplifting) in Scenes; app and ring colors update.
+- [ ] Force-quit and reopen: theme, wallpaper, technique and timer choice persist. Sound, haptics, tone,
+  soundscape and light/dark reset to defaults (current behavior, not a regression).
 
 ---
 
@@ -105,16 +133,15 @@
 
 ### 4a. Wallpapers load
 
-- [ ] Navigate to the scenes screen from the home screen.
+- [ ] Tap the tulip on home; the Scenes sheet opens.
 - [ ] All scene tiles render correctly (no blank or broken image tiles).
-- [ ] Tapping a tile shows a preview / applies the scene.
+- [ ] Tapping a tile applies the scene.
 
 ### 4b. Selection persists
 
 - [ ] Select a new scene.
-- [ ] Navigate back to the home screen — the selected wallpaper is applied.
+- [ ] Close the sheet — the selected wallpaper is applied.
 - [ ] Close and reopen the app — the selected wallpaper is still applied.
-- [ ] Selecting "none" or a default resets the wallpaper correctly.
 
 ---
 
@@ -126,7 +153,7 @@
 
 ### 5a. Join
 
-- [ ] Home → One Breath page → tap **Join**. There is no room picker or room dropdown.
+- [ ] Home → Connect page → tap **Join**. There is no room picker.
 - [ ] The Global Room opens: faint world map, one pulse button, status text at the top.
 - [ ] Status goes "Connecting…" → "Just you here for now" (or "N people here") with no error.
 - [ ] **Your dot** is visible, accent-coloured and slightly larger than others.
@@ -159,48 +186,16 @@
 
 ---
 
-## 6. Information Archive
+## 6. Explore and Tips
 
-### 6a. Archive loads
-
-- [ ] Tap the archive/library button on the home screen.
-- [ ] The archive screen loads without a blank state or crash.
-- [ ] At least several items (articles, books, videos) are listed.
-- [ ] Tapping a resource item opens a detail view or external link without crashing.
-- [ ] Search or filter (if present) returns relevant results.
-- [ ] Back navigation returns to the home screen correctly.
+- [ ] Home → Explore loads featured videos and articles without a blank state.
+- [ ] Tapping an item opens its link.
+- [ ] Home menu → Tips and tricks: list, detail and back all work.
 
 ---
 
-## Run before commit
+## 7. Navigation
 
-Run all three steps in order. Do not commit if any step fails.
-
-```bash
-# 1. Lint
-npm run lint
-
-# 2. Tests
-npm test
-
-# 3. git status — verify no unintended files are staged
-git status
-```
-
-After the commands above pass:
-
-**Manual app check (30-second smoke test):**
-- [ ] App launches without a crash.
-- [ ] Home screen renders (correct wallpaper, exercise shown).
-- [ ] Tap start — breathing session opens, ring animates.
-- [ ] Pause and resume — ring holds position, no doubled haptics.
-- [ ] Exit session — returns to home cleanly.
-- [ ] Soundscape plays throughout.
-
-Commit only after all of the above are green.
-
----
-
-*This checklist describes the expected behavior of the app as of the cleanup effort started
-2026-06-23. Update this document whenever a behavior change is intentional (new feature, fix,
-removal).*
+- [ ] Swiping and the bottom bar both move between Connect, Meditate and Explore.
+- [ ] Scenes and Settings open, close and reopen; Settings sub-screens go back correctly.
+- [ ] Deep links `/scenes` and `/support` redirect to home.
