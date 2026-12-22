@@ -22,6 +22,7 @@ Add one line per decision: date, choice, reason. Do not reopen one without new i
 | 2026-12 | Agent roles are one Overseer skill plus three project subagents, not a Cursor Project | Projects run in the cloud, the simulator is on Michael's Mac, and their shared context would be a second knowledge base |
 | 2026-12 | Storybook approved as a development-only dependency | For prototyping; it must stay out of release builds |
 | 2026-12 | Agents merge low-risk work themselves; Michael approves the rest (`DEV_SESSION.md`) | Solo developer: his time goes to design, risk and releases |
+| 2026-12 | Stay on Expo 54 for current work; upgrade to Expo 58 as its own project before April 2027 | Local Xcode 27 builds need the UIScene life cycle on iOS 27. Do not patch UIScene into Expo 54 or edit generated `ios/`. |
 
 ## Released versions
 
@@ -67,6 +68,15 @@ What agents can use on Michael's Mac to see and operate the app in the simulator
 - **Computer Use:** needs Accessibility and Screen Recording permission for Cursor. Not yet tried with this
   app.
 - **Maestro:** see `MAESTRO.md` for its current state.
+- **Xcode tap tools:** Cursor's `user-xcode` tools can tap through the app. They were tried only on iOS
+  27.3 with a temporary modified copy; try them on iOS 18.6 or 26.5 before relying on them. Xcode must be
+  open. If the agent is not approved, open `ios/JustBreatheBro.xcworkspace` with `XcodeOpenWorkspace` and
+  wait for Michael to approve it. Boot the simulator and install the app first. Then
+  `DeviceInteractionStartSession`, `DeviceInteractionSynthesize` to tap and capture the screen, and
+  `DeviceInteractionEndSession` when done. Send one command at a time. Take tap positions from the
+  hierarchy file, not the screenshot. Session controls hide after about 3.5 seconds, so show and press
+  them in one command, for example `t 201 660 w 1 t 206 784 w 1` on the iPhone 18 Pro. Never use these
+  tools to change the Xcode project, its settings, Info.plist or entitlements.
 
 ## Outside services
 
@@ -89,4 +99,11 @@ What agents can use on Michael's Mac to see and operate the app in the simulator
   outside the sandbox.
 - `ios/` and `android/` are generated and ignored by git. Change native settings through `app.json`.
 - Xcode 27 replaced Simulator.app with Device Hub. `npm install` patches Expo 54 CLI lookups, and `./plugins/withIosPodDeploymentTarget` raises every pod target, including resource bundles, to iOS 15.1.
+- Local Xcode 27 builds of this Expo 54 app close a few seconds after opening on iOS 27. The device log
+  says `UIScene life cycle is required for apps built with this SDK.` Expo 54 does not use that life
+  cycle. Until the Expo 58 upgrade, test on the iOS 18.6 or 26.5 simulator. Closing on iOS 27 is a known
+  issue. Expo's docs say EAS builds Expo 54 with Xcode 26 by default, so App Store releases should be
+  fine for now; our EAS build logs have not been checked. From April 2027, Apple requires uploads to be
+  built with the iOS 27 SDK. The Expo 58 upgrade is the real fix:
+  https://github.com/expo/fyi/blob/main/ios-scene-lifecycle.md
 - `expo start --web` is not a valid check: audio, haptics and sheets behave differently there.
