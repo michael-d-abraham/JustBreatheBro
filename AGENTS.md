@@ -14,7 +14,7 @@ Each fact has one owner. Update the owner; link to it from elsewhere instead of 
 | What is happening now, recent decisions, blockers | `docs/SESSION_LOG.md` (read at session start) |
 | Roles, workflow paths, approvals, handoffs, starting/ending sessions | `docs/DEV_SESSION.md` |
 | Code map, critical-system invariants, conventions | `docs/ARCHITECTURE.md` |
-| Accessibility, lifecycle, audio, haptics, performance, release | `docs/IOS_STANDARDS.md` |
+| Accessibility, layout, lifecycle, audio, haptics, performance, using the device, release | `docs/IOS_STANDARDS.md` |
 | Settled decisions, backend, persistence, tooling quirks | `docs/PROJECT_KNOWLEDGE.md` |
 | Manual testing tiers A/B/C | `docs/REGRESSION_CHECKLIST.md` |
 | Simulator UI flows | `docs/MAESTRO.md` |
