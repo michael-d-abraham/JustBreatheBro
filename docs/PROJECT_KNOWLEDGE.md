@@ -22,7 +22,7 @@ Add one line per decision: date, choice, reason. Do not reopen one without new i
 | 2026-12 | Agent roles are one Overseer skill plus three project subagents, not a Cursor Project | Projects run in the cloud, the simulator is on Michael's Mac, and their shared context would be a second knowledge base |
 | 2026-12 | Storybook approved as a development-only dependency | For prototyping; it must stay out of release builds |
 | 2026-12 | Agents merge low-risk work themselves; Michael approves the rest (`DEV_SESSION.md`) | Solo developer: his time goes to design, risk and releases |
-| 2026-12 | Stay on Expo 54 for current work; upgrade to Expo 58 as its own project before April 2027 | Local Xcode 27 builds need the UIScene life cycle on iOS 27. Do not patch UIScene into Expo 54 or edit generated `ios/`. |
+| 2026-12 | Upgrade to Expo 58 now as its own project; add Storybook after that; plan a release later | Not doing a full release yet. Local Xcode 27 builds need the UIScene life cycle on iOS 27. Do not patch UIScene into Expo 54 or edit generated `ios/`. |
 
 ## Released versions
 
