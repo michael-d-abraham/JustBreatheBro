@@ -3,7 +3,7 @@
 A snapshot, not a history or a task list. Replace entries as they change and keep it under 40 lines.
 Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work in git.
 
-**Updated:** 2026-12-21
+**Updated:** 2026-12-22
 
 ## State
 
@@ -16,9 +16,10 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## Next
 
-1. Add Storybook (approved). Check it works with Expo 54 and Sentry's Metro config.
-2. Ship the finished Expo 54 work. Then upgrade to Expo 58 as its own project before April 2027.
-3. Later: session screen VoiceOver, contrast, and pause-hide issues in `IOS_STANDARDS.md`.
+1. Upgrade to Expo 58 as its own project.
+2. Add Storybook after the upgrade.
+3. Plan a release later.
+4. Later: session screen VoiceOver, contrast, and pause-hide issues in `IOS_STANDARDS.md`.
 
 ## Paused
 
