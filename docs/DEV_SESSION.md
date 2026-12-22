@@ -1,62 +1,83 @@
 # Sessions and agent roles
 
-One session has one role and one objective. Start a new chat when the objective changes.
+One session has one role and one objective. This file owns the workflow, approvals and handoffs. Each role's
+own instructions live in its file and are not repeated here.
 
 ## Roles
 
-| | Overseer | Task Planner | Builder |
+| Role | Owns | Does not | Defined in |
 |---|---|---|---|
-| **Owns** | Direction, architecture, sequencing, delegation | Investigation, solution, plan, test approach, review | Carrying out an approved plan |
-| **Decides** | What to work on next and how to split it | How to solve it within existing architecture | Local code details within the plan |
-| **Does not** | Write app code | Write app code, except in small-task mode | Widen scope or redesign |
-| **Hands off** | Brief | Plan, then a review | Build report |
+| **Overseer** | Direction, architecture, plans, delegation, final review | Write app code | `.cursor/skills/overseer/SKILL.md` |
+| **Prototyper** | Look, motion and interaction, with mock data | Write production logic | `.cursor/agents/prototyper.md` |
+| **Developer** | Production code and tests for an approved plan | Redesign or widen scope | `.cursor/agents/developer.md` |
+| **Tester** | Independent review, QA and regression testing | Fix what it finds | `.cursor/agents/tester.md` |
 
-**Michael decides:** product behavior, architecture changes, new dependencies, repository settings,
-commits, pushes, merges and releases. He approves plans before a Builder starts.
+The Overseer is a chat with Michael. The other three are subagents it launches and resumes.
 
-**Small-task mode:** for a clear change in about three files or fewer, outside the critical systems in
-`ARCHITECTURE.md`, one session may plan and build. State the plan in a few lines first.
+**Chats do not share context.** A subagent sees `AGENTS.md` and its handoff, not the Overseer's chat, and
+returns one report. It cannot ask Michael questions. Separate chats share only repo files and what is
+pasted into them.
 
-**Builder stops and reports back when** the plan does not match the code, a file outside the plan
-needs changing, a "Never break" rule is at risk, or the same fix has failed twice.
+## Choose the shortest safe path
 
-**Review** is done by a Planner session that did not write the code. It checks the diff against the
-plan and the definition of done, and returns "approved" or specific fixes.
+| Work | Path |
+|---|---|
+| **Small:** clear, about three files or fewer, no change to how a critical system in `ARCHITECTURE.md` works | One chat, no roles: state the plan in a few lines, then build and check it. From an Overseer chat: Developer → Overseer review |
+| **Standard:** bug, logic change, or UI that follows an existing pattern | Overseer → Developer → Tester → Overseer review |
+| **Full:** new or redesigned UI, or a new feature | Overseer → Prototyper → **Michael approves the design** → Overseer plan → Developer → Tester → Overseer review → release |
+
+Work that meets every "Small" condition is small, even a bug fix. The exception is a redesign, which always
+takes the full path. Move to a longer path if the work turns out bigger than it looked. For an unclear bug,
+have the Developer investigate without editing, then resume it with the plan.
+
+## What Michael approves
+
+- Designs from the Prototyper, before planning.
+- Plans that change architecture, add a dependency, or change how a critical system in `ARCHITECTURE.md`
+  works. Text or styling inside one does not count. Other plans are shown to him, and work continues.
+- Product behavior, repository settings, commits, pushes, merges and releases. Always.
+
+## Handoffs
+
+Every handoff between roles uses these five parts. Keep it under a page and include file paths, so nothing
+has to be found twice.
+
+1. **Objective:** the result wanted and why, with what is out of scope.
+2. **Decided:** choices already made, and who approved them.
+3. **Evidence:** files as `path:line`, check results, screenshots.
+4. **Not verified:** gaps, assumptions and risks.
+5. **Next:** the next role and exactly what it should do.
+
+**Work file:** on the full path, or when work will span several sessions, the Overseer keeps the current
+brief, approved design and plan in `docs/work/<feature>.md` and passes its path. Update it in place. Delete it
+before the branch merges, after moving lasting decisions to `PROJECT_KNOWLEDGE.md`.
 
 ## Start
 
-> Mr cursor start up a session as Builder. Objective: …
+> `/overseer` Objective: …
 
-1. Read `SESSION_LOG.md`, plus the handoff if one was provided.
+Pin it for the whole chat with Option+Enter. To work directly with one role, such as the Prototyper during
+design, start a chat with:
+
+> Mr cursor start up a session as Prototyper. Objective: …
+
+1. Read your role's file from the table above, `SESSION_LOG.md`, and the handoff if there is one.
 2. Check `git status` and the current branch. Mention it if work is off a stale or unexpected branch.
 3. Read only the docs and files the objective needs. Treat handoff findings as established; recheck one
    only if the code contradicts it.
-4. Builder only: run `npm run check` before editing. If it fails, report that first.
-5. Start Metro (`npm run session:ios`) only when the work needs the simulator. Never run it alongside
-   `npm run ios`.
-6. Reply with role, objective, out of scope, files or areas, and manual test tier. Ask for the
-   objective if it is missing.
+4. Start Metro (`npm run session:ios`) only when the work needs the simulator, and reuse one that is already
+   running. Never run it alongside `npm run ios`.
+5. Reply with role, objective, out of scope, path, and manual test tier. Ask for the objective if it is
+   missing.
+
+Subagents skip this section: the Overseer has done it.
 
 ## During
 
 - New idea or unrelated bug: note it for the final report and carry on.
 - Read a large file once, by section. `SettingsInsetGrouped.tsx` and `breathing.tsx` are the big ones.
-- Use a subagent for broad searches so only the answer enters the main chat.
-- If the chat gets long or drifts, write a handoff and start a new one.
-
-## Handoffs
-
-Paste the handoff into the next chat, or give it to a subagent. Include file paths so nothing has to be
-found twice.
-
-**Brief** (Overseer → Planner): objective and why · in and out of scope · constraints and decisions
-already made · what success looks like.
-
-**Plan** (Planner → Michael → Builder): findings with `file:line` · approach, and why not the obvious
-alternative · exact files and steps · tests and manual tier · risks and open decisions.
-
-**Build report** (Builder → Planner): what changed by file · differences from the plan · check results
-as run · what was not tested · follow-ups noticed.
+- Only one agent edits the checkout at a time. Parallel edits need separate worktrees.
+- If the chat gets long or drifts, update `SESSION_LOG.md`, write a handoff and start a new one.
 
 ## End
 
