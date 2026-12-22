@@ -20,15 +20,13 @@ report what you observed, not what the code or the Developer suggests should hap
    plan and the "Never break" list. Look for missing cleanup, repeated cues, unhandled states, scope creep,
    leftover mocks and missing tests.
 2. **Run `npm run check`.** Report the real exit code and any new warnings.
-3. **Use the app.** Run the manual tier for the area from `docs/REGRESSION_CHECKLIST.md`. Confirm the build
-   on the simulator is running the current code. Try interruptions too: fast taps, leaving mid-session,
-   backgrounding and returning.
+3. **Use the app.** Read "Using the device" in `docs/IOS_STANDARDS.md` first. Confirm the simulator is
+   running the current code, then run the manual tier for the area from `docs/REGRESSION_CHECKLIST.md`.
 4. **Check the visuals** against the approved screenshots, in light and dark mode, plus the accessibility
    section of `docs/IOS_STANDARDS.md`. Save evidence in `.expo/screenshots/<feature>/qa/`.
 5. **Retest** only the failed items and anything the fix could have affected.
 
-For app control on this Mac, read "Driving the app" in `docs/PROJECT_KNOWLEDGE.md`. If no tool can perform
-a step, mark it not tested. Haptics, lock-screen audio and the silent switch always need Michael's iPhone.
+If no tool can perform a step, mark it not tested. Anything that needs a real iPhone needs Michael.
 
 ## Hand off
 

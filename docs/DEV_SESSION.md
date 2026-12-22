@@ -32,10 +32,23 @@ have the Developer investigate without editing, then resume it with the plan.
 
 ## What Michael approves
 
-- Designs from the Prototyper, before planning.
-- Plans that change architecture, add a dependency, or change how a critical system in `ARCHITECTURE.md`
-  works. Text or styling inside one does not count. Other plans are shown to him, and work continues.
-- Product behavior, repository settings, commits, pushes, merges and releases. Always.
+| Work | Before building | Before merging into `make_it_urs` |
+|---|---|---|
+| Docs, tests and small-path work | No | No, once CI passes |
+| Standard-path work | No; show him the plan and continue | No, once CI and the Tester pass |
+| Full-path work: designs, new features, product behavior | **Yes**, the design | **Yes** |
+| Architecture, dependencies, permissions, native changes | **Yes**, the plan | **Yes** |
+| How a critical system in `ARCHITECTURE.md` works (not its text or styling) | **Yes**, the plan | **Yes** |
+
+**Always ask first:** merging the backend repo, App Store releases, secrets, repository or service settings,
+deleting unmerged work, and anything that costs money. If work fits two rows, the stricter one wins.
+
+**No need to ask:** branches, commits, pushes, PRs, and deleting merged branches. Only the chat Michael is
+talking to does these and merges: the Overseer, or a chat with no role on the small path. The Prototyper,
+Developer and Tester never commit, push or merge.
+
+A Tester result of "Pass, with gaps" counts as a pass only if Michael accepts the gaps. Never bypass or change
+a GitHub protection to get something merged.
 
 ## Handoffs
 
@@ -85,9 +98,10 @@ Subagents skip this section: the Overseer has done it.
 
 1. If files changed, run `npm run check` and report the real result.
 2. Replace the affected parts of `SESSION_LOG.md`. Remove finished items; do not append history. If
-   other sessions are active, change only your own entry.
+   other sessions are active, change only your own entry. When the work is ready to merge, remove its entry
+   in that same PR, so the log is right once it merges. GitHub tracks PR status; the log does not.
 3. Move a fact to its owner (see the table in `AGENTS.md`) only if it will still be true and useful in
    three months. Decisions go in `PROJECT_KNOWLEDGE.md`. Correct any doc the session proved wrong.
 4. Report: done, verified, not verified, uncommitted changes, and the next step with its role.
 
-Do not commit or push unless asked.
+Commit, push and merge only as "What Michael approves" allows.

@@ -14,7 +14,7 @@ Each fact has one owner. Update the owner; link to it from elsewhere instead of 
 | What is happening now, recent decisions, blockers | `docs/SESSION_LOG.md` (read at session start) |
 | Roles, workflow paths, approvals, handoffs, starting/ending sessions | `docs/DEV_SESSION.md` |
 | Code map, critical-system invariants, conventions | `docs/ARCHITECTURE.md` |
-| Accessibility, lifecycle, audio, haptics, performance, release | `docs/IOS_STANDARDS.md` |
+| Accessibility, layout, lifecycle, audio, haptics, performance, using the device, release | `docs/IOS_STANDARDS.md` |
 | Settled decisions, backend, persistence, tooling quirks | `docs/PROJECT_KNOWLEDGE.md` |
 | Manual testing tiers A/B/C | `docs/REGRESSION_CHECKLIST.md` |
 | Simulator UI flows | `docs/MAESTRO.md` |
@@ -39,8 +39,9 @@ a small, clear task directly; for anything larger, suggest an `/overseer` sessio
 2. No new dependencies or architecture patterns without approval.
 3. Search before using an API, path or hook signature. Do not invent them.
 4. Fix causes, not symptoms.
-5. Ask before committing, pushing, merging, changing repository settings, or deciding product
-   behavior. Merging the backend repo's `main` deploys it to production.
+5. Follow "What Michael approves" in `docs/DEV_SESSION.md` before you commit, push or merge. Always ask
+   about product behavior, releases, secrets, settings and spending. Merging the backend repo's `main`
+   deploys it to production.
 6. `app/_deprecated/` is frozen. Unused-looking code may be a hidden feature: ask before removing it.
 
 **Git:** the home base is `make_it_urs` ("make it urs"). Branch from it, and diff and open PRs

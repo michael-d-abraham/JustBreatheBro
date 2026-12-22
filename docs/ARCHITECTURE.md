@@ -99,7 +99,7 @@ App keys live in `lib/storage.ts`: `breathing_exercises`, `current_exercise`, `b
   already editing those lines.
 - Import order: third-party, then `@/`, then React Native.
 - Put testable logic in pure `lib/` functions. Tests go in the nearest `__tests__/`; shared test helpers
-  go in `jest/`.
+  go in `jest/`. Test what the user would see or hear, not internal state.
 - Colors come from theme tokens, not literals.
 - React Compiler is on. Add `useMemo` or `useCallback` only for a specific reason.
 - `StyleSheet.create` inside a component is intentional where styles depend on theme tokens.

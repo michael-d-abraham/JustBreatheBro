@@ -13,6 +13,13 @@ Applies to new and changed code. Existing gaps are listed at the end; fix them o
 - Never rely on color, sound or haptics alone to convey a phase or state.
 - Check text contrast in light and dark mode, and over each wallpaper.
 
+## Layout and gestures
+
+- Keep text and controls inside the safe area and clear of the keyboard. Backgrounds can reach the edges.
+- Every control visibly responds to a press. There is no hover.
+- Swiping back and swiping a sheet down work as iOS users expect. A custom gesture also needs a visible
+  control that does the same thing.
+
 ## App lifecycle
 
 - `inactive` also fires for Control Center and notifications. Treat it as "left the app" only on purpose.
@@ -31,33 +38,49 @@ Applies to new and changed code. Existing gaps are listed at the end; fix them o
 - The audio mode is set once in `_layout.tsx`. It plays through the silent switch and uses `doNotMix`, so it
   interrupts other audio. Changing it is a product decision.
 - Leaving a session stops the cues; the soundscape continues on home by design.
-- Test audio on a real iPhone: silent switch, lock screen, a call or alarm, and headphones disconnecting.
 
 ## Haptics
 
 - Respect `settings.hapticsEnabled`, and handle devices without haptics quietly.
 - Use the existing hooks. Do not call `expo-haptics` for session phases or room pulses directly.
-- Pausing or leaving cancels pending pulses. Feel can only be judged on a real iPhone.
+- Pausing or leaving cancels pending pulses.
 
 ## Performance
 
 - Animate with Reanimated shared values on the UI thread, not React state per frame.
 - Keep the breathing screen's render tree light; no network or storage work during a session.
 - Size images for their display, and use lists for long content.
-- Judge smoothness in a release build on a real device, not in development mode.
+
+## Using the device
+
+For anyone checking the app, agent or human. An app is held in a hand, gets interrupted, and keeps its state;
+do not test it like a web page. Tools are in "Driving the app" in `PROJECT_KNOWLEDGE.md`.
+
+- **Act like a finger:** tap, swipe, hold and drag, including fast and repeated taps.
+- **Look, act, wait, look again.** Let transitions settle and check the screen before the next step. Looping
+  animations never finish, so wait for an element, not for stillness.
+- **Find elements by label or `testID`,** not by guessed position.
+- **Interrupt it:** leave mid-session, lock the phone, switch apps, and come back.
+- **Try the extremes:** smallest iPhone, largest text, dark mode, Reduce Motion and VoiceOver.
+- **Record video for motion.** A screenshot cannot show whether an animation feels right.
+- **Fully close and reopen the app** before calling something fixed. Fast Refresh can hide startup and
+  saved-data bugs.
+- **Know the simulator's limits.** `REGRESSION_CHECKLIST.md` lists what needs a real iPhone.
 
 ## Release verification
 
 - [ ] `npm run check` passes on the exact commit being released, and CI is green.
 - [ ] `version` in `app.json` is raised. EAS manages the build number.
 - [ ] Tier C passes on a real iPhone using a TestFlight or release build, not the dev client.
-- [ ] Upgrading over the current App Store version keeps the saved technique, theme and wallpaper.
+- [ ] A fresh install works, and upgrading over the App Store version keeps the technique, theme and wallpaper.
 - [ ] VoiceOver, larger text, Reduce Motion, light and dark mode, small iPhone and iPad are checked.
 - [ ] The backend still supports the App Store version already installed. See `PROJECT_KNOWLEDGE.md`.
 - [ ] Privacy, Terms and support links open the right pages. No placeholder screens ship by accident.
 - [ ] New permissions, data collection or native modules are reflected in the App Store privacy details.
 - [ ] A test error reaches Sentry with the right version.
 - [ ] The released version and commit are recorded in `PROJECT_KNOWLEDGE.md`.
+- [ ] `PROJECT_KNOWLEDGE.md`, `ARCHITECTURE.md` and `SESSION_LOG.md` still match the code. Outdated entries
+  are corrected or removed.
 
 ## Known gaps
 
