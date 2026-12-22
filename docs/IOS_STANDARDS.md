@@ -58,6 +58,8 @@ Applies to new and changed code. Existing gaps are listed at the end; fix them o
 - [ ] New permissions, data collection or native modules are reflected in the App Store privacy details.
 - [ ] A test error reaches Sentry with the right version.
 - [ ] The released version and commit are recorded in `PROJECT_KNOWLEDGE.md`.
+- [ ] `PROJECT_KNOWLEDGE.md`, `ARCHITECTURE.md` and `SESSION_LOG.md` still match the code. Outdated entries
+  are corrected or removed.
 
 ## Known gaps
 
