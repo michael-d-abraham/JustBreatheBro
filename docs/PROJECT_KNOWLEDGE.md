@@ -21,6 +21,7 @@ Add one line per decision: date, choice, reason. Do not reopen one without new i
 | 2026-12 | `AGENTS.md` is the only always-loaded file; `.cursorrules` was merged into it | Less repeated context, one owner per fact |
 | 2026-12 | Agent roles are one Overseer skill plus three project subagents, not a Cursor Project | Projects run in the cloud, the simulator is on Michael's Mac, and their shared context would be a second knowledge base |
 | 2026-12 | Storybook approved as a development-only dependency | For prototyping; it must stay out of release builds |
+| 2026-12 | Agents merge low-risk work themselves; Michael approves the rest (`DEV_SESSION.md`) | Solo developer: his time goes to design, risk and releases |
 
 ## Released versions
 
@@ -61,6 +62,15 @@ What agents can use on Michael's Mac to see and operate the app in the simulator
 - **Computer Use:** needs Accessibility and Screen Recording permission for Cursor. Not yet tried with this
   app.
 - **Maestro:** see `MAESTRO.md` for its current state.
+
+## Outside services
+
+- **GitHub:** `make_it_urs` accepts changes only through a PR with the `check` job passing. The backend's
+  `main` needs a PR but has no CI. Neither, nor `main` here, allows force pushes or deletion. The repos are
+  public, so anything committed is exposed. Merged branches are deleted automatically in this repo.
+- **Sentry:** agents use the Sentry connection in `.cursor/mcp.json`, which needs a sign-in. It can change
+  things, but only read from it unless Michael asks. Development builds report too, so check the `environment`
+  tag before treating an error as a real user's.
 
 ## Tooling quirks
 
