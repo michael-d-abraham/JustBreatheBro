@@ -17,6 +17,8 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 ## Next
 
 1. Add Storybook (approved). Check it works with Expo 54 and Sentry's Metro config.
+2. Ship the finished Expo 54 work. Then upgrade to Expo 58 as its own project before April 2027.
+3. Later: session screen VoiceOver, contrast, and pause-hide issues in `IOS_STANDARDS.md`.
 
 ## Paused
 
@@ -32,4 +34,5 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## Known broken
 
+- Local Xcode 27 builds close on iOS 27: UIScene life cycle is required. Test on iOS 18.6 or 26.5.
 - Both Maestro flows look for the text "Relax", which is no longer on the home screen.

@@ -84,7 +84,10 @@ do not test it like a web page. Tools are in "Driving the app" in `PROJECT_KNOWL
 
 ## Known gaps
 
-- `BreathingSessionLayout.tsx`: the info button has no label or role, and is 28 pt.
+- `BreathingSessionLayout.tsx`: the info button has no label or role, is 28 pt, and VoiceOver reads only
+  "i". The settings button in `BreathingControls.tsx` has no VoiceOver label. Bottom session controls are
+  hard to see against the dark pot. `breathing.tsx` hides the controls after a few seconds even while the
+  session is paused.
 - Reduce Motion is handled only in the Global Room.
 - `breathing.tsx` records backgrounding as a session exit but does not pause the session clock or haptics.
 - Nothing keeps the screen awake during a session.
