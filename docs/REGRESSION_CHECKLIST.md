@@ -25,9 +25,9 @@ real iPhone in a release build. How to operate the app: "Using the device" in `I
 ## Tier A: 30-second check
 
 - [ ] The app opens to home with the wallpaper and technique name.
-- [ ] **Start**: the ring animates, the phase label matches it, and the countdown runs.
+- [ ] **Start**: the ring animates, the phase label matches it, and the guide dots move.
 - [ ] Tapping the screen shows the controls, which then hide.
-- [ ] **Pause**: ring and countdown freeze; no audio or haptics follow.
+- [ ] **Pause**: ring, phase label and guide dots freeze; no audio or haptics follow.
 - [ ] **Resume**: continues from the frozen position, with nothing doubled.
 - [ ] **Exit**: returns home cleanly, and the soundscape keeps playing.
 
@@ -40,7 +40,7 @@ real iPhone in a release build. How to operate the app: "Using the device" in `I
 - [ ] From the home screen, tap the start button.
 - [ ] The breathing screen opens and the ring animation begins expanding immediately.
 - [ ] The phase label (inhale / hold / exhale) matches the ring direction.
-- [ ] The countdown timer decrements each second.
+- [ ] Guide dots fill on inhale and empty on exhale.
 - [ ] Inhale and exhale audio cues play at the correct phase transitions (if sound is on).
 - [ ] Haptic pulses fire throughout each phase (if haptics is on).
 - [ ] No duplicate audio triggers on the first inhale.
@@ -49,7 +49,7 @@ real iPhone in a release build. How to operate the app: "Using the device" in `I
 
 - [ ] Tap the pause button mid-session.
 - [ ] The ring animation freezes at its current position (no snap to start/end).
-- [ ] The countdown timer stops.
+- [ ] The phase label and guide dots freeze with the ring.
 - [ ] Audio stops immediately; no trailing cue sounds.
 - [ ] Haptic pulses stop; no residual pulses after pause.
 - [ ] The play button becomes visible.
@@ -58,7 +58,7 @@ real iPhone in a release build. How to operate the app: "Using the device" in `I
 
 - [ ] Tap play after pausing.
 - [ ] The ring continues from its frozen position — it does not restart from idle.
-- [ ] The countdown timer resumes from the remaining time.
+- [ ] The phase label and guide dots resume from the frozen position.
 - [ ] Audio cues resume in sync with the current phase.
 - [ ] Haptic pulses resume; they are not doubled on resume.
 - [ ] Phase does not skip or jump on resume.

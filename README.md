@@ -37,15 +37,10 @@ This project means a lot to me. Thanks for checking it out.
 
 ## Tech stack
 
-| Layer | Technology |
-|---|---|
-| Framework | React Native `0.81` + Expo `~54` (Expo Router) |
-| Animation | `react-native-reanimated` + `react-native-svg` |
-| Audio | `expo-audio` |
-| Haptics | `expo-haptics` |
-| Storage | AsyncStorage |
-| Realtime | WebSockets (Node service on Render) |
-| Monitoring | Sentry |
+Current versions, commands, and invariants live in [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
+The app is Expo and React Native with Expo Router. Animation uses Reanimated and SVG. Audio and haptics
+use `expo-audio` and `expo-haptics`. Settings persist in AsyncStorage. The Global Room uses WebSockets.
+Crashes go to Sentry.
 
 Session flow, timers, animation, audio, and haptics are orchestrated through layered hooks
 (`useBreathingCycle`, `useBreathingAnimation`, `useBreathingAudio`, `useBreathingHaptics`),
@@ -55,20 +50,17 @@ with global settings state in `contexts/`.
 
 ## Getting started
 
-**Prerequisites:** Node.js, npm, Expo CLI (`npm install -g expo-cli`), and either Xcode (iOS) or Android Studio (Android).
+iOS is the live platform. Android is not live yet. Daily work uses a development client, not Expo Go.
+
+**Prerequisites:** Node 24, npm, and Xcode. Exact versions are in `docs/ARCHITECTURE.md`.
 
 ```bash
-# Install dependencies
 npm install
-
-# Start the Expo dev server
-npm start
-
-# Run on a specific platform
-npm run ios        # requires Xcode
-npm run android    # requires Android Studio
-npm run web
+npm run ios           # first install, or after a native dependency / app.json change
+npm run session:ios   # Metro for daily work
 ```
+
+`npm start` and `npm run web` exist, but web is not a valid check for audio, haptics, or sheets.
 
 ---
 
@@ -76,13 +68,12 @@ npm run web
 
 | Script | Command | Notes |
 |---|---|---|
-| `npm start` | `expo start` | Starts the Expo dev server |
-| `npm run ios` | `expo run:ios` | Build and run on iOS simulator / device |
-| `npm run android` | `expo run:android` | Build and run on Android emulator / device |
-| `npm run web` | `expo start --web` | Run in browser |
+| `npm run session:ios` | `expo start --dev-client` | Metro for daily iOS work |
+| `npm run ios` | `expo run:ios` | Native rebuild and install |
+| `npm run check` | lint + types + tests | CI runs the same command |
 | `npm run lint` | `expo lint` | ESLint via Expo config |
-| `npm test` | `jest` | Runs the Jest test suite |
-| `npm run check` | lint + types + tests | Run before every commit; CI runs the same |
+| `npm test` | `jest` | Jest test suite |
+| `npm start` | `expo start` | Generic Expo server; prefer `session:ios` |
 
 ---
 

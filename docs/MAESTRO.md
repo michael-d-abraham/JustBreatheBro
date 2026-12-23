@@ -2,8 +2,9 @@
 
 Local iOS Simulator smoke tests for Tier A navigation (home → breathing pause/resume/exit, home → Scenes → close). Not run in CI yet.
 
-> **Status (Dec 2026): both flows are expected to fail.** They look for the text "Relax", which is no longer
-> on the home screen. Match `home.start-button` instead, then confirm with three passes.
+> **Status (Dec 2026): both flows are expected to fail.** They look for the text "Relax". The home tabs are
+> now Connect, Meditate and Explore, and the start control is labeled Start (`home.start-button`). Match
+> those, then confirm with three passes.
 
 **appId:** `com.michaelabraham.breathbro`
 
@@ -82,7 +83,7 @@ On the breathing screen, header and controls hide after ~3s and use `pointerEven
 ### Flaky waits
 
 - After Start, wait for `"Inhale"` (Deep Breathing default; ~100ms `autoStart` + render). Use `extendedWaitUntil` (~5s).
-- After exit, wait briefly for `home.start-button`.
+- After exit, wait briefly for `home.start-button`. Do not wait for the text "Relax".
 - Do not assert wallpaper or technique names — AsyncStorage may differ between runs.
 
 ### App not found / wrong app
