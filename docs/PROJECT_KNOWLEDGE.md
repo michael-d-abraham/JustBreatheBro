@@ -23,6 +23,7 @@ Add one line per decision: date, choice, reason. Do not reopen one without new i
 | 2026-12 | Storybook approved as a development-only dependency | For prototyping; it must stay out of release builds |
 | 2026-12 | Agents merge low-risk work themselves; Michael approves the rest (`DEV_SESSION.md`) | Solo developer: his time goes to design, risk and releases |
 | 2026-12 | Upgrade to Expo 58 now as its own project; add Storybook after that; plan a release later | Not doing a full release yet. Local Xcode 27 builds need the UIScene life cycle on iOS 27. Do not patch UIScene into Expo 54 or edit generated `ios/`. |
+| 2026-12 | Keep Sentry 8.33 or newer on Expo 58 | 8.28 has an Expo Router problem. `expo-doctor` may still ask for `~8.28.1`. |
 
 ## Released versions
 
@@ -53,30 +54,29 @@ changing it. To place dots in other countries, connect a `ws` client with a head
 
 ## Driving the app
 
-What agents can use on Michael's Mac to see and operate the app in the simulator.
+What agents can use on Michael's Mac to see and operate the app in the simulator. How to behave while
+testing is in "Using the device" in `IOS_STANDARDS.md`.
 
 - **Launch and screenshot:** `xcrun simctl` works for install, launch, `openurl` and
-  `io booted screenshot <path>`.
+  `io booted screenshot <path>`. If several simulators are running, use the device ID instead of `booted`.
 - **Change conditions:** `xcrun simctl ui booted appearance dark` and `… content_size
   accessibility-extra-large`. VoiceOver: `xcrun devicectl device settings voiceover --device <id> --enable`.
   Put settings back afterwards.
 - **Record motion:** `xcrun simctl io booted recordVideo <path>`; stop it with Ctrl+C.
-- If several simulators are running, use the device ID instead of `booted`.
-- **Tap through screens:** a temporary XCUITest project outside the repo works. Looping animations never go
-  idle, so some taps wait about 60 seconds. Tapping the breathing ring toggles pause. Delete old test builds
-  first, or a stale one may run.
-- **Computer Use:** needs Accessibility and Screen Recording permission for Cursor. Not yet tried with this
-  app.
+- **Preferred taps:** Cursor's `user-xcode` Device Interaction tools. They were used on iOS 27.3 with the
+  current SDK 58 development build. Xcode must be open. If the agent is not approved, open
+  `ios/JustBreatheBro.xcworkspace` with `XcodeOpenWorkspace` and wait for Michael to approve it. Boot the
+  simulator and install the app first. Then `DeviceInteractionStartSession`, `DeviceInteractionSynthesize`
+  to tap and capture the screen, and `DeviceInteractionEndSession` when done. Send one command at a time.
+  Take tap positions from the hierarchy file, not the screenshot. Session controls hide after about 3.5
+  seconds, so show and press them in one command, for example `t 201 660 w 1 t 206 784 w 1` on the iPhone
+  18 Pro. Never use these tools to change the Xcode project, its settings, Info.plist or entitlements.
+- **Fallback taps:** a temporary XCUITest project outside the repo. Looping animations never go idle, so
+  some taps wait about 60 seconds. Tapping the inner breathing ring also toggles pause. Delete old test
+  builds first, or a stale one may run.
+- **Computer Use:** needs Accessibility and Screen Recording permission for Cursor. It has not been the
+  path used for this app's checks.
 - **Maestro:** see `MAESTRO.md` for its current state.
-- **Xcode tap tools:** Cursor's `user-xcode` tools can tap through the app. They were tried only on iOS
-  27.3 with a temporary modified copy; try them on iOS 18.6 or 26.5 before relying on them. Xcode must be
-  open. If the agent is not approved, open `ios/JustBreatheBro.xcworkspace` with `XcodeOpenWorkspace` and
-  wait for Michael to approve it. Boot the simulator and install the app first. Then
-  `DeviceInteractionStartSession`, `DeviceInteractionSynthesize` to tap and capture the screen, and
-  `DeviceInteractionEndSession` when done. Send one command at a time. Take tap positions from the
-  hierarchy file, not the screenshot. Session controls hide after about 3.5 seconds, so show and press
-  them in one command, for example `t 201 660 w 1 t 206 784 w 1` on the iPhone 18 Pro. Never use these
-  tools to change the Xcode project, its settings, Info.plist or entitlements.
 
 ## Outside services
 
@@ -98,12 +98,10 @@ What agents can use on Michael's Mac to see and operate the app in the simulator
 - `gh` commands can fail with "Forbidden" inside Cursor's sandbox, even when `git push` works. Rerun them
   outside the sandbox.
 - `ios/` and `android/` are generated and ignored by git. Change native settings through `app.json`.
-- Xcode 27 replaced Simulator.app with Device Hub. `npm install` patches Expo 54 CLI lookups, and `./plugins/withIosPodDeploymentTarget` raises every pod target, including resource bundles, to iOS 15.1.
-- Local Xcode 27 builds of this Expo 54 app close a few seconds after opening on iOS 27. The device log
-  says `UIScene life cycle is required for apps built with this SDK.` Expo 54 does not use that life
-  cycle. Until the Expo 58 upgrade, test on the iOS 18.6 or 26.5 simulator. Closing on iOS 27 is a known
-  issue. Expo's docs say EAS builds Expo 54 with Xcode 26 by default, so App Store releases should be
-  fine for now; our EAS build logs have not been checked. From April 2027, Apple requires uploads to be
-  built with the iOS 27 SDK. The Expo 58 upgrade is the real fix:
+- Xcode 27 replaced Simulator.app with Device Hub. Expo CLI 56.1.16 and later can find Device Hub, so the old Expo 54 CLI patch is gone.
+- `./plugins/withIosPodDeploymentTarget` is still required. A clean SDK 58 prebuild without it left some pods, including resource bundles, at 15.1. The plugin and the 16.4 floor are listed in `ARCHITECTURE.md`.
+- Expo 58 uses the UIScene life cycle, so local Xcode 27 builds can launch on iOS 27. Do not edit generated `ios/`. From April 2027, Apple requires uploads to be built with the iOS 27 SDK:
   https://github.com/expo/fyi/blob/main/ios-scene-lifecycle.md
+- Local default Node is Homebrew `node@24`. Expo 58 does not support Node 25. CI stays on Node 22, as listed in `ARCHITECTURE.md`.
 - `expo start --web` is not a valid check: audio, haptics and sheets behave differently there.
+- Daily local work uses a development client, not Expo Go.

@@ -7,15 +7,17 @@
     "icon": "./assets/icons/AppIcon.png",
     "scheme": "breath",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "icon": "./assets/icons/AppIcon.png",
       "bundleIdentifier": "com.michaelabraham.breathbro",
       "supportsTablet": true,
+      "deploymentTarget": "16.4",
       "buildNumber": "15",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "UIBackgroundModes": ["audio"]
+        "UIBackgroundModes": [
+          "audio"
+        ]
       }
     },
     "android": {
@@ -23,7 +25,6 @@
         "foregroundImage": "./assets/icons/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "permissions": [
         "android.permission.RECORD_AUDIO",
@@ -59,7 +60,12 @@
         }
       ],
       "expo-web-browser",
-      "./plugins/withIosPodDeploymentTarget"
+      "./plugins/withIosPodDeploymentTarget",
+      "@sentry/react-native",
+      "expo-font",
+      "expo-image",
+      "expo-asset",
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true,

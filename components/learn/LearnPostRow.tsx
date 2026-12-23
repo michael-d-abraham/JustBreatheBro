@@ -2,7 +2,7 @@ import LearnCardGradientFill from "@/components/learn/LearnCardGradientFill";
 import { LEARN_TAB } from "@/components/learn/learnTabTokens";
 import { useLearnChromeColors } from "@/components/learn/useLearnChromeColors";
 import { LearnPost } from "@/lib/learnContent";
-import { Image } from "expo-image";
+import { Image, type ImageProps } from "expo-image";
 import React, { useId, useMemo } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
@@ -108,7 +108,7 @@ export default function LearnPostRow({
             </View>
           ) : post.imageSource ? (
             <Image
-              source={post.imageSource}
+              source={post.imageSource as ImageProps["source"]}
               style={styles.thumbnail}
               contentFit="cover"
               cachePolicy="memory-disk"

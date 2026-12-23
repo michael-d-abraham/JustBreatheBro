@@ -1,4 +1,4 @@
-export const IOS_POD_DEPLOYMENT_TARGET: "15.1";
+export const IOS_POD_DEPLOYMENT_TARGET: "16.4";
 export const PODFILE_DEPLOYMENT_TARGET_TAG: string;
 
 export type PodDeploymentTarget = {

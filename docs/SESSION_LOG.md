@@ -3,23 +3,18 @@
 A snapshot, not a history or a task list. Replace entries as they change and keep it under 40 lines.
 Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work in git.
 
-**Updated:** 2026-12-22
+**Updated:** 2026-12-23
 
 ## State
 
-- The App Store has 3.0.0. `make_it_urs` contains substantial unreleased work: Global Room, Explore, Tips
-  and Tricks, the new home and settings, and phase dots.
-
-## Active work
-
-- None.
+- The App Store has 3.0.0. `make_it_urs` has Expo 58 plus unreleased Global Room, Explore, Tips, home,
+  settings, and phase dots. Stack and commands live in `ARCHITECTURE.md`.
 
 ## Next
 
-1. Upgrade to Expo 58 as its own project.
-2. Add Storybook after the upgrade.
-3. Plan a release later.
-4. Later: session screen VoiceOver, contrast, and pause-hide issues in `IOS_STANDARDS.md`.
+1. Add Storybook.
+2. Plan a release later.
+3. Later: session screen VoiceOver, contrast, and pause-hide issues in `IOS_STANDARDS.md`.
 
 ## Paused
 
@@ -35,5 +30,4 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## Known broken
 
-- Local Xcode 27 builds close on iOS 27: UIScene life cycle is required. Test on iOS 18.6 or 26.5.
-- Both Maestro flows look for the text "Relax", which is no longer on the home screen.
+- Both Maestro flows look for the text "Relax". Home now shows Connect, Meditate, Explore, and Start.

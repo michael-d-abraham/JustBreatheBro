@@ -66,8 +66,14 @@ export default function HomeNavDropdown({
   const panelProgress = useSharedValue(open ? 1 : 0);
   const [panelVisible, setPanelVisible] = React.useState(open);
 
+  if (open && !panelVisible) {
+    setPanelVisible(true);
+  }
+
   const animatePanel = useCallback(
     (nextOpen: boolean) => {
+      // Reanimated shared values are mutated by design; keep the existing menu animation.
+      // eslint-disable-next-line react-hooks/immutability -- shared value write
       panelProgress.value = withTiming(nextOpen ? 1 : 0, MENU_TIMING);
     },
     [panelProgress],
@@ -75,7 +81,6 @@ export default function HomeNavDropdown({
 
   useEffect(() => {
     if (open) {
-      setPanelVisible(true);
       animatePanel(true);
       return;
     }
@@ -202,7 +207,7 @@ export default function HomeNavDropdown({
 
 const styles = StyleSheet.create({
   backdrop: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     zIndex: 24,
   },
   anchor: {

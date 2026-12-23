@@ -63,9 +63,12 @@ export default function BreathingPhaseDots({
   const [filled, setFilled] = useState(0);
   const [holdFlash, setHoldFlash] = useState(false);
   const timeLeftRef = useRef(timeLeft);
-  timeLeftRef.current = timeLeft;
   const timeoutIdsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const generationRef = useRef(0);
+
+  useLayoutEffect(() => {
+    timeLeftRef.current = timeLeft;
+  }, [timeLeft]);
 
   const clearTimers = () => {
     const ids = timeoutIdsRef.current;
@@ -89,6 +92,8 @@ export default function BreathingPhaseDots({
     generationRef.current += 1;
 
     if (phase === "idle" || !isRunning || dotCount === 0) {
+      // Session dots reset with the phase clock; keep this layout-effect timing.
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- phase-dot reset
       setFilled(0);
       setHoldFlash(false);
       return;

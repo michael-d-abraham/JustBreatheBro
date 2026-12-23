@@ -1,7 +1,7 @@
 import { appIconEnvironmentCard } from "@/components/settingsScreenTokens";
 import { useTheme } from "@/components/Theme";
 import { AppIconOption } from "@/constants/appIconOptions";
-import { Image } from "expo-image";
+import { Image, type ImageProps } from "expo-image";
 import React, { useId, useMemo } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
@@ -76,7 +76,7 @@ export default function AppIconCard({
           textAlign: "center",
         },
         selectionRing: {
-          ...StyleSheet.absoluteFillObject,
+          ...StyleSheet.absoluteFill,
           borderRadius: cardStyle.radius,
           borderWidth: cardStyle.selectedRingWidth,
           borderColor: tokens.mode.selectionRing,
@@ -110,7 +110,7 @@ export default function AppIconCard({
       <View style={styles.iconShell}>
         {option.imageSource ? (
           <Image
-            source={option.imageSource}
+            source={option.imageSource as ImageProps["source"]}
             style={styles.image}
             contentFit="cover"
             cachePolicy="memory-disk"

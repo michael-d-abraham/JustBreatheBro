@@ -80,6 +80,8 @@ export function useBreathingAudio({ soundEnabled, isRunning, soundType }: UseBre
       try {
         // expo-audio's AudioPlayer has a volume property that can be set directly
         if ('volume' in inhalePlayer) {
+          // expo-audio volume is a player property assignment.
+          // eslint-disable-next-line react-hooks/immutability -- AudioPlayer.volume
           (inhalePlayer as any).volume = BREATHING_SOUND_VOLUME;
         }
       } catch (error) {
@@ -89,6 +91,8 @@ export function useBreathingAudio({ soundEnabled, isRunning, soundType }: UseBre
     if (exhalePlayer && isPlayerValid(exhalePlayer)) {
       try {
         if ('volume' in exhalePlayer) {
+          // expo-audio volume is a player property assignment.
+          // eslint-disable-next-line react-hooks/immutability -- AudioPlayer.volume
           (exhalePlayer as any).volume = BREATHING_SOUND_VOLUME;
         }
       } catch (error) {

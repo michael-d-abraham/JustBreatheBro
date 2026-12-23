@@ -21,14 +21,16 @@ export function useBreathingSheets() {
   const supportSheetRef = useRef<SupportSheetHandle>(null);
   const scenesSheetRef = useRef<ScenesSheetHandle>(null);
 
-  useEffect(() => {
-    loadExercises();
-  }, []);
-
   const loadExercises = async () => {
     const loadedExercises = await getExercises();
     setExercises(loadedExercises);
   };
+
+  useEffect(() => {
+    void (async () => {
+      await loadExercises();
+    })();
+  }, []);
 
   const handleInfoPress = useCallback(
     (exercise?: Exercise, defaultExercise?: Exercise) => {

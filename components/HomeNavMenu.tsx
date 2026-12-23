@@ -94,7 +94,10 @@ export default function HomeNavMenu({
 
   const animatePanel = useCallback(
     (open: boolean) => {
+      // Reanimated shared values are mutated by design; keep the existing menu animation.
+      // eslint-disable-next-line react-hooks/immutability -- shared value write
       panelProgress.value = withTiming(open ? 1 : 0, MENU_TIMING);
+      // eslint-disable-next-line react-hooks/immutability -- shared value write
       iconProgress.value = withTiming(open ? 1 : 0, MENU_TIMING);
     },
     [iconProgress, panelProgress],
@@ -214,7 +217,7 @@ export default function HomeNavMenu({
 
 const styles = StyleSheet.create({
   backdrop: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     zIndex: 25,
   },
   anchor: {
@@ -229,7 +232,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   triggerIcon: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: "center",
     justifyContent: "center",
   },

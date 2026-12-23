@@ -8,20 +8,24 @@ This is the only project file loaded automatically. Read further only when the t
 ## Where knowledge lives
 
 Each fact has one owner. Update the owner; link to it from elsewhere instead of copying.
+Read `docs/SESSION_LOG.md` at session start, then open only the owner for the fact you need.
 
-| Need | Read |
+| Need | Owner |
 |---|---|
-| What is happening now, recent decisions, blockers | `docs/SESSION_LOG.md` (read at session start) |
+| What is happening now, blockers, waiting decisions | `docs/SESSION_LOG.md` |
 | Roles, workflow paths, approvals, handoffs, starting/ending sessions | `docs/DEV_SESSION.md` |
-| Code map, critical-system invariants, conventions | `docs/ARCHITECTURE.md` |
+| Stack, commands, code map, critical-system invariants, conventions | `docs/ARCHITECTURE.md` |
 | Accessibility, layout, lifecycle, audio, haptics, performance, using the device, release | `docs/IOS_STANDARDS.md` |
-| Settled decisions, backend, persistence, tooling quirks | `docs/PROJECT_KNOWLEDGE.md` |
+| Settled decisions, backend, persistence, how to drive the simulator, tooling quirks | `docs/PROJECT_KNOWLEDGE.md` |
 | Manual testing tiers A/B/C | `docs/REGRESSION_CHECKLIST.md` |
 | Simulator UI flows | `docs/MAESTRO.md` |
 | Sheets and settings UI | `.cursor/rules/bottom-sheet-tokens.mdc`, `settings-screen-template.mdc` |
 | Original product vision | `project.md` |
+| Public project intro | `README.md` |
 
-`docs/archive/` is history, not guidance. If a doc and the code disagree, trust the code and fix the doc.
+`docs/archive/` is history, not guidance. `docs/work/` is a temporary brief for unfinished work; delete it
+before merge after lasting facts move to their owners. If a doc and the code disagree, trust the code and
+fix the doc.
 
 ## Sessions
 
@@ -62,6 +66,8 @@ Read the matching section of `docs/ARCHITECTURE.md` before editing session hooks
 Global Room, sheets or storage.
 
 ## Commands
+
+The stack and the exact install, run, check, and build commands live in `docs/ARCHITECTURE.md`.
 
 | Command | Use |
 |---|---|

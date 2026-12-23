@@ -22,6 +22,7 @@ import {
   Platform,
   Pressable,
   ScrollView,
+  type ScrollViewInstance,
   StyleSheet,
   View,
 } from "react-native";
@@ -45,9 +46,27 @@ export default function Index() {
     updateExercise,
     updateSessionDuration,
   } = useBreathing();
-  const sheets = useBreathingSheets();
+  const {
+    isSheetOpen,
+    isSupportSheetOpen,
+    isScenesSheetOpen,
+    selectedExerciseForInfo,
+    sheetRef,
+    supportSheetRef,
+    scenesSheetRef,
+    handleSheetChange,
+    handleSheetDismiss,
+    handleSupportPress,
+    handleTipsAndTricksPress: openTipsAndTricks,
+    handleSupportSheetChange,
+    handleSupportSheetDismiss,
+    handleScenesPress,
+    handleScenesSheetChange,
+    handleScenesSheetDismiss,
+    closeAllSheets,
+  } = useBreathingSheets();
   const { backgroundImage } = useAppSettings();
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
   const [currentPageIndex, setCurrentPageIndex] = useState(1); // Start at Relax
 
   // Android has no ScrollView contentOffset; iOS uses contentOffset on the ScrollView below.
@@ -87,7 +106,7 @@ export default function Index() {
   };
 
   const handleTipsAndTricksPress = () => {
-    sheets.handleTipsAndTricksPress();
+    openTipsAndTricks();
   };
 
   // const handleProfilePress = () => {
@@ -95,7 +114,7 @@ export default function Index() {
   // };
 
   const handleSettingsPress = () => {
-    sheets.handleSupportPress();
+    handleSupportPress();
   };
 
   const scrollToPage = (index: number, animated = false) => {
@@ -186,7 +205,7 @@ export default function Index() {
                   ) : (
                     <>
                       <HomeMeditateTopChrome
-                        onScenesPress={sheets.handleScenesPress}
+                        onScenesPress={handleScenesPress}
                         onTipsAndTricksPress={handleTipsAndTricksPress}
                         // onProfilePress={handleProfilePress}
                         onSettingsPress={handleSettingsPress}
@@ -213,11 +232,11 @@ export default function Index() {
             onSelect={handleNavSelect}
           />
 
-          {(sheets.isSheetOpen ||
-            sheets.isSupportSheetOpen ||
-            sheets.isScenesSheetOpen) && (
+          {(isSheetOpen ||
+            isSupportSheetOpen ||
+            isScenesSheetOpen) && (
             <Pressable
-              onPress={sheets.closeAllSheets}
+              onPress={closeAllSheets}
               style={StyleSheet.absoluteFill}
               accessibilityLabel="Close sheet"
               accessibilityRole="button"
@@ -225,20 +244,20 @@ export default function Index() {
           )}
 
           <ExerciseDetailSheet
-            ref={sheets.sheetRef}
-            exercise={sheets.selectedExerciseForInfo}
-            onChange={sheets.handleSheetChange}
-            onDismiss={sheets.handleSheetDismiss}
+            ref={sheetRef}
+            exercise={selectedExerciseForInfo}
+            onChange={handleSheetChange}
+            onDismiss={handleSheetDismiss}
           />
           <ScenesSheet
-            ref={sheets.scenesSheetRef}
-            onChange={sheets.handleScenesSheetChange}
-            onDismiss={sheets.handleScenesSheetDismiss}
+            ref={scenesSheetRef}
+            onChange={handleScenesSheetChange}
+            onDismiss={handleScenesSheetDismiss}
           />
           <SupportSheet
-            ref={sheets.supportSheetRef}
-            onChange={sheets.handleSupportSheetChange}
-            onDismiss={sheets.handleSupportSheetDismiss}
+            ref={supportSheetRef}
+            onChange={handleSupportSheetChange}
+            onDismiss={handleSupportSheetDismiss}
           />
         </SafeAreaView>
       </BottomSheetModalProvider>

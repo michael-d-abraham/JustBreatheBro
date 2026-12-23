@@ -8,7 +8,7 @@ import { Exercise } from "@/lib/storage";
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { BlurView } from 'expo-blur';
 import React from "react";
-import { Pressable, StyleProp, StyleSheet, Text, ViewStyle } from "react-native";
+import { Pressable, StyleSheet, Text } from "react-native";
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, { SharedValue } from "react-native-reanimated";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -24,7 +24,7 @@ interface BreathingSessionLayoutProps {
   isPaused: boolean;
   isUIVisible: boolean;
   isSheetOpen: boolean;
-  uiAnimatedStyle: StyleProp<ViewStyle>;
+  uiAnimatedStyle: React.ComponentProps<typeof Animated.View>["style"];
   sheetRef: React.RefObject<ExerciseDetailSheetHandle | null>;
   settingsSheetRef: React.RefObject<SettingsSheetHandle | null>;
   onScreenTap: () => void;
@@ -78,7 +78,7 @@ export default function BreathingSessionLayout({
             accessibilityLabel="Toggle controls"
             onPress={onScreenTap}
             style={[
-              StyleSheet.absoluteFillObject,
+              StyleSheet.absoluteFill,
               { justifyContent: 'center', alignItems: 'center' },
             ]}
           >
