@@ -12,11 +12,11 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## Active work
 
-- Expo 54 to 58 upgrade on `upgrade/expo-58`. Handoff: `docs/work/expo-58.md`. Cleanup is done. Open the PR, then Michael checks it on his iPhone before merge.
+- Expo 54 to 58 upgrade is in [PR #61](https://github.com/michael-d-abraham/JustBreatheBro/pull/61). Do not merge until Michael checks it on his iPhone.
 
 ## Next
 
-1. Open the Expo 58 PR against `make_it_urs`. Do not merge until Michael checks it on his iPhone.
+1. Michael checks [PR #61](https://github.com/michael-d-abraham/JustBreatheBro/pull/61) on his iPhone. Do not merge before that.
 2. Add Storybook after the upgrade.
 3. Plan a release later.
 4. Later: session screen VoiceOver, contrast, and pause-hide issues in `IOS_STANDARDS.md`.
