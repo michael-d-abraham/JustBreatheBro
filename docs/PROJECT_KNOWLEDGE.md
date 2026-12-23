@@ -23,6 +23,7 @@ Add one line per decision: date, choice, reason. Do not reopen one without new i
 | 2026-12 | Storybook approved as a development-only dependency | For prototyping; it must stay out of release builds |
 | 2026-12 | Agents merge low-risk work themselves; Michael approves the rest (`DEV_SESSION.md`) | Solo developer: his time goes to design, risk and releases |
 | 2026-12 | Upgrade to Expo 58 now as its own project; add Storybook after that; plan a release later | Not doing a full release yet. Local Xcode 27 builds need the UIScene life cycle on iOS 27. Do not patch UIScene into Expo 54 or edit generated `ios/`. |
+| 2026-12 | Keep Sentry 8.33 or newer on Expo 58 | 8.28 has an Expo Router problem. `expo-doctor` may still ask for `~8.28.1`. |
 
 ## Released versions
 
@@ -98,12 +99,9 @@ What agents can use on Michael's Mac to see and operate the app in the simulator
 - `gh` commands can fail with "Forbidden" inside Cursor's sandbox, even when `git push` works. Rerun them
   outside the sandbox.
 - `ios/` and `android/` are generated and ignored by git. Change native settings through `app.json`.
-- Xcode 27 replaced Simulator.app with Device Hub. `npm install` patches Expo 54 CLI lookups, and `./plugins/withIosPodDeploymentTarget` raises every pod target, including resource bundles, to iOS 15.1.
-- Local Xcode 27 builds of this Expo 54 app close a few seconds after opening on iOS 27. The device log
-  says `UIScene life cycle is required for apps built with this SDK.` Expo 54 does not use that life
-  cycle. Until the Expo 58 upgrade, test on the iOS 18.6 or 26.5 simulator. Closing on iOS 27 is a known
-  issue. Expo's docs say EAS builds Expo 54 with Xcode 26 by default, so App Store releases should be
-  fine for now; our EAS build logs have not been checked. From April 2027, Apple requires uploads to be
-  built with the iOS 27 SDK. The Expo 58 upgrade is the real fix:
+- Xcode 27 replaced Simulator.app with Device Hub. Expo CLI 56.1.16 and later can find Device Hub, so the old Expo 54 CLI patch is gone.
+- `./plugins/withIosPodDeploymentTarget` raises every pod target, including resource bundles, to iOS 16.4. A clean SDK 58 prebuild without it left some pods at 15.1.
+- Expo 58 uses the UIScene life cycle, so local Xcode 27 builds can launch on iOS 27. Do not edit generated `ios/`. From April 2027, Apple requires uploads to be built with the iOS 27 SDK:
   https://github.com/expo/fyi/blob/main/ios-scene-lifecycle.md
+- Local default Node is Homebrew `node@24`. Expo 58 does not support Node 25. CI stays on Node 22.
 - `expo start --web` is not a valid check: audio, haptics and sheets behave differently there.

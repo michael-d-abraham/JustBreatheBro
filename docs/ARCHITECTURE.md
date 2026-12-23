@@ -2,8 +2,32 @@
 
 How the app is built, what must not break, and how code is written. Read the section you need.
 
-**Stack:** Expo 54, React Native 0.81, expo-router, Reanimated 4, react-native-svg, expo-audio,
+**Stack:** Expo 58, React Native 0.88, expo-router, Reanimated 4, react-native-svg, expo-audio,
 expo-haptics, AsyncStorage, `@gorhom/bottom-sheet`, Sentry. New Architecture and React Compiler are on.
+Minimum iOS is 16.4. Local work uses Node 24 and Xcode 27. CI stays on Node 22.
+
+| Package | Purpose |
+|---|---|
+| `expo` / `react-native` | App runtime |
+| `expo-router` | Navigation and routes |
+| `expo-dev-client` | Local development builds |
+| `expo-audio` / `expo-haptics` | Session sound and haptics |
+| `react-native-reanimated` / `react-native-worklets` | Session animation |
+| `react-native-svg` | Gradients, ring, Global Room map |
+| `@gorhom/bottom-sheet` | Sheets |
+| `@react-native-async-storage/async-storage` | Saved settings |
+| `@sentry/react-native` | Crash and error reports |
+| `dotted-map` | Generates `constants/worldMap.ts`; not shipped in the app |
+
+`./plugins/withIosPodDeploymentTarget` raises every pod, including resource bundles, to iOS 16.4.
+
+| Command | Use |
+|---|---|
+| `npm install` | Install packages |
+| `npm run session:ios` | Metro for daily work |
+| `npm run ios` | Native rebuild: first install, native dependency, or `app.json` change |
+| `npm run check` | Lint, type check, and tests |
+| `npx expo-doctor` | Expo dependency check. Sentry newer than `~8.28.1` is expected |
 
 ## Code map
 

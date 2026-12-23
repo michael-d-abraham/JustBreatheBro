@@ -13,7 +13,7 @@ Each fact has one owner. Update the owner; link to it from elsewhere instead of 
 |---|---|
 | What is happening now, recent decisions, blockers | `docs/SESSION_LOG.md` (read at session start) |
 | Roles, workflow paths, approvals, handoffs, starting/ending sessions | `docs/DEV_SESSION.md` |
-| Code map, critical-system invariants, conventions | `docs/ARCHITECTURE.md` |
+| Code map, stack, commands, critical-system invariants, conventions | `docs/ARCHITECTURE.md` |
 | Accessibility, layout, lifecycle, audio, haptics, performance, using the device, release | `docs/IOS_STANDARDS.md` |
 | Settled decisions, backend, persistence, tooling quirks | `docs/PROJECT_KNOWLEDGE.md` |
 | Manual testing tiers A/B/C | `docs/REGRESSION_CHECKLIST.md` |
@@ -62,6 +62,8 @@ Read the matching section of `docs/ARCHITECTURE.md` before editing session hooks
 Global Room, sheets or storage.
 
 ## Commands
+
+The stack and the exact install, run, check, and build commands live in `docs/ARCHITECTURE.md`.
 
 | Command | Use |
 |---|---|

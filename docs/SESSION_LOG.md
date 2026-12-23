@@ -12,11 +12,11 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## Active work
 
-- Expo 54 to 58 upgrade on `upgrade/expo-58`. Handoff: `docs/work/expo-58.md`. SDK 58 is committed. Independent Tester verification is next.
+- Expo 54 to 58 upgrade on `upgrade/expo-58`. Handoff: `docs/work/expo-58.md`. Cleanup is done. Open the PR, then Michael checks it on his iPhone before merge.
 
 ## Next
 
-1. Finish the Expo 58 upgrade, then the approved final cleanup, then Michael checks it on his iPhone before merge.
+1. Open the Expo 58 PR against `make_it_urs`. Do not merge until Michael checks it on his iPhone.
 2. Add Storybook after the upgrade.
 3. Plan a release later.
 4. Later: session screen VoiceOver, contrast, and pause-hide issues in `IOS_STANDARDS.md`.
@@ -35,5 +35,4 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## Known broken
 
-- SDK 58 launched on the iOS 27.3 simulator in Developer smoke. Independent Tester confirmation is still pending.
 - Both Maestro flows look for the text "Relax", which is no longer on the home screen.
