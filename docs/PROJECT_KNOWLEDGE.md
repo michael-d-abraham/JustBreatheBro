@@ -97,7 +97,7 @@ testing is in "Using the device" in `IOS_STANDARDS.md`.
 ## Outside services
 
 - **GitHub:** `make_it_urs` accepts changes only through a PR with the `check` job passing. The backend's
-  `main` needs a PR but has no CI. Neither, nor `main` here, allows force pushes or deletion. The repos are
+  `main` needs a PR with its `test` job passing. Neither, nor `main` here, allows force pushes or deletion. The repos are
   public, so anything committed is exposed. Merged branches are deleted automatically in this repo.
 - **Sentry:** agents use Michael's claude.ai Sentry connector (org `breath-bro`, project `react-native`).
   No project `.mcp.json`, so the tools are not loaded twice. It can change things, but only read from it
