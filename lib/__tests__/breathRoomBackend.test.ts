@@ -69,7 +69,7 @@ describe("getGlobalRoomWsUrl", () => {
   });
 
   it("appends /global to the production host by default", () => {
-    expect(getGlobalRoomWsUrl()).toBe("wss://api.hellobreathbro.app/global");
+    expect(getGlobalRoomWsUrl()).toBe("wss://api.breathbro.app/global");
   });
 
   it("uses the same env overrides as the breathing rooms (local server)", () => {

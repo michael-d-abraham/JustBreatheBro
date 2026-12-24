@@ -168,7 +168,7 @@ describe("useGlobalPresence", () => {
       const { result, unmount } = renderPresence();
 
       expect(MockWebSocket.instances).toHaveLength(1);
-      expect(latestSocket().url).toBe("wss://api.hellobreathbro.app/global");
+      expect(latestSocket().url).toBe("wss://api.breathbro.app/global");
       expect(result.current.connectionState).toBe("connecting");
       expect(result.current.isConnected).toBe(false);
 

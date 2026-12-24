@@ -1,7 +1,7 @@
 /**
  * Central config for the Global Room WebSocket.
  *
- * Default (no env): production — wss://api.hellobreathbro.app
+ * Default (no env): production — wss://api.breathbro.app
  *
  * Override via env when testing:
  * - EXPO_PUBLIC_BREATH_ROOM_WS_URL or EXPO_PUBLIC_WS_URL — full WebSocket URL
@@ -10,7 +10,7 @@
  * Remove or comment out those in .env when you want the app to use production only.
  */
 
-export const BREATH_ROOM_PRODUCTION_WS_URL = "wss://api.hellobreathbro.app";
+export const BREATH_ROOM_PRODUCTION_WS_URL = "wss://api.breathbro.app";
 
 /** Suggested value for EXPO_PUBLIC_BREATH_ROOM_WS_URL when testing against a local server. */
 export const BREATH_ROOM_DEV_WS_URL = "ws://localhost:8085";
