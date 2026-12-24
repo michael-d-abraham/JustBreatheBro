@@ -67,13 +67,25 @@ testing is in "Using the device" in `IOS_STANDARDS.md`.
 - **Taps:** two MCP servers in `.mcp.json`. Approve them once per machine when Claude Code asks.
   - `maestro`: taps by `testID` and runs flows. Proven on this app (see `MAESTRO.md`), but too slow for
     the session screen's auto-hiding controls.
-  - `xcode` (`xcrun mcpbridge`): Xcode's own bridge, with the same `DeviceInteraction…` tools that Cursor
-    used on iOS 27.3. Xcode must be open with `ios/JustBreatheBro.xcworkspace`, with agent access on in
-    Settings › Intelligence. Send one command at a time, take tap positions from the hierarchy, and show
-    and press session controls in one command, for example `t 201 660 w 1 t 206 784 w 1` on the iPhone
-    18 Pro. Never use it to change the Xcode project, its settings, Info.plist or entitlements:
-    `.claude/settings.json` denies those tools, because `ios/` is generated. Its `GetTopCrashIssues` and
-    `GetCrashIssueLogs` may read App Store and TestFlight crashes; untested.
+  - `xcode` (`xcrun mcpbridge`): Xcode's own bridge. Proven on this app (2026-12-23, Xcode 27.3, iPhone 18
+    Pro, iOS 27.3): start, show controls, pause, resume and exit, about 2 to 8 s per command.
+    - **Setup:** Xcode must be open with agent access on in Settings › Intelligence. If a call says the agent
+      is not approved, call `XcodeOpenWorkspace` on `ios/JustBreatheBro.xcworkspace` and have Michael accept
+      the dialog in Xcode; the call can time out while it waits. Start Claude Code in this repo, not its
+      parent folder, or `.mcp.json` is not loaded.
+    - **Session:** with the app installed and Metro running, use `DeviceInteractionStartSession` with the
+      simulator ID (no build), then `DeviceInteractionSynthesize`, then `DeviceInteractionEndSession`.
+      `applicationState` said `NotRun` while the app was running, because Xcode did not launch it.
+    - **Finding things:** each call returns a screenshot and a hierarchy with `testID`, label and `hitPoint`.
+      Tap the `hitPoint`. Session controls are listed only while visible, and `breathing.pause-button` is
+      labeled Pause or Resume, which confirms the state.
+    - **Session controls:** they show when a session starts, and a screen tap toggles them. Let them hide,
+      then show and press in one command: `w 4.5 t 201 218 w 1 t 206 784 w 1` pauses or resumes, and
+      `w 4.5 t 201 218 w 1 t 37 91 w 2` exits (iPhone 18 Pro positions). Do not tap the ring's center: it
+      toggles pause.
+    - **Limits:** never use it to change the Xcode project, its settings, Info.plist or entitlements.
+      `.claude/settings.json` denies those tools, because `ios/` is generated. `GetTopCrashIssues` and
+      `GetCrashIssueLogs` may read App Store and TestFlight crashes; untested.
   - Maestro's cloud run costs money, so `.claude/settings.json` makes it ask first.
 - **Claude Code computer use** can operate the simulator window with Michael's per-app approval. Untested
   on this app.
@@ -85,7 +97,7 @@ testing is in "Using the device" in `IOS_STANDARDS.md`.
 ## Outside services
 
 - **GitHub:** `make_it_urs` accepts changes only through a PR with the `check` job passing. The backend's
-  `main` needs a PR but has no CI. Neither, nor `main` here, allows force pushes or deletion. The repos are
+  `main` needs a PR with its `test` job passing. Neither, nor `main` here, allows force pushes or deletion. The repos are
   public, so anything committed is exposed. Merged branches are deleted automatically in this repo.
 - **Sentry:** agents use Michael's claude.ai Sentry connector (org `breath-bro`, project `react-native`).
   No project `.mcp.json`, so the tools are not loaded twice. It can change things, but only read from it
