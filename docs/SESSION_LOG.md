@@ -9,12 +9,15 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 - The App Store has 3.0.0. `make_it_urs` has Expo 58 plus unreleased Global Room, Explore, Tips, home,
   settings, and phase dots. Stack and commands live in `ARCHITECTURE.md`.
+- Agents run in Claude Code from `~/Dev/JustBreatheBro/`; simulator taps via `.mcp.json` servers.
 
 ## Next
 
-1. Add Storybook.
-2. Plan a release later.
-3. Later: session screen VoiceOver, contrast, and pause-hide issues in `IOS_STANDARDS.md`.
+1. Prove `xcode` MCP taps on session controls; record results in `PROJECT_KNOWLEDGE.md`.
+2. Add Storybook.
+3. Dev loop phases 2–4 ([plan](https://claude.ai/artifact/XwrC7xQwsuQV9ZEDz6NjhU)).
+4. Plan a release later.
+5. Later: session screen VoiceOver, contrast, and pause-hide issues in `IOS_STANDARDS.md`.
 
 ## Paused
 
@@ -23,6 +26,7 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## Waiting on Michael
 
+- Merge backend PR #2 (CI; redeploys production), then require its `test` check on `main`.
 - Should the home timer end a session, or be hidden until it does?
 - Should a session pause when the app goes to the background?
 - `interruptionMode: "doNotMix"` stops other audio, but `project.md` says "Does not stop your music!"
