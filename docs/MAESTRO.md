@@ -2,9 +2,9 @@
 
 Local iOS Simulator smoke tests for Tier A navigation (home → breathing pause/resume/exit, home → Scenes → close). Not run in CI yet.
 
-> **Status (Dec 2026): both flows are expected to fail.** They look for the text "Relax". The home tabs are
-> now Connect, Meditate and Explore, and the start control is labeled Start (`home.start-button`). Match
-> those, then confirm with three passes.
+> **Status (2026-12-23):** both flows pass three times in a row on the iPhone 18 Pro simulator (iOS 27.3).
+> `smoke-breathing` stops at the session screen: pause, resume and exit are not covered yet (see "Session
+> controls" below).
 
 **appId:** `com.michaelabraham.breathbro`
 
@@ -17,8 +17,12 @@ Maestro is a **CLI on your Mac**, not an npm dependency. Do not add `maestro` to
 ### 1. Install Maestro CLI
 
 ```bash
-curl -Ls "https://get.maestro.mobile.dev" | bash
+brew install mobile-dev-inc/tap/maestro
 ```
+
+Homebrew keeps it on `PATH` without editing shell files. The official `curl` installer also works, but it
+appends to `~/.zshrc`. Installed on Michael's Mac: 2.14.0. Claude Code reaches it through the `maestro`
+MCP server in `.mcp.json`.
 
 Confirm: `maestro --version`
 
@@ -51,7 +55,7 @@ Flows:
 
 | File | Covers |
 |------|--------|
-| `.maestro/flows/smoke-breathing.yaml` | Start → Inhale → reveal UI → pause → resume → exit → home |
+| `.maestro/flows/smoke-breathing.yaml` | Home → Start → session screen |
 | `.maestro/flows/smoke-scenes.yaml` | Home → Scenes → close → home |
 
 Aim for **3 consecutive passes** before trusting a change.
@@ -78,11 +82,21 @@ Out of scope for v1: settings sheet, technique picker, live rooms, audio/haptics
 
 ### UI auto-hide
 
-On the breathing screen, header and controls hide after ~3s and use `pointerEvents: 'none'` when hidden. Flows **must** tap `breathing.screen-tap` before pause, stop, or back.
+On the breathing screen, header and controls hide after ~3s and use `pointerEvents: 'none'` when hidden.
+Reveal them by tapping above the ring (`point: "50%,25%"`), never `breathing.screen-tap` itself: Maestro
+taps an element's center, and the ring's center toggles pause.
+
+### Session controls
+
+Pause, resume and exit are not in a flow yet. Each Maestro tap on the session screen takes about 7 s,
+because the breathing animation never settles, so the controls have hidden before the tap lands.
+`waitToSettleTimeoutMs` and `retry` did not fix it (2026-12-23). Covering them needs a way to keep the
+controls visible during a test, which is an app change.
 
 ### Flaky waits
 
-- After Start, wait for `"Inhale"` (Deep Breathing default; ~100ms `autoStart` + render). Use `extendedWaitUntil` (~5s).
+- After Start, wait for `breathing.screen-tap`, not `"Inhale"`. The phase text sits inside that
+  Pressable, which iOS exposes as one element, so Maestro cannot see the text.
 - After exit, wait briefly for `home.start-button`. Do not wait for the text "Relax".
 - Do not assert wallpaper or technique names — AsyncStorage may differ between runs.
 
@@ -105,7 +119,7 @@ Do **not** run `expo run:ios` and `expo start --dev-client` at the same time unl
 
 ### CI
 
-GitHub CI runs `npm run check` only. These flows are local.
+GitHub CI runs `npm run check` only. These flows are local. EAS Workflows can run them later (paid per run).
 
 ---
 

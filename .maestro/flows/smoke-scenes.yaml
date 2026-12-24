@@ -2,10 +2,12 @@
 appId: com.michaelabraham.breathbro
 ---
 - launchApp
-- assertVisible: "Relax"
+- assertVisible:
+    id: "home.start-button"
 - tapOn:
     id: "home.scenes-button"
 - assertVisible: "Scenes"
 - tapOn:
     id: "scenes.close-button"
-- assertVisible: "Relax"
+- assertVisible:
+    id: "home.start-button"
