@@ -41,6 +41,8 @@ Add one line per decision: date, choice, reason. Do not reopen one without new i
 ## Backend
 
 - Repo: `michael-d-abraham/breatheAppWebSocketBackEnd`. **Merging to its `main` deploys to production.**
+- Production address: `wss://api.breathbro.app`. App version 3.0.0 has the old `api.hellobreathbro.app` built
+  in; that domain expired 2026-12-19 and Michael chose not to renew it, so 3.0.0 cannot reach the backend.
 - `/global` serves the Global Room. The older room protocol and `GET /api/rooms` must stay while version
   3.0.0 is in use.
 - The country comes from Cloudflare's `CF-IPCountry` header. After each deploy, confirm it arrives on
