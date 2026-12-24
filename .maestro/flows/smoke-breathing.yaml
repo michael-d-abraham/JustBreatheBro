@@ -1,23 +1,17 @@
-# Tier A smoke: home → Start → pause → resume → exit → home
+# Tier A smoke: home → Start → session screen
+# Pause, resume and exit are not covered yet: each Maestro tap on the session screen takes
+# about 7 s (the breathing animation never settles), and the controls hide after about 3.5 s.
+# See docs/MAESTRO.md.
 appId: com.michaelabraham.breathbro
 ---
 - launchApp
-- assertVisible: "Relax"
+- assertVisible:
+    id: "home.start-button"
 - tapOn:
     id: "home.start-button"
+# The phase text ("Inhale") sits inside the screen-tap Pressable, which iOS exposes as one
+# element, so wait for the session screen itself.
 - extendedWaitUntil:
-    visible: "Inhale"
+    visible:
+      id: "breathing.screen-tap"
     timeout: 5000
-- tapOn:
-    id: "breathing.screen-tap"
-- tapOn:
-    id: "breathing.pause-button"
-- tapOn:
-    id: "breathing.pause-button"
-- tapOn:
-    id: "breathing.screen-tap"
-- tapOn:
-    id: "breathing.back-button"
-- extendedWaitUntil:
-    visible: "Relax"
-    timeout: 3000

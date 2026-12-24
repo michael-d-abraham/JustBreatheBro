@@ -64,16 +64,23 @@ testing is in "Using the device" in `IOS_STANDARDS.md`.
   accessibility-extra-large`. VoiceOver: `xcrun devicectl device settings voiceover --device <id> --enable`.
   Put settings back afterwards.
 - **Record motion:** `xcrun simctl io booted recordVideo <path>`; stop it with Ctrl+C.
-- **Taps:** no Claude Code tap path is proven on this app yet. The Cursor-only Xcode Device Interaction
-  tools used before 2026-12-23 are gone. Session controls hide after about 3.5 seconds, so any tap tool
-  must show and press them in one step.
+- **Taps:** two MCP servers in `.mcp.json`. Approve them once per machine when Claude Code asks.
+  - `maestro`: taps by `testID` and runs flows. Proven on this app (see `MAESTRO.md`), but too slow for
+    the session screen's auto-hiding controls.
+  - `xcode` (`xcrun mcpbridge`): Xcode's own bridge, with the same `DeviceInteraction…` tools that Cursor
+    used on iOS 27.3. Xcode must be open with `ios/JustBreatheBro.xcworkspace`, with agent access on in
+    Settings › Intelligence. Send one command at a time, take tap positions from the hierarchy, and show
+    and press session controls in one command, for example `t 201 660 w 1 t 206 784 w 1` on the iPhone
+    18 Pro. Never use it to change the Xcode project, its settings, Info.plist or entitlements:
+    `.claude/settings.json` denies those tools, because `ios/` is generated. Its `GetTopCrashIssues` and
+    `GetCrashIssueLogs` may read App Store and TestFlight crashes; untested.
+  - Maestro's cloud run costs money, so `.claude/settings.json` makes it ask first.
 - **Claude Code computer use** can operate the simulator window with Michael's per-app approval. Untested
-  on this app; record what works here.
+  on this app.
 - **XCUITest taps:** a temporary XCUITest project outside the repo. Looping animations never go idle, so
   some taps wait about 60 seconds. Tapping the inner breathing ring also toggles pause. Delete old test
   builds first, or a stale one may run.
-- **Maestro:** see `MAESTRO.md` for its current state. The CLI was not installed on Michael's Mac on
-  2026-12-23.
+- **Maestro:** see `MAESTRO.md`. Installed with Homebrew.
 
 ## Outside services
 

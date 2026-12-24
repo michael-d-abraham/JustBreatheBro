@@ -27,7 +27,9 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 - Should a session pause when the app goes to the background?
 - `interruptionMode: "doNotMix"` stops other audio, but `project.md` says "Does not stop your music!"
 - The Terms of Service link in `SupportSheet.tsx` opens a YouTube video.
+- Maestro cannot cover pause, resume or exit: the controls hide before its taps land. Add a test-only way to
+  keep them visible, or stop hiding them while paused (a known gap in `IOS_STANDARDS.md`)?
 
 ## Known broken
 
-- Both Maestro flows look for the text "Relax". Home now shows Connect, Meditate, Explore, and Start.
+- None known.

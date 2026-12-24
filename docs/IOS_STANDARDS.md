@@ -88,6 +88,8 @@ do not test it like a web page. Tools are in "Driving the app" in `PROJECT_KNOWL
   "i". The settings button in `BreathingControls.tsx` has no VoiceOver label. Bottom session controls are
   hard to see against the dark pot. `breathing.tsx` hides the controls after a few seconds even while the
   session is paused.
+- The session phase text ("Inhale", "Hold") is inside the `breathing.screen-tap` Pressable, so VoiceOver
+  reads only "Toggle controls" and never the phase.
 - Reduce Motion is handled only in the Global Room.
 - `breathing.tsx` records backgrounding as a session exit but does not pause the session clock or haptics.
 - Nothing keeps the screen awake during a session.
