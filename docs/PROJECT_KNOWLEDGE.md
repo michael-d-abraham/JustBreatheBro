@@ -22,6 +22,7 @@ Add one line per decision: date, choice, reason. Do not reopen one without new i
 | 2026-12 | Agent roles are one Overseer skill plus three project subagents, not a Cursor Project | Projects run in the cloud, the simulator is on Michael's Mac, and their shared context would be a second knowledge base |
 | 2026-12 | Storybook approved as a development-only dependency | For prototyping; it must stay out of release builds |
 | 2026-12 | Agents merge low-risk work themselves; Michael approves the rest (`DEV_SESSION.md`) | Solo developer: his time goes to design, risk and releases |
+| 2026-12 | Agents run in Claude Code, not Cursor. Roles in `.claude/agents/`, Overseer in `.claude/skills/`, rules in `.claude/rules/`; `CLAUDE.md` only imports `AGENTS.md` | Michael moved fully to Claude Code; same roles and one knowledge base, in the paths Claude loads |
 | 2026-12 | Upgrade to Expo 58 now as its own project; add Storybook after that; plan a release later | Not doing a full release yet. Local Xcode 27 builds need the UIScene life cycle on iOS 27. Do not patch UIScene into Expo 54 or edit generated `ios/`. |
 | 2026-12 | Keep Sentry 8.33 or newer on Expo 58 | 8.28 has an Expo Router problem. `expo-doctor` may still ask for `~8.28.1`. |
 
@@ -63,28 +64,25 @@ testing is in "Using the device" in `IOS_STANDARDS.md`.
   accessibility-extra-large`. VoiceOver: `xcrun devicectl device settings voiceover --device <id> --enable`.
   Put settings back afterwards.
 - **Record motion:** `xcrun simctl io booted recordVideo <path>`; stop it with Ctrl+C.
-- **Preferred taps:** Cursor's `user-xcode` Device Interaction tools. They were used on iOS 27.3 with the
-  current SDK 58 development build. Xcode must be open. If the agent is not approved, open
-  `ios/JustBreatheBro.xcworkspace` with `XcodeOpenWorkspace` and wait for Michael to approve it. Boot the
-  simulator and install the app first. Then `DeviceInteractionStartSession`, `DeviceInteractionSynthesize`
-  to tap and capture the screen, and `DeviceInteractionEndSession` when done. Send one command at a time.
-  Take tap positions from the hierarchy file, not the screenshot. Session controls hide after about 3.5
-  seconds, so show and press them in one command, for example `t 201 660 w 1 t 206 784 w 1` on the iPhone
-  18 Pro. Never use these tools to change the Xcode project, its settings, Info.plist or entitlements.
-- **Fallback taps:** a temporary XCUITest project outside the repo. Looping animations never go idle, so
+- **Taps:** no Claude Code tap path is proven on this app yet. The Cursor-only Xcode Device Interaction
+  tools used before 2026-12-23 are gone. Session controls hide after about 3.5 seconds, so any tap tool
+  must show and press them in one step.
+- **Claude Code computer use** can operate the simulator window with Michael's per-app approval. Untested
+  on this app; record what works here.
+- **XCUITest taps:** a temporary XCUITest project outside the repo. Looping animations never go idle, so
   some taps wait about 60 seconds. Tapping the inner breathing ring also toggles pause. Delete old test
   builds first, or a stale one may run.
-- **Computer Use:** needs Accessibility and Screen Recording permission for Cursor. It has not been the
-  path used for this app's checks.
-- **Maestro:** see `MAESTRO.md` for its current state.
+- **Maestro:** see `MAESTRO.md` for its current state. The CLI was not installed on Michael's Mac on
+  2026-12-23.
 
 ## Outside services
 
 - **GitHub:** `make_it_urs` accepts changes only through a PR with the `check` job passing. The backend's
   `main` needs a PR but has no CI. Neither, nor `main` here, allows force pushes or deletion. The repos are
   public, so anything committed is exposed. Merged branches are deleted automatically in this repo.
-- **Sentry:** agents use the Sentry connection in `.cursor/mcp.json`, which needs a sign-in. It can change
-  things, but only read from it unless Michael asks. Development builds report too, so check the `environment`
+- **Sentry:** agents use Michael's claude.ai Sentry connector (org `breath-bro`, project `react-native`).
+  No project `.mcp.json`, so the tools are not loaded twice. It can change things, but only read from it
+  unless Michael asks. Development builds report too, so check the `environment`
   tag before treating an error as a real user's.
 
 ## Tooling quirks
@@ -95,7 +93,7 @@ testing is in "Using the device" in `IOS_STANDARDS.md`.
 - Hook tests: advance fake time in small `act` steps, and unmount every harness in `afterEach`. One large
   jump, or a leaked `AppState` listener, breaks later tests.
 - `react-test-renderer` prints deprecation warnings during tests. They are harmless.
-- `gh` commands can fail with "Forbidden" inside Cursor's sandbox, even when `git push` works. Rerun them
+- `gh` commands can fail with "Forbidden" inside an agent sandbox, even when `git push` works. Rerun them
   outside the sandbox.
 - `ios/` and `android/` are generated and ignored by git. Change native settings through `app.json`.
 - Xcode 27 replaced Simulator.app with Device Hub. Expo CLI 56.1.16 and later can find Device Hub, so the old Expo 54 CLI patch is gone.

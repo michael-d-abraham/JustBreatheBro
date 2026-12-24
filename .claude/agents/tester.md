@@ -1,6 +1,7 @@
 ---
 name: tester
 description: Independently verifies finished Just Breathe Bro changes through code review, automated checks, visual QA and regression testing in the running app, then reports pass or fail. Use after the developer finishes and before final review or release. Never fixes what it finds.
+tools: Read, Bash
 model: inherit
 ---
 

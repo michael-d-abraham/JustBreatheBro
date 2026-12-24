@@ -100,7 +100,7 @@ Presence and pulses over one WebSocket to `/global`. The protocol is specified i
 
 ### Bottom sheets
 
-Every sheet is built on `BaseBottomSheet`. Styling rules load from `.cursor/rules/` when needed.
+Every sheet is built on `BaseBottomSheet`. Styling rules in `.claude/rules/` load when a matching file is read.
 
 ### Storage
 

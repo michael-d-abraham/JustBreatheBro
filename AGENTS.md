@@ -3,7 +3,8 @@
 Mindfulness and breathing app. Expo + React Native + TypeScript; iOS is live, Android is not.
 Guided breathing sessions, ambient soundscapes, Scenes, Explore content, and the Global Room.
 
-This is the only project file loaded automatically. Read further only when the task needs it.
+This is the only project file loaded automatically (Claude Code loads it through `CLAUDE.md`, which
+imports it). Read further only when the task needs it.
 
 ## Where knowledge lives
 
@@ -19,7 +20,7 @@ Read `docs/SESSION_LOG.md` at session start, then open only the owner for the fa
 | Settled decisions, backend, persistence, how to drive the simulator, tooling quirks | `docs/PROJECT_KNOWLEDGE.md` |
 | Manual testing tiers A/B/C | `docs/REGRESSION_CHECKLIST.md` |
 | Simulator UI flows | `docs/MAESTRO.md` |
-| Sheets and settings UI | `.cursor/rules/bottom-sheet-tokens.mdc`, `settings-screen-template.mdc` |
+| Sheets and settings UI | `.claude/rules/bottom-sheet-tokens.md`, `settings-screen-template.md` |
 | Original product vision | `project.md` |
 | Public project intro | `README.md` |
 
@@ -29,8 +30,8 @@ fix the doc.
 
 ## Sessions
 
-"Mr cursor start up a session" and "Mr cursor end session" (or close variants) mean: follow
-`docs/DEV_SESSION.md`. In this repo that protocol replaces any personal or global session skill; do
+"Start up a session" and "end session" (or close variants, such as "Mr Claude start up a session") mean:
+follow `docs/DEV_SESSION.md`. In this repo that protocol replaces any personal or global session skill; do
 not create `.claude/handoff.md` or a second log.
 
 Roles: **Overseer** (plans, delegates, reviews), **Prototyper** (design), **Developer** (production code),
