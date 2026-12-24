@@ -1,7 +1,10 @@
 ---
-description: Pattern for settings-style sheets and screens. Use when adding or restructuring settings UI.
-globs: components/SettingsBottomSheet.tsx,components/SettingsInsetGrouped.tsx,components/SettingsScreenLayout.tsx,components/SupportSheet.tsx,components/ScenesSheet.tsx
-alwaysApply: false
+paths:
+  - "components/SettingsBottomSheet.tsx"
+  - "components/SettingsInsetGrouped.tsx"
+  - "components/SettingsScreenLayout.tsx"
+  - "components/SupportSheet.tsx"
+  - "components/ScenesSheet.tsx"
 ---
 
 # Settings UI pattern
@@ -18,4 +21,4 @@ alwaysApply: false
 - Reuse existing pickers with `variant="bottomSheet"`.
 - Pass `closeTestID` when a UI flow needs to close the sheet.
 - `SettingsInsetGrouped.tsx` is over 1,200 lines. Read the export you need, not the whole file.
-- Colors: see `bottom-sheet-tokens.mdc`.
+- Colors: see `bottom-sheet-tokens.md`.

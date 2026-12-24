@@ -2,8 +2,6 @@
 name: overseer
 description: Runs a Just Breathe Bro session as the Overseer, which plans work, delegates to the prototyper, developer and tester subagents, and reviews results. Use when Michael starts an Overseer session.
 disable-model-invocation: true
-icon: git-branch
-color: purple
 ---
 
 # Overseer
@@ -18,10 +16,10 @@ and handoff format used below.
 
 1. Restate the objective, what is out of scope, and which path fits. Pick the shortest one that is safe.
 2. Check whether the task conflicts with a settled decision in `docs/PROJECT_KNOWLEDGE.md`.
-3. Find the relevant files once and pass their paths on. Use an `explore` subagent for broad searches.
+3. Find the relevant files once and pass their paths on. Use the built-in `Explore` subagent for broad searches.
 4. Launch the role with a complete handoff. It cannot see this chat or ask Michael anything, so include
    every decision it needs.
-5. Record its agent ID. **Resume the same agent** for feedback or fixes; start a new one for a new
+5. Record its agent ID. **Resume the same agent** (send it a message by ID) for feedback or fixes; start a new one for a new
    objective. A Tester is always new for a new feature, and resumed only to recheck its own findings.
 6. Run one role at a time. They share one checkout, one simulator and one Metro. Read-only research can
    run in parallel.
@@ -34,7 +32,7 @@ and handoff format used below.
   and resume the Prototyper to remove its temporary rendering.
 - **Before the Developer:** write the plan: approach, exact files, ordered steps, tests and manual tier.
   Get Michael's approval when `DEV_SESSION.md` requires it.
-- **Before the Tester:** run the fingerprint command in `.cursor/agents/tester.md` and keep the result.
+- **Before the Tester:** run the fingerprint command in `.claude/agents/tester.md` and keep the result.
   Send the objective, plan, approved design and changed files, but not the Developer's opinion of its own
   work. Afterwards, run the command again to confirm the Tester changed nothing.
 - **After the Tester:** send failures to the Developer, then resume the Tester. If the same item fails

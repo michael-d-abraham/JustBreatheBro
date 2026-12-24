@@ -45,10 +45,12 @@ build/
 
 # IDE and AI tooling
 .cursor/
+.claude/
 .vscode/
 .cursorrules
 
 # Project documentation
 AGENTS.md
+CLAUDE.md
 README.md
 project.md

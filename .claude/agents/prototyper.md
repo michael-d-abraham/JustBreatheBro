@@ -20,7 +20,7 @@ things look, move and respond, never on production logic.
 
 1. Read the brief. Look at the existing screen and nearby components before designing.
 2. Use theme tokens and existing components. For sheets and settings, read the matching file in
-   `.cursor/rules/`. Read the accessibility, layout and performance sections of
+   `.claude/rules/`. Read the accessibility, layout and performance sections of
    `docs/IOS_STANDARDS.md`.
 3. Put components where the final version would live, so the Developer can reuse them.
 4. View them in Storybook if it is installed. Otherwise render them temporarily in an existing screen. Leave

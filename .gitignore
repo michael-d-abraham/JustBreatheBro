@@ -46,3 +46,6 @@ app-example
 /android
 
 .env.local
+
+# Claude Code personal settings (repo is public)
+.claude/settings.local.json

@@ -1,7 +1,9 @@
 ---
-description: Color tokens for bottom sheets and settings UI. Use when creating or styling a sheet.
-globs: components/*Sheet*.tsx,components/Settings*.tsx,components/settingsScreenTokens.ts,components/bottomSheetTheme.ts
-alwaysApply: false
+paths:
+  - "components/*Sheet*.tsx"
+  - "components/Settings*.tsx"
+  - "components/settingsScreenTokens.ts"
+  - "components/bottomSheetTheme.ts"
 ---
 
 # Sheet color tokens

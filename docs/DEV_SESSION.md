@@ -7,10 +7,10 @@ own instructions live in its file and are not repeated here.
 
 | Role | Owns | Does not | Defined in |
 |---|---|---|---|
-| **Overseer** | Direction, architecture, plans, delegation, final review | Write app code | `.cursor/skills/overseer/SKILL.md` |
-| **Prototyper** | Look, motion and interaction, with mock data | Write production logic | `.cursor/agents/prototyper.md` |
-| **Developer** | Production code and tests for an approved plan | Redesign or widen scope | `.cursor/agents/developer.md` |
-| **Tester** | Independent review, QA and regression testing | Fix what it finds | `.cursor/agents/tester.md` |
+| **Overseer** | Direction, architecture, plans, delegation, final review | Write app code | `.claude/skills/overseer/SKILL.md` |
+| **Prototyper** | Look, motion and interaction, with mock data | Write production logic | `.claude/agents/prototyper.md` |
+| **Developer** | Production code and tests for an approved plan | Redesign or widen scope | `.claude/agents/developer.md` |
+| **Tester** | Independent review, QA and regression testing | Fix what it finds | `.claude/agents/tester.md` |
 
 The Overseer is a chat with Michael. The other three are subagents it launches and resumes.
 
@@ -18,9 +18,9 @@ The Overseer is a chat with Michael. The other three are subagents it launches a
 returns one report. It cannot ask Michael questions. Separate chats share only repo files and what is
 pasted into them.
 
-**New work goes to the Overseer.** A subagent's chat opens inside its Overseer chat and looks like any other,
-but the Overseer does not see what is said there. If Michael gives a subagent new work, or an approval meant
-for the Overseer, it says which role it is and sends him back to the Overseer chat.
+**New work goes to the Overseer.** Subagents run in the background and return one report; Michael talks
+only to the Overseer chat. If he gives a subagent new work, or an approval meant for the Overseer, it says
+which role it is and sends him back to the Overseer chat.
 
 ## Choose the shortest safe path
 
@@ -71,12 +71,14 @@ before the branch merges, after moving lasting decisions to `PROJECT_KNOWLEDGE.m
 
 ## Start
 
+Start a Claude Code chat in this repo with:
+
 > `/overseer` Objective: …
 
-Pin it for the whole chat with Option+Enter. To work directly with one role, such as the Prototyper during
-design, start a chat with:
+The skill stays loaded for the rest of the chat. To work directly with one role, such as the Prototyper
+during design, start a chat with:
 
-> Mr cursor start up a session as Prototyper. Objective: …
+> Start up a session as Prototyper. Objective: …
 
 1. Read your role's file from the table above, `SESSION_LOG.md`, and the handoff if there is one.
 2. Check `git status` and the current branch. Mention it if work is off a stale or unexpected branch.
@@ -98,7 +100,7 @@ Subagents skip this section: the Overseer has done it.
 
 ## End
 
-> Mr cursor end session
+> End session
 
 1. If files changed, run `npm run check` and report the real result.
 2. Replace the affected parts of `SESSION_LOG.md`. Remove finished items; do not append history. If
