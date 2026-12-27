@@ -13,7 +13,8 @@ Get the next App Store release out.
 
 - The App Store has 3.0.0. `make_it_urs` has Expo 58 plus unreleased Global Room, Explore, Tips, home,
   settings, and phase dots. Stack and commands live in `ARCHITECTURE.md`.
-- Agents run in Claude Code from `~/Dev/JustBreatheBro/`; simulator taps via `.mcp.json` servers.
+- Agents run in Claude Code from `~/Dev/JustBreatheBro/Breath`, started with `claude-personal`; otherwise
+  `.mcp.json` is not loaded. Simulator taps use its servers.
 
 ## Decided for this release (Michael, 2026-12-26; not built yet)
 
