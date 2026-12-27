@@ -62,6 +62,10 @@ real iPhone in a release build. How to operate the app: "Using the device" in `I
 - [ ] Audio cues resume in sync with the current phase.
 - [ ] Haptic pulses resume; they are not doubled on resume.
 - [ ] Phase does not skip or jump on resume.
+- [ ] Controls stay visible while paused, and hide again after resuming.
+- [ ] Leave the app mid-session for a minute: on return it is paused at the same point. Control Center does not
+  pause it.
+- [ ] The screen stays on during a session and can sleep while paused (real iPhone).
 
 ### 1d. Exit
 
@@ -99,7 +103,7 @@ real iPhone in a release build. How to operate the app: "Using the device" in `I
 - [ ] Toggle haptics off; start a session — no haptic pulses.
 - [ ] Toggle haptics back on; start a session — pulses resume.
 - [ ] Change theme (grounded / calm / uplifting) in Scenes; app and ring colors update.
-- [ ] Force-quit and reopen: theme, wallpaper, technique and timer choice persist. Sound, haptics, tone,
+- [ ] Force-quit and reopen: theme, wallpaper and technique persist. Sound, haptics, tone,
   soundscape and light/dark reset to defaults (current behavior, not a regression).
 
 ---
@@ -121,8 +125,8 @@ real iPhone in a release build. How to operate the app: "Using the device" in `I
   **pauses** while backgrounded (`useBackgroundSoundscape` AppState handler).
 - [ ] Unlock / return to foreground; soundscape **resumes** from where it left off (if sound still
   enabled and soundscape is not "Off").
-- [ ] Lock during a breathing session; **no new** inhale/exhale cues fire in background
-  (`useBreathingAudio` foreground guard). A cue already playing may finish briefly.
+- [ ] Lock during a breathing session; it pauses, and no cue plays in the background or on return.
+- [ ] Play music in another app, then open this app and start a session: the music keeps playing.
 - [ ] Force-close the app; no audio continues playing.
 - [ ] Take a call or let an alarm ring, and disconnect headphones mid-session: audio recovers, and nothing
   doubles or gets stuck.

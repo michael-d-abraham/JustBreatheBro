@@ -12,6 +12,7 @@ later. React Compiler is on. Minimum iOS is 16.4. Local work uses Node 24 and Xc
 | `expo-router` | Navigation and routes |
 | `expo-dev-client` | Local development builds |
 | `expo-audio` / `expo-haptics` | Session sound and haptics |
+| `expo-keep-awake` | Keeps the screen on while a session runs |
 | `react-native-reanimated` / `react-native-worklets` | Session animation |
 | `react-native-svg` | Gradients, ring, Global Room map |
 | `@gorhom/bottom-sheet` | Sheets |
@@ -55,7 +56,8 @@ later. React Compiler is on. Minimum iOS is 16.4. Local work uses Node 24 and Xc
 `/informationarchive` works but nothing in the app links to it. Before removing a route, search for
 `router.push`, `router.replace` and `<Link`, and consider deep links (scheme `breath://`).
 
-**Not connected yet:** the home timer is saved, but `breathing.tsx` does not read it. Profile, About Me,
+**Not connected yet:** the home timer is saved but hidden (`HOME_TIMER_ENABLED`), because `breathing.tsx` does
+not read it. Profile, About Me,
 Quotes and App Icon are hidden on purpose. `app/_deprecated/` is frozen; it holds the dormant custom-pattern
 builder `breathsetup.tsx` and the old exercises screen `exercises.tsx`.
 
@@ -71,7 +73,9 @@ builder `breathsetup.tsx` and the old exercises screen `exercises.tsx`.
 - Haptics also use a generation ref, so stale pulses cannot fire after cancel.
 - `useBreathingAudio` always creates two `useAudioPlayer` instances. "Off" still loads a placeholder.
   Never make the number of hook calls conditional.
-- Resume continues from the frozen position and remaining time.
+- Resume continues from the frozen position and remaining time. `sleep()` measures un-paused time, so time spent
+  paused or suspended by iOS never counts.
+- `useAppBackground` pauses the session on `background`, never on `inactive`.
 
 ### Soundscape
 

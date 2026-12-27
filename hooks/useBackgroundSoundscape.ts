@@ -2,9 +2,7 @@ import { SoundscapeType } from "@/contexts/appSettingsContext";
 import {
   getSoundscapeSource,
   isActiveSoundscape,
-  SOUNDSCAPE_DISPLAY_NAMES,
   SOUNDSCAPE_FILES,
-  type ActiveSoundscapeType,
 } from "@/lib/soundscapeAssets";
 import { useAudioPlayer } from "expo-audio";
 import { useEffect, useRef } from "react";
@@ -20,37 +18,13 @@ interface UseBackgroundSoundscapeProps {
 
 type AudioPlayerLike = ReturnType<typeof useAudioPlayer>;
 
-function pauseAndClearLockScreen(player: AudioPlayerLike) {
+function pausePlayer(player: AudioPlayerLike) {
   try {
     if (player.playing) {
       player.pause();
     }
-    try {
-      (player as { setActiveForLockScreen?: (active: boolean) => void })
-        .setActiveForLockScreen?.(false);
-    } catch {
-      // Ignore
-    }
   } catch {
     // Ignore released / stale native handles.
-  }
-}
-
-function activateLockScreen(player: AudioPlayerLike, active: ActiveSoundscapeType) {
-  try {
-    (
-      player as {
-        setActiveForLockScreen?: (
-          active: boolean,
-          metadata?: { title: string; artist: string },
-        ) => void;
-      }
-    ).setActiveForLockScreen?.(true, {
-      title: "JustBreatheBro",
-      artist: SOUNDSCAPE_DISPLAY_NAMES[active],
-    });
-  } catch {
-    // Ignore if setActiveForLockScreen is not available
   }
 }
 
@@ -112,7 +86,6 @@ export function useBackgroundSoundscape({
             activeSoundscape
           ) {
             player.play();
-            activateLockScreen(player, activeSoundscape);
           }
         } catch {
           // Ignore
@@ -129,7 +102,7 @@ export function useBackgroundSoundscape({
 
   useEffect(() => {
     if (!player || shouldPlay) return;
-    pauseAndClearLockScreen(player);
+    pausePlayer(player);
   }, [player, shouldPlay]);
 
   useEffect(() => {
@@ -149,7 +122,6 @@ export function useBackgroundSoundscape({
           player.seekTo(0);
         }
         player.play();
-        activateLockScreen(player, activeSoundscape);
       } catch (error) {
         if (retryCount < 2) {
           retryCount += 1;

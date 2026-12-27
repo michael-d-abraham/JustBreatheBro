@@ -3,10 +3,12 @@ import { ExerciseDetailSheetHandle } from '@/components/ExerciseDetailSheet';
 import { SettingsSheetHandle } from '@/components/SettingsSheet';
 import { useBreathing } from "@/contexts/breathingContext";
 import { useAppSettings } from "@/contexts/appSettingsContext";
+import { useAppBackground } from "@/hooks/useAppBackground";
 import { useBreathingAnimation } from "@/hooks/useBreathingAnimation";
 import { useBreathingAudio } from "@/hooks/useBreathingAudio";
 import { BreathingPhase, useBreathingCycle } from "@/hooks/useBreathingCycle";
 import { BeginBreathingPhaseHapticsArgs, useBreathingHaptics } from "@/hooks/useBreathingHaptics";
+import { useSessionKeepAwake } from "@/hooks/useSessionKeepAwake";
 import { trackBreathingEntered, trackBreathingExited, trackBreathingStarted } from "@/utils/sentryTracking";
 import * as Haptics from "expo-haptics";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
@@ -171,11 +173,15 @@ export default function BreathingPage() {
       // Show UI with animation
       uiOpacity.value = withTiming(1, { duration: 300 });
       
+      // Paused: stay visible, so Resume and Exit are always within reach.
+      if (isPaused) return;
+
       // Auto-hide after delay (3 seconds for initial start, 5 seconds for manual toggle)
       const hideDelay = hasShownInitialUI.current ? 3500 : 3000;
       uiHideTimeoutRef.current = setTimeout(() => {
         uiOpacity.value = withTiming(0, { duration: 300 });
-        setTimeout(() => {
+        // Same ref, so pausing during the fade cancels the hide.
+        uiHideTimeoutRef.current = setTimeout(() => {
           setIsUIVisible(false);
           uiHideTimeoutRef.current = null;
         }, 300);
@@ -197,7 +203,7 @@ export default function BreathingPage() {
         uiHideTimeoutRef.current = null;
       }
     };
-  }, [isUIVisible, uiOpacity]);
+  }, [isUIVisible, isPaused, uiOpacity]);
 
   // ==========================================================================
   // Derived animated values
@@ -232,7 +238,15 @@ export default function BreathingPage() {
     pauseAnimationRef.current?.();
     cancelHaptics();
     stopSound();
+    setIsUIVisible(true);
   };
+
+  // Leaving the app pauses the session. It stays paused on return until the user resumes.
+  useAppBackground(() => {
+    if (isRunning) handlePause();
+  });
+
+  useSessionKeepAwake(isRunning);
 
   const handleResume = () => {
     resume();
@@ -334,6 +348,8 @@ export default function BreathingPage() {
 
   const handleScreenTap = () => {
     // Only toggle UI visibility, do not pause/resume exercise
+    if (isPaused) return;
+
     // Clear existing timeout
     if (uiHideTimeoutRef.current) {
       clearTimeout(uiHideTimeoutRef.current);

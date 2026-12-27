@@ -11,7 +11,7 @@ Add one line per decision: date, choice, reason. Do not reopen one without new i
 |---|---|---|
 | 2026-06 | Stack navigation only; the old `_tabs/` navigator was deleted | It duplicated home and nothing linked to it |
 | 2026-06 | `make_it_urs` is the integration branch | `main` is legacy |
-| 2026-06 | Soundscape pauses when the app leaves the foreground, even though background audio is enabled | Intended behavior; see `IOS_STANDARDS.md` |
+| 2026-06 | Soundscape pauses when the app leaves the foreground | Intended behavior; see `IOS_STANDARDS.md` |
 | 2026-09 | Scenes is a sheet, not a screen | Shares the settings design system |
 | 2026-10 | Global Room is presence plus pulses, replacing synchronized breathing rooms | Simpler and calmer; the server owns state |
 | 2026-10 | Global Room location comes from the server, at country level only | No permission prompt, no stored location |
@@ -25,6 +25,9 @@ Add one line per decision: date, choice, reason. Do not reopen one without new i
 | 2026-12 | Agents run in Claude Code, not Cursor. Roles in `.claude/agents/`, Overseer in `.claude/skills/`, rules in `.claude/rules/`; `CLAUDE.md` only imports `AGENTS.md` | Michael moved fully to Claude Code; same roles and one knowledge base, in the paths Claude loads |
 | 2026-12 | Upgrade to Expo 58 now as its own project; add Storybook after that; plan a release later | Not doing a full release yet. Local Xcode 27 builds need the UIScene life cycle on iOS 27. Do not patch UIScene into Expo 54 or edit generated `ios/`. |
 | 2026-12 | Keep Sentry 8.33 or newer on Expo 58 | 8.28 has an Expo Router problem. `expo-doctor` may still ask for `~8.28.1`. |
+| 2026-12 | Other apps' music keeps playing; no background audio mode | "Does not stop your music!" is the product promise, and nothing plays in the background |
+| 2026-12 | A session pauses in the background and stays paused on return; controls stay visible while paused | The user chooses when to continue |
+| 2026-12 | Home timer hidden until it can end a session | It did nothing |
 
 ## Released versions
 
