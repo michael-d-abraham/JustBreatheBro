@@ -119,7 +119,12 @@ App keys live in `lib/storage.ts`: `breathing_exercises`, `current_exercise`, `b
 - **Sentry:** set up in `_layout.tsx`. `beforeSend` strips personal data; keep it that way.
 - **WebSocket backend:** separate repo, hosted on Render. URLs come from `lib/breathRoomBackend.ts`.
 - **BreathBot:** separate repo that produces the archive JSON. The app only reads the output.
-- **EAS:** builds and store submission. Over-the-air updates are not configured.
+- **EAS:** builds and store submission.
+- **EAS Update:** JavaScript and asset fixes for installed builds from 3.1.0 on. A build downloads an update when it
+  opens and uses it the next time. The runtime version is a fingerprint of the native code, so an update only reaches
+  builds it can run on; native changes need a store release. Publishing to users is a release, so Michael
+  approves it: `eas update --channel production --environment production --message "…"`. Try the `preview` channel
+  first.
 
 ## Conventions
 
