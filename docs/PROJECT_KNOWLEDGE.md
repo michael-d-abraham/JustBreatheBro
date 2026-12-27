@@ -40,11 +40,10 @@ Add one line per decision: date, choice, reason. Do not reopen one without new i
 
 ## Backend
 
-- Repo: `michael-d-abraham/breatheAppWebSocketBackEnd`. **Merging to its `main` should deploy to production:**
-  Render's Auto-Deploy is set to After CI Checks Pass. The merge on 2026-12-23 did not deploy; Render's GitHub
-  app was not installed then, which is the likely cause. It was installed on 2026-12-26 for this repo only.
-  No merge has tested it since, so check the Deploys page after the next one. If it does not deploy, look at the
-  Cursor and Xcode Cloud checks on the commit: they stay queued, and Render might wait for them.
+- Repo: `michael-d-abraham/breatheAppWebSocketBackEnd`. **Merging to its `main` deploys to production:**
+  Render's Auto-Deploy is set to After CI Checks Pass, and it worked on 2026-12-26 (backend PR #3, live about a
+  minute after the merge). It needs Render's GitHub app, which is installed for this repo only. The Cursor and
+  Xcode Cloud checks on the commit stay queued and do not hold it up.
 - Production address: `wss://api.breathbro.app`. App version 3.0.0 has the old `api.hellobreathbro.app` built
   in; that domain expired 2026-12-19 and Michael chose not to renew it, so 3.0.0 cannot reach the backend.
 - `/global` serves the Global Room. The older room protocol and `GET /api/rooms` must stay while version
