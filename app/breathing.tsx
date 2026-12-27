@@ -8,12 +8,14 @@ import { useBreathingAnimation } from "@/hooks/useBreathingAnimation";
 import { useBreathingAudio } from "@/hooks/useBreathingAudio";
 import { BreathingPhase, useBreathingCycle } from "@/hooks/useBreathingCycle";
 import { BeginBreathingPhaseHapticsArgs, useBreathingHaptics } from "@/hooks/useBreathingHaptics";
+import { useScreenReaderEnabled } from "@/hooks/useScreenReaderEnabled";
 import { useSessionKeepAwake } from "@/hooks/useSessionKeepAwake";
+import { phaseAnnouncement } from "@/lib/breathingPhaseLabel";
 import { trackBreathingEntered, trackBreathingExited, trackBreathingStarted } from "@/utils/sentryTracking";
 import * as Haptics from "expo-haptics";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { AppState, AppStateStatus, Platform, StatusBar } from "react-native";
+import { AccessibilityInfo, AppState, AppStateStatus, Platform, StatusBar } from "react-native";
 import { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 
 /** Match iOS native-stack pop duration so status bar restore does not shift home layout mid-transition. */
@@ -61,6 +63,7 @@ export default function BreathingPage() {
   const { currentExercise } = useBreathing();
   const { settings, backgroundImage } = useAppSettings();
   const { autoStart } = useLocalSearchParams();
+  const isScreenReaderOn = useScreenReaderEnabled();
   
   // ==========================================================================
   // State/setup
@@ -109,6 +112,10 @@ export default function BreathingPage() {
   const { phase, timeLeft, isRunning, isPaused, start, pause, resume, stop } = useBreathingCycle({
     exercise,
     onPhaseChange: async (phase, duration) => {
+      // Silent unless VoiceOver is on.
+      const announcement = phaseAnnouncement(phase, duration);
+      if (announcement) AccessibilityInfo.announceForAccessibility(announcement);
+
       const hapticArgs = hapticArgsForBreathingPhase(phase, duration, false);
       if (hapticArgs) {
         beginPhaseHapticsRef.current?.(hapticArgs);
@@ -174,7 +181,8 @@ export default function BreathingPage() {
       uiOpacity.value = withTiming(1, { duration: 300 });
       
       // Paused: stay visible, so Resume and Exit are always within reach.
-      if (isPaused) return;
+      // VoiceOver: hidden controls cannot be found, and swiping to them takes time.
+      if (isPaused || isScreenReaderOn) return;
 
       // Auto-hide after delay (3 seconds for initial start, 5 seconds for manual toggle)
       const hideDelay = hasShownInitialUI.current ? 3500 : 3000;
@@ -203,7 +211,7 @@ export default function BreathingPage() {
         uiHideTimeoutRef.current = null;
       }
     };
-  }, [isUIVisible, isPaused, uiOpacity]);
+  }, [isUIVisible, isPaused, isScreenReaderOn, uiOpacity]);
 
   // ==========================================================================
   // Derived animated values

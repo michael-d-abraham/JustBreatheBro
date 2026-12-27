@@ -222,6 +222,7 @@ export function SettingsOptionCard({
     <Pressable
       testID={testID}
       accessibilityLabel={accessibilityLabel ?? title}
+      accessibilityRole="button"
       accessibilityState={{ selected }}
       onPress={onPress}
       style={({ pressed }) => [

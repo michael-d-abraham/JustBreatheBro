@@ -24,6 +24,9 @@ export default function CircularOptionButton({
 
   return (
     <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ selected: isSelected }}
       onPress={onPress}
       style={{
         alignItems: 'center',

@@ -19,7 +19,9 @@ export default function BottomSheetCollapsibleSection({
 
   return (
     <>
-      <Pressable 
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded }}
         onPress={onToggle}
         style={{ 
           flexDirection: 'row', 
