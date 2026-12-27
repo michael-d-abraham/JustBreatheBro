@@ -8,8 +8,8 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## State
 
-- The App Store has 3.0.0. `make_it_urs` has Expo 58 plus unreleased Global Room, Explore, Tips, home,
-  settings, and phase dots. Stack and commands live in `ARCHITECTURE.md`.
+- The App Store has 3.0.0. `make_it_urs` is 3.1.0, with the planned code finished: Expo 58, Global Room,
+  Explore, Tips, home, settings, phase dots, new session behavior, VoiceOver, and EAS Update. Stack and commands live in `ARCHITECTURE.md`.
 - Agents run in Claude Code from `~/Dev/JustBreatheBro/Breath`, started with `claude-personal`; otherwise
   `.mcp.json` is not loaded. Simulator taps use its servers.
 
@@ -33,7 +33,7 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 ## Waiting on Michael
 
 - Revoke the Sentry token that is public on the `old-main-backup` branch, and replace it locally and in EAS.
-- Merge the backend smoke script (backend PR #4) and the privacy policy update (`brethbro-privacy` PR #1).
+- Just before release: merge the privacy policy update (`brethbro-privacy` PR #1), which publishes it.
 
 ## Known broken
 
