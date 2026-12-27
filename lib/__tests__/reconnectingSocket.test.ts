@@ -1,5 +1,6 @@
 import {
   BACKOFF_JITTER_MS,
+  CONNECT_TIMEOUT_MS,
   INITIAL_CONNECT_BACKOFF_MS,
   MAX_RECONNECT_BACKOFF_MS,
   ReconnectingSocket,
@@ -202,7 +203,7 @@ describe("ReconnectingSocket", () => {
       socket.start();
       latestSocket().simulateError();
       expect(socket.getState()).toBe("connecting");
-      await advance(60_000);
+      await advance(CONNECT_TIMEOUT_MS - 1);
       expect(MockWebSocket.instances).toHaveLength(1);
 
       latestSocket().simulateServerClose();
@@ -233,7 +234,8 @@ describe("ReconnectingSocket", () => {
       expect(socket.getState()).toBe("reconnecting");
       socket.reconnectNow();
       expect(MockWebSocket.instances).toHaveLength(2);
-      expect(jest.getTimerCount()).toBe(0); // the pending retry was cleared
+      // The pending retry was cleared; only the new attempt's own time limit is left.
+      expect(jest.getTimerCount()).toBe(1);
 
       latestSocket().simulateOpen();
       socket.reconnectNow(); // connected → no-op
@@ -242,6 +244,41 @@ describe("ReconnectingSocket", () => {
       socket.stop();
       socket.reconnectNow();
       expect(MockWebSocket.instances).toHaveLength(2);
+    });
+  });
+
+  describe("connection that never answers", () => {
+    it("waits out a slow server, then abandons the attempt and retries", async () => {
+      const { socket } = make();
+      socket.start();
+      const hung = latestSocket();
+      await advance(CONNECT_TIMEOUT_MS - 1);
+      expect(socket.getState()).toBe("connecting");
+
+      await advance(1);
+      expect(hung.closeCalls).toBe(1);
+      expect(socket.getState()).toBe("reconnecting");
+
+      await advance(INITIAL_CONNECT_BACKOFF_MS);
+      expect(MockWebSocket.instances).toHaveLength(2);
+      hung.simulateOpen(); // too late
+      expect(socket.getState()).toBe("connecting");
+      latestSocket().simulateOpen();
+      expect(socket.getState()).toBe("connected");
+    });
+
+    it("leaves no timer once connected, closed by the server, or stopped", async () => {
+      const { socket } = make();
+      socket.start();
+      latestSocket().simulateOpen();
+      expect(jest.getTimerCount()).toBe(0);
+      latestSocket().simulateServerClose();
+      expect(jest.getTimerCount()).toBe(1); // only the retry
+      socket.stop();
+      expect(jest.getTimerCount()).toBe(0);
+      socket.start();
+      socket.stop();
+      expect(jest.getTimerCount()).toBe(0);
     });
   });
 

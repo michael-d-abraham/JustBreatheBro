@@ -54,6 +54,7 @@ Add one line per decision: date, choice, reason. Do not reopen one without new i
 - The country comes from Cloudflare's `CF-IPCountry` header. After each deploy, confirm it arrives on
   WebSocket connections; without it, dots land in the open ocean.
 - The server sets the pulse cooldown (5 seconds).
+- After a deploy, run `npm run smoke` in the backend repo. It checks the live server, including the country header.
 - Its `package.json` `repository` field names an old class repo. That is stale and harmless.
 
 **Local testing:** run the backend with `DEV_COUNTRY=US`, and start the app with

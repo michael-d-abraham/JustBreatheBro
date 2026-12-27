@@ -91,6 +91,8 @@ Presence and pulses over one WebSocket to `/global`. The protocol is specified i
   ripples only when the server echoes it.
 - **A connection is a session.** Reconnecting gives a new id and snapshot. State clears whenever the
   socket is not `connected`, and nothing is replayed.
+- **Slow start:** the server sleeps when idle and takes about 13 seconds to wake. After 4 seconds the room says
+  so; an attempt with no answer after 30 seconds is dropped and retried.
 - **Teardown:** unmount, `enabled=false` (screen unfocused) and app `background` release the socket, retry
   timer, listener and the single expiry timer. `inactive` does not disconnect.
 - **Privacy:** no device location, precise coordinates, persistent ids or coordinate logging. The server
