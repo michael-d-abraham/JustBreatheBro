@@ -2,8 +2,15 @@ import LearnTabContent from "@/components/learn/LearnTabContent";
 import TipsAndTricksFlow from "@/components/learn/TipsAndTricksFlow";
 import { useAppSettings } from "@/contexts/appSettingsContext";
 import { useTheme } from "@/components/Theme";
+import {
+  FEEDBACK_EMAIL,
+  feedbackMailUrl,
+  PRIVACY_URL,
+  TERMS_URL,
+} from "@/lib/supportLinks";
+import * as Application from "expo-application";
 import React, { forwardRef, useCallback, useImperativeHandle, useRef, useState } from "react";
-import { Linking } from "react-native";
+import { Alert, Linking, Platform } from "react-native";
 import BaseBottomSheet, { BaseBottomSheetHandle } from "./BaseBottomSheet";
 import { SettingsSheetScreen } from "./SettingsBottomSheet";
 import { settingsRowIcons } from "./settingsRowIcons";
@@ -39,11 +46,6 @@ type SupportScreen =
   | "about-me"
   | "privacy-policy"
   | "terms";
-
-const SUPPORT_VIDEO_URL = "https://www.youtube.com/watch?v=8WPaO819-_g";
-const PRIVACY_URL =
-  "https://michael-d-abraham.github.io/brethbro-privacy/privacy.html";
-const TERMS_URL = "https://www.youtube.com/watch?v=8WPaO819-_g";
 
 function soundsHapticsSummary(
   soundEnabled: boolean,
@@ -99,7 +101,8 @@ function SettingsMainScreen({ onNavigate, onDone }: ScreenProps) {
         />
       </SettingsSection>
 
-      <SettingsSection title="Integrations">
+      {/* Reminders and Apple Health — hidden for now; re-enable each when it works. */}
+      {/* <SettingsSection title="Integrations">
         <SettingsRow
           title="Reminders"
           icon={settingsRowIcons.reminders}
@@ -110,7 +113,7 @@ function SettingsMainScreen({ onNavigate, onDone }: ScreenProps) {
           icon={settingsRowIcons.appleHealth}
           onPress={() => onNavigate("apple-health")}
         />
-      </SettingsSection>
+      </SettingsSection> */}
 
       <SettingsSection title="About">
         {/* About Me — hidden for now; re-enable when the page is ready. */}
@@ -185,7 +188,14 @@ function AboutMeScreen({ onNavigate, onDone }: ScreenProps) {
 
 function IdeasScreen({ onNavigate, onDone }: ScreenProps) {
   const openFeedback = () => {
-    Linking.openURL(SUPPORT_VIDEO_URL);
+    const url = feedbackMailUrl({
+      version: Application.nativeApplicationVersion,
+      system: `${Platform.OS === "ios" ? "iOS" : "Android"} ${Platform.Version}`,
+    });
+    // Rejects when no email app is set up.
+    Linking.openURL(url).catch(() => {
+      Alert.alert("No email app found", `You can write to ${FEEDBACK_EMAIL}.`);
+    });
   };
 
   return (
@@ -203,7 +213,7 @@ function IdeasScreen({ onNavigate, onDone }: ScreenProps) {
       </SettingsSection>
 
       <SettingsGroupedFooter>
-        Help us improve by sharing your thoughts.
+        Help us improve by sharing your thoughts. Write to {FEEDBACK_EMAIL}.
       </SettingsGroupedFooter>
     </SettingsSheetScreen>
   );
