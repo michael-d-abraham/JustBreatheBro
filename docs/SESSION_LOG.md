@@ -32,7 +32,6 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## Waiting on Michael
 
-- Revoke the Sentry token that is public on the `old-main-backup` branch, and replace it locally and in EAS.
 - Just before release: merge the privacy policy update (`brethbro-privacy` PR #1), which publishes it.
 
 ## Known broken
