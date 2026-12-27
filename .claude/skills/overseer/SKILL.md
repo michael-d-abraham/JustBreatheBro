@@ -26,6 +26,9 @@ and handoff format used below.
 
 ## Between roles
 
+- **After a sketch:** Michael brings the approved artifact from his design chat. Follow "Sketch" in
+  `DEV_SESSION.md` to decide whether the Prototyper is needed. Give the next role the link, the chosen option
+  and what to match, and tell the Developer to rebuild it with our components and tokens, not copy its code.
 - **After the Prototyper:** show Michael the screenshots and the choices to make. Ask for approval
   explicitly; silence or "looks nice" about one part is not approval of the design. Tell him how to try it
   on the simulator too, since screenshots cannot show motion. Once he decides, record it in the work file

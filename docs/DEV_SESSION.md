@@ -28,11 +28,20 @@ which role it is and sends him back to the Overseer chat.
 |---|---|
 | **Small:** clear, about three files or fewer, no change to how a critical system in `ARCHITECTURE.md` works | One chat, no roles: state the plan in a few lines, then build and check it. From an Overseer chat: Developer → Overseer review |
 | **Standard:** bug, logic change, or UI that follows an existing pattern | Overseer → Developer → Tester → Overseer review |
-| **Full:** new or redesigned UI, or a new feature | Overseer → Prototyper → **Michael approves the design** → Overseer plan → Developer → Tester → Overseer review → release |
+| **Full:** new or redesigned UI, or a new feature | Sketch (new UI) → **Michael approves the design** → Prototyper if needed → Overseer plan → Developer → Tester → Overseer review → release |
 
 Work that meets every "Small" condition is small, even a bug fix. The exception is a redesign, which always
 takes the full path. Move to a longer path if the work turns out bigger than it looked. For an unclear bug,
 have the Developer investigate without editing, then resume it with the plan.
+
+**Sketch:** new UI starts as a clickable artifact with mock data and two or three options, made with Michael in
+a separate design chat. It never touches the repo, so it can run while other work is being built.
+
+- After he approves a sketch, use the Prototyper only if motion, touch or native feel needs testing in the
+  simulator; he approves that result too. Otherwise go straight to the plan and the Developer.
+- The Developer rebuilds the design with our components and theme tokens, and never copies the artifact's web
+  code.
+- The Tester checks production code only, not sketches.
 
 ## What Michael approves
 
