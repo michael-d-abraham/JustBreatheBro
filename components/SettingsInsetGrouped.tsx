@@ -775,6 +775,7 @@ export function SettingsGroupedRow({ title, onPress, icon, value }: RowProps) {
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={value ? `${title}, ${value}` : title}
       onPress={onPress}
       style={({ pressed }) => [
         styles.row,
@@ -823,6 +824,7 @@ export function SettingsGroupedLinkRow({
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={value ? `${title}, ${value}` : title}
       onPress={onPress}
       style={({ pressed }) => [
         rowStyle,
@@ -1039,7 +1041,7 @@ const styles = StyleSheet.create({
     right: 0,
     width: 44,
     minHeight: 44,
-    opacity: 0,
+    // Draws nothing. Not `opacity: 0`: iOS drops transparent views from VoiceOver.
     zIndex: 12,
   },
   doneTextButton: {
