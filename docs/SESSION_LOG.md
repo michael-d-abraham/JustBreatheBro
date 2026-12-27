@@ -4,10 +4,7 @@ A snapshot, not a history or a task list. Replace entries as they change and kee
 Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work in git.
 
 **Updated:** 2026-12-26
-
-## Goal
-
-Get the next App Store release out.
+**Goal:** get the next App Store release out.
 
 ## State
 
@@ -18,21 +15,17 @@ Get the next App Store release out.
 
 ## Decided for this release (Michael, 2026-12-26; not built yet)
 
-- Let other music keep playing.
-- Pause the session when the app goes to the background.
+- Let other music keep playing, and keep the screen awake during a session.
+- Pause the session when the app goes to the background; keep the controls visible while paused.
 - Hide the home timer until it can end a session.
-- Keep the session controls visible while paused.
-- Keep the screen awake during a session.
 
 ## Next
 
-1. Agree the ordered release list with Michael. No code before his go-ahead.
-2. Build the decisions above and the agreed release work.
+Agree the ordered release list with Michael, then build it. No code before his go-ahead.
 
 ## Later
 
-- Storybook.
-- Dev loop phases 2–4 ([plan](https://claude.ai/artifact/XwrC7xQwsuQV9ZEDz6NjhU)).
+- Storybook, then dev loop phases 2–4 ([plan](https://claude.ai/artifact/XwrC7xQwsuQV9ZEDz6NjhU)).
 
 ## Paused
 
