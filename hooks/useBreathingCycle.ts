@@ -28,6 +28,8 @@ export function useBreathingCycle({ exercise, onPhaseChange, onCycleStart }: Use
   const [isPaused, setIsPaused] = useState(false);
   const isRunningRef = useRef(false);
   const isPausedRef = useRef(false);
+  const pausedAtRef = useRef<number | null>(null);
+  const pausedTotalMsRef = useRef(0);
   const cyclePromiseRef = useRef<Promise<void> | null>(null);
   const phaseStartTimeRef = useRef<number>(0);
   const phaseDurationRef = useRef<number>(0);
@@ -48,39 +50,25 @@ export function useBreathingCycle({ exercise, onPhaseChange, onCycleStart }: Use
     return () => clearTimeout(timer);
   }, [isRunning, isPaused, timeLeft]);
 
+  /**
+   * Milliseconds of un-paused time. It stands still from the moment of pause() to resume(), so time
+   * spent paused or suspended by iOS never counts, even if no timer ran in between.
+   */
+  const activeNow = () =>
+    (pausedAtRef.current ?? Date.now()) - pausedTotalMsRef.current;
+
+  const endPausedSpan = () => {
+    if (pausedAtRef.current === null) return;
+    pausedTotalMsRef.current += Date.now() - pausedAtRef.current;
+    pausedAtRef.current = null;
+  };
+
   const sleep = (ms: number) => {
     return new Promise<void>(resolve => {
-      let startTime = Date.now();
-      let totalElapsed = 0;
-      let wasPaused = false;
-      
+      const startedAt = activeNow();
       const checkInterval = setInterval(() => {
-        if (isPausedRef.current) {
-          // When paused, track elapsed time so far
-          if (!wasPaused) {
-            totalElapsed += Date.now() - startTime;
-            wasPaused = true;
-          }
-          // Don't resolve, just wait
-          return;
-        }
-        
-        // When not paused (or just resumed)
-        if (wasPaused) {
-          // We just resumed, restart the timer with remaining time
-          startTime = Date.now();
-          wasPaused = false;
-          const remaining = ms - totalElapsed;
-          if (remaining <= 0) {
-            clearInterval(checkInterval);
-            resolve();
-            return;
-          }
-        }
-        
-        // Check if we've completed the sleep
-        const elapsed = Date.now() - startTime;
-        if (totalElapsed + elapsed >= ms) {
+        if (isPausedRef.current) return;
+        if (activeNow() - startedAt >= ms) {
           clearInterval(checkInterval);
           resolve();
         }
@@ -165,6 +153,7 @@ export function useBreathingCycle({ exercise, onPhaseChange, onCycleStart }: Use
     
     setIsPaused(true);
     isPausedRef.current = true;
+    pausedAtRef.current = Date.now();
     setIsRunning(false);
     // Keep isRunningRef.current true so we can resume
   };
@@ -172,6 +161,7 @@ export function useBreathingCycle({ exercise, onPhaseChange, onCycleStart }: Use
   const resume = () => {
     if (!isPausedRef.current) return;
     
+    endPausedSpan();
     setIsPaused(false);
     isPausedRef.current = false;
     setIsRunning(true);
@@ -182,6 +172,7 @@ export function useBreathingCycle({ exercise, onPhaseChange, onCycleStart }: Use
   };
 
   const stop = () => {
+    endPausedSpan();
     setIsRunning(false);
     setIsPaused(false);
     isRunningRef.current = false;

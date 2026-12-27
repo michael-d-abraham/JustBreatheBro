@@ -31,12 +31,14 @@ Applies to new and changed code. Existing gaps are listed at the end; fix them o
 | Soundscape | Pauses | Pauses | Resumes if still enabled |
 | Breathing cues | No new cues | No new cues | Cues continue |
 | Global Room | Stays connected | Disconnects | Joins as a new session |
-| Session clock and haptics | No explicit handling | No explicit handling | See known gaps |
+| Session clock, ring and haptics | Keep running | Pause | Stay paused, with controls showing, until the user resumes |
 
 ## Audio
 
-- The audio mode is set once in `_layout.tsx`. It plays through the silent switch and uses `doNotMix`, so it
-  interrupts other audio. Changing it is a product decision.
+- The audio mode is set once in `_layout.tsx`. It plays through the silent switch and uses `mixWithOthers`, so
+  other apps' music keeps playing. Changing it is a product decision.
+- Nothing plays in the background, so the app does not declare the background audio mode. `app.json` turns it
+  off in the `expo-audio` plugin, which would otherwise add it back.
 - Leaving a session stops the cues; the soundscape continues on home by design.
 
 ## Haptics
@@ -86,10 +88,8 @@ do not test it like a web page. Tools are in "Driving the app" in `PROJECT_KNOWL
 
 - `BreathingSessionLayout.tsx`: the info button has no label or role, is 28 pt, and VoiceOver reads only
   "i". The settings button in `BreathingControls.tsx` has no VoiceOver label. Bottom session controls are
-  hard to see against the dark pot. `breathing.tsx` hides the controls after a few seconds even while the
-  session is paused.
+  hard to see against the dark pot.
 - The session phase text ("Inhale", "Hold") is inside the `breathing.screen-tap` Pressable, so VoiceOver
   reads only "Toggle controls" and never the phase.
 - Reduce Motion is handled only in the Global Room.
-- `breathing.tsx` records backgrounding as a session exit but does not pause the session clock or haptics.
-- Nothing keeps the screen awake during a session.
+- `breathing.tsx` still reports backgrounding as a session exit to Sentry, though the session is only paused.

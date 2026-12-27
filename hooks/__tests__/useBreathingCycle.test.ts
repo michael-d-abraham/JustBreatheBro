@@ -199,6 +199,34 @@ describe("useBreathingCycle", () => {
     });
   });
 
+  describe("app suspended while paused", () => {
+    it("does not count time away, even if iOS froze timers right after the pause", async () => {
+      const { result, unmount } = renderHook(() => useBreathingCycle({ exercise }));
+
+      act(() => {
+        result.current.start();
+      });
+      await advance(1000); // 1s into the 2s inhale
+
+      act(() => {
+        result.current.pause();
+      });
+      // The clock moves on by a minute, but no timer gets to run.
+      jest.setSystemTime(Date.now() + 60_000);
+      await advance(20);
+      act(() => {
+        result.current.resume();
+      });
+
+      await advance(900);
+      expect(result.current.phase).toBe("inhale");
+      await advance(150);
+      expect(result.current.phase).toBe("hold1");
+
+      unmount();
+    });
+  });
+
   describe("stop", () => {
     it("resets to idle and emits no further transitions", async () => {
       const onPhaseChange = jest.fn<void, [BreathingPhase, number]>();

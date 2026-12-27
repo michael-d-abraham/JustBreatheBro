@@ -43,6 +43,8 @@ export const HOME_JOIN_CIRCLE_SHADOW_OPACITY = 0.28;
 
 /** Secondary hero — technique + timer pickers (side by side; row = START width) */
 export const HOME_TECHNIQUE_PILL_WIDTH = 144;
+/** The timer is saved but cannot end a session yet. Turn on once `breathing.tsx` uses it. */
+export const HOME_TIMER_ENABLED = false;
 export const HOME_TIMER_PILL_WIDTH = 96;
 export const HOME_HERO_PICKER_GAP = 8;
 export const HOME_TECHNIQUE_DROPDOWN_WIDTH = 180;

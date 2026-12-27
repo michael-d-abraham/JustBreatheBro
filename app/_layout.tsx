@@ -93,9 +93,11 @@ function useConfigureAudioMode() {
         await setAudioModeAsync({
           allowsRecording: false,
           playsInSilentMode: true,
+          // Nothing plays in the background: our own hooks pause on leaving the app. `false` would
+          // make expo-audio restart a cue on return, even though the session is paused.
           shouldPlayInBackground: true,
           shouldRouteThroughEarpiece: false,
-          interruptionMode: "doNotMix",
+          interruptionMode: "mixWithOthers",
         });
       } catch (e) {
         if (__DEV__) {

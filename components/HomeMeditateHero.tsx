@@ -13,6 +13,7 @@ import {
   HOME_START_STACK_ABOVE_CENTER,
   HOME_TAGLINE,
   HOME_TAGLINE_OPACITY,
+  HOME_TIMER_ENABLED,
   homeNavIconPrimary,
 } from "@/components/homeNavTokens";
 import React, { useMemo, useState } from "react";
@@ -116,12 +117,14 @@ export default function HomeMeditateHero({
             onOpenChange={setTechniqueOpen}
             onSelect={onTechniqueSelect}
           />
-          <HomeTimerDropdown
-            durationMinutes={durationMinutes}
-            open={openDropdown === "timer"}
-            onOpenChange={setTimerOpen}
-            onSelect={onTimerSelect}
-          />
+          {HOME_TIMER_ENABLED ? (
+            <HomeTimerDropdown
+              durationMinutes={durationMinutes}
+              open={openDropdown === "timer"}
+              onOpenChange={setTimerOpen}
+              onSelect={onTimerSelect}
+            />
+          ) : null}
         </View>
       </View>
     </View>
