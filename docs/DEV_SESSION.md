@@ -35,7 +35,9 @@ takes the full path. Move to a longer path if the work turns out bigger than it 
 have the Developer investigate without editing, then resume it with the plan.
 
 **Sketch:** new UI starts as a clickable artifact with mock data and two or three options, made with Michael in
-a separate design chat. It never touches the repo, so it can run while other work is being built.
+a separate design chat. He starts it with `/sketch` and an idea (`.claude/skills/sketch/SKILL.md`). It never
+touches the repo, so it can run while other work is being built. When he approves, it gives him the `/overseer`
+prompt to paste.
 
 - After he approves a sketch, use the Prototyper only if motion, touch or native feel needs testing in the
   simulator; he approves that result too. Otherwise go straight to the plan and the Developer.
