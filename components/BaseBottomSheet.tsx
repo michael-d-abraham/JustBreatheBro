@@ -106,6 +106,8 @@ const BaseBottomSheet = forwardRef<BaseBottomSheetHandle, BaseBottomSheetProps>(
     return (
       <BottomSheetModal
         ref={modalRef}
+        // The library default makes the whole sheet one element, hiding its rows from VoiceOver.
+        accessible={false}
         snapPoints={snapPoints || ['80%']}
         index={0}
         enablePanDownToClose={true}

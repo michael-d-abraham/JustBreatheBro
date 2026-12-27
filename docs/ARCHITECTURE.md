@@ -57,7 +57,7 @@ later. React Compiler is on. Minimum iOS is 16.4. Local work uses Node 24 and Xc
 `router.push`, `router.replace` and `<Link`, and consider deep links (scheme `breath://`).
 
 **Not connected yet:** the home timer is saved but hidden (`HOME_TIMER_ENABLED`), because `breathing.tsx` does
-not read it. Profile, About Me,
+not read it. Profile, About Me, Reminders, Apple Health,
 Quotes and App Icon are hidden on purpose. `app/_deprecated/` is frozen; it holds the dormant custom-pattern
 builder `breathsetup.tsx` and the old exercises screen `exercises.tsx`.
 
