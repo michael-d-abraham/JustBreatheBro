@@ -183,6 +183,7 @@ real iPhone in a release build. How to operate the app: "Using the device" in `I
 ### 5d. Connection lifecycle
 
 - [ ] Airplane mode on → "Reconnecting…" + "Try now"; map empties. Off → rejoins with a fresh snapshot, **no replayed pulses**.
+- [ ] First join after 15+ idle minutes: "Waking the room up…" appears, then it connects.
 - [ ] Send app to background → return: reconnects as a new session; no stale dots.
 - [ ] Control Center / notification pull-down (`inactive`) does **not** drop the connection.
 - [ ] Back button → home; no WebSocket errors, no leftover haptics; solo breathing still starts and runs normally.

@@ -19,7 +19,9 @@ import { useTheme } from "@/components/Theme";
 import { useAppSettings } from "@/contexts/appSettingsContext";
 import { useGlobalPresence } from "@/hooks/useGlobalPresence";
 import { useGlobalPulseHaptics } from "@/hooks/useGlobalPulseHaptics";
+import { useStaysTrue } from "@/hooks/useStaysTrue";
 import { fitMapWidth } from "@/lib/globalRoomLayout";
+import { globalRoomStatusText, SLOW_CONNECT_MS } from "@/lib/globalRoomStatus";
 import { Ionicons } from "@expo/vector-icons";
 import { router, useFocusEffect, useIsFocused } from "expo-router";
 import React, { useCallback, useLayoutEffect, useState } from "react";
@@ -122,15 +124,8 @@ export default function GlobalRoomPage() {
   } = useGlobalPresence({ onPulse: playPulseHaptic, enabled: isFocused });
 
   const offline = connectionState === "reconnecting" || connectionState === "disconnected";
-  const statusText = isConnected
-    ? participantCount <= 1
-      ? "Just you here for now"
-      : `${participantCount} people here`
-    : connectionState === "reconnecting"
-      ? "Reconnecting…"
-      : connectionState === "disconnected"
-        ? "Offline"
-        : "Connecting…";
+  const isSlow = useStaysTrue(connectionState === "connecting", SLOW_CONNECT_MS);
+  const statusText = globalRoomStatusText(connectionState, participantCount, isSlow);
 
   const onMapAreaLayout = (e: LayoutChangeEvent) => {
     const { width, height } = e.nativeEvent.layout;

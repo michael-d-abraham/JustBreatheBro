@@ -514,7 +514,8 @@ describe("useGlobalPresence", () => {
         act(() => {
           latestSocket().simulateServerClose();
         });
-        await advance(60_000);
+        // Past the longest wait here (16 s), but within the new attempt's time limit.
+        await advance(18_000);
       }
       expect(MockWebSocket.instances).toHaveLength(5);
       expect(MockWebSocket.instances.filter((s) => s.readyState !== MockWebSocket.CLOSED)).toHaveLength(1);

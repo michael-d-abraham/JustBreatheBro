@@ -3,6 +3,7 @@
  * `useGlobalBreathingRoom` hook, unchanged in behaviour:
  *
  *  - exponential backoff with jitter (first retry 2 s so Render cold starts do not look like failures)
+ *  - an attempt that never answers is abandoned after `CONNECT_TIMEOUT_MS` and retried
  *  - stale-socket guard: events from a superseded socket are ignored
  *  - `start()` / `stop()` are idempotent and safe to call repeatedly (start/pause/stop invariant)
  *  - `stop()` closes the socket and cancels any pending retry: no leaked timers or sockets
@@ -20,6 +21,8 @@ export type SocketConnectionState =
 export const INITIAL_CONNECT_BACKOFF_MS = 2000;
 export const MAX_RECONNECT_BACKOFF_MS = 45_000;
 export const BACKOFF_JITTER_MS = 500;
+/** An idle Render server takes about 13 s to answer, so allow well over that before giving up. */
+export const CONNECT_TIMEOUT_MS = 30_000;
 
 /** Highest exponent worth computing: 2000 * 2^5 already exceeds the 45 s cap. */
 const MAX_BACKOFF_EXPONENT = 6;
@@ -41,6 +44,7 @@ export class ReconnectingSocket {
 
   private socket: WebSocket | null = null;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
+  private connectTimer: ReturnType<typeof setTimeout> | null = null;
   private attempt = 0;
   private running = false;
   private state: SocketConnectionState = "idle";
@@ -105,7 +109,15 @@ export class ReconnectingSocket {
     }
   }
 
+  private clearConnectTimer(): void {
+    if (this.connectTimer) {
+      clearTimeout(this.connectTimer);
+      this.connectTimer = null;
+    }
+  }
+
   private closeSocket(): void {
+    this.clearConnectTimer();
     const s = this.socket;
     this.socket = null;
     if (!s) return;
@@ -146,9 +158,16 @@ export class ReconnectingSocket {
       return;
     }
     this.socket = s;
+    this.connectTimer = setTimeout(() => {
+      this.connectTimer = null;
+      if (this.socket !== s) return;
+      this.closeSocket();
+      this.scheduleReconnect();
+    }, CONNECT_TIMEOUT_MS);
 
     s.onopen = () => {
       if (!this.running || this.socket !== s) return;
+      this.clearConnectTimer();
       this.attempt = 0;
       this.setState("connected");
       this.onOpen?.();
@@ -164,6 +183,7 @@ export class ReconnectingSocket {
 
     s.onclose = () => {
       if (this.socket !== s) return;
+      this.clearConnectTimer();
       this.socket = null;
       if (!this.running) {
         this.setState("disconnected");
