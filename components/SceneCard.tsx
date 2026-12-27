@@ -185,6 +185,7 @@ export function EnvironmentImageCard({
     <Pressable
       testID={testID}
       accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityRole="button"
       accessibilityState={{ selected }}
       onPress={onPress}
       style={({ pressed }) => [

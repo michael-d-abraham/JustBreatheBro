@@ -86,10 +86,6 @@ do not test it like a web page. Tools are in "Driving the app" in `PROJECT_KNOWL
 
 ## Known gaps
 
-- `BreathingSessionLayout.tsx`: the info button has no label or role, is 28 pt, and VoiceOver reads only
-  "i". The settings button in `BreathingControls.tsx` has no VoiceOver label. Bottom session controls are
-  hard to see against the dark pot.
-- The session phase text ("Inhale", "Hold") is inside the `breathing.screen-tap` Pressable, so VoiceOver
-  reads only "Toggle controls" and never the phase.
+- Bottom session controls are hard to see against the dark pot.
 - Reduce Motion is handled only in the Global Room.
 - `breathing.tsx` still reports backgrounding as a session exit to Sentry, though the session is only paused.

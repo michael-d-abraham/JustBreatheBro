@@ -1,3 +1,4 @@
+import { breathingPhaseLabel } from "@/lib/breathingPhaseLabel";
 import BreathingPhaseDots from "@/components/BreathingPhaseDots";
 import { useBreathingAnimationTokens, useWallpaperForeground } from "@/components/Theme";
 import { BreathingPhase } from "@/hooks/useBreathingCycle";
@@ -97,10 +98,7 @@ export default function BreathingRing({
           letterSpacing: 2,
           textTransform: 'uppercase'
         }}>
-          {phase === 'inhale' ? 'Inhale' : 
-           phase === 'hold1' ? 'Hold' : 
-           phase === 'exhale' ? 'Exhale' : 
-           phase === 'hold2' ? 'Hold' : ''}
+          {breathingPhaseLabel(phase)}
         </Text>
       </View>
       

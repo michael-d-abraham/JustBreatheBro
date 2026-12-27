@@ -4,6 +4,7 @@ import ExerciseDetailSheet, { ExerciseDetailSheetHandle } from '@/components/Exe
 import SettingsSheet, { SettingsSheetHandle } from '@/components/SettingsSheet';
 import { useWallpaperForeground } from "@/components/Theme";
 import { BreathingPhase } from "@/hooks/useBreathingCycle";
+import { sessionStatusLabel } from "@/lib/breathingPhaseLabel";
 import { Exercise } from "@/lib/storage";
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { BlurView } from 'expo-blur';
@@ -75,7 +76,9 @@ export default function BreathingSessionLayout({
           {/* Ring stays at visual center — not in flex flow with header/controls/dots. */}
           <Pressable
             testID="breathing.screen-tap"
-            accessibilityLabel="Toggle controls"
+            accessibilityRole="button"
+            accessibilityLabel={sessionStatusLabel(phase, isPaused)}
+            accessibilityHint={isPaused ? undefined : "Shows or hides the controls"}
             onPress={onScreenTap}
             style={[
               StyleSheet.absoluteFill,
@@ -116,14 +119,22 @@ export default function BreathingSessionLayout({
             {/* Back Arrow */}
             <Pressable
               testID="breathing.back-button"
+              accessibilityRole="button"
               accessibilityLabel="Exit session"
+              hitSlop={10}
               onPress={onStopAndExit}
             >
               <Text style={{ color: wallpaperFg, fontSize: 28 }}>←</Text>
             </Pressable>
             
             {/* Info Icon */}
-            <Pressable onPress={onInfoPress} style={{ 
+            <Pressable
+              testID="breathing.info-button"
+              accessibilityRole="button"
+              accessibilityLabel="About this technique"
+              hitSlop={8}
+              onPress={onInfoPress}
+              style={{
               width: 28,
               height: 28,
               borderRadius: 14,

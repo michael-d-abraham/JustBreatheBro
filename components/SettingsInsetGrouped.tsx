@@ -247,7 +247,13 @@ function BackButton({
   color: ColorValue;
 }) {
   return (
-    <Pressable onPress={onPress} hitSlop={8} style={styles.backButton}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Back to ${label}`}
+      onPress={onPress}
+      hitSlop={8}
+      style={styles.backButton}
+    >
       <Ionicons name="chevron-back" size={20} color={color as string} />
       <Text style={[styles.backText, { color }]}>{label}</Text>
     </Pressable>
@@ -768,6 +774,7 @@ export function SettingsGroupedRow({ title, onPress, icon, value }: RowProps) {
 
   return (
     <Pressable
+      accessibilityRole="button"
       onPress={onPress}
       style={({ pressed }) => [
         styles.row,
@@ -815,6 +822,7 @@ export function SettingsGroupedLinkRow({
 
   return (
     <Pressable
+      accessibilityRole="button"
       onPress={onPress}
       style={({ pressed }) => [
         rowStyle,
@@ -874,6 +882,7 @@ export function SettingsGroupedToggleRow({
         {title}
       </Text>
       <Switch
+        accessibilityLabel={title}
         value={value}
         onValueChange={onValueChange}
       />
@@ -892,6 +901,8 @@ export function SettingsGroupedCheckRow({
 
   return (
     <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
       onPress={onPress}
       style={({ pressed }) => [
         styles.plainRow,

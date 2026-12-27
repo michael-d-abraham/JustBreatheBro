@@ -42,6 +42,9 @@ export default function BreathingControls({
     ]}>
       {/* Settings Button - Left */}
       <Pressable
+        testID="breathing.settings-button"
+        accessibilityRole="button"
+        accessibilityLabel="Session settings"
         onPress={onSettingsPress}
         style={{
           width: 80,
@@ -60,6 +63,7 @@ export default function BreathingControls({
       {/* Play/Pause Button - Middle */}
       <Pressable
         testID="breathing.pause-button"
+        accessibilityRole="button"
         accessibilityLabel={isRunning ? "Pause" : "Resume"}
         onPress={onPlayPause}
         style={{
@@ -87,6 +91,7 @@ export default function BreathingControls({
       {/* Stop Button - Right */}
       <Pressable
         testID="breathing.stop-button"
+        accessibilityRole="button"
         accessibilityLabel="Stop"
         onPress={onStopPress}
         style={{
