@@ -3,7 +3,11 @@
 A snapshot, not a history or a task list. Replace entries as they change and keep it under 40 lines.
 Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work in git.
 
-**Updated:** 2026-12-23
+**Updated:** 2026-12-26
+
+## Goal
+
+Get the next App Store release out.
 
 ## State
 
@@ -11,13 +15,23 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
   settings, and phase dots. Stack and commands live in `ARCHITECTURE.md`.
 - Agents run in Claude Code from `~/Dev/JustBreatheBro/`; simulator taps via `.mcp.json` servers.
 
+## Decided for this release (Michael, 2026-12-26; not built yet)
+
+- Let other music keep playing.
+- Pause the session when the app goes to the background.
+- Hide the home timer until it can end a session.
+- Keep the session controls visible while paused.
+- Keep the screen awake during a session.
+
 ## Next
 
-1. Prove `xcode` MCP taps on session controls; record results in `PROJECT_KNOWLEDGE.md`.
-2. Add Storybook.
-3. Dev loop phases 2–4 ([plan](https://claude.ai/artifact/XwrC7xQwsuQV9ZEDz6NjhU)).
-4. Plan a release later.
-5. Later: session screen VoiceOver, contrast, and pause-hide issues in `IOS_STANDARDS.md`.
+1. Agree the ordered release list with Michael. No code before his go-ahead.
+2. Build the decisions above and the agreed release work.
+
+## Later
+
+- Storybook.
+- Dev loop phases 2–4 ([plan](https://claude.ai/artifact/XwrC7xQwsuQV9ZEDz6NjhU)).
 
 ## Paused
 
@@ -26,13 +40,8 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 
 ## Waiting on Michael
 
-- Merge backend PR #2 (CI; redeploys production), then require its `test` check on `main`.
-- Should the home timer end a session, or be hidden until it does?
-- Should a session pause when the app goes to the background?
-- `interruptionMode: "doNotMix"` stops other audio, but `project.md` says "Does not stop your music!"
-- The Terms of Service link in `SupportSheet.tsx` opens a YouTube video.
-- Maestro cannot cover pause, resume or exit: the controls hide before its taps land. Add a test-only way to
-  keep them visible, or stop hiding them while paused (a known gap in `IOS_STANDARDS.md`)?
+- Go-ahead on the release list.
+- The Terms of Service link in `SupportSheet.tsx` opens a YouTube video. It needs a real page.
 
 ## Known broken
 
