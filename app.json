@@ -2,7 +2,13 @@
   "expo": {
     "name": "JustBreatheBro",
     "slug": "JustBreatheBro",
-    "version": "3.0.0",
+    "version": "3.1.0",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/2051397d-74a1-4e17-9e93-3332d37a91d1"
+    },
     "orientation": "portrait",
     "icon": "./assets/icons/AppIcon.png",
     "scheme": "breath",

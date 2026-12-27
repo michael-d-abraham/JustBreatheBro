@@ -28,6 +28,7 @@ Add one line per decision: date, choice, reason. Do not reopen one without new i
 | 2026-12 | Other apps' music keeps playing; no background audio mode | "Does not stop your music!" is the product promise, and nothing plays in the background |
 | 2026-12 | A session pauses in the background and stays paused on return; controls stay visible while paused | The user chooses when to continue |
 | 2026-12 | Home timer hidden until it can end a session | It did nothing |
+| 2026-12 | EAS Update with the fingerprint runtime policy | Small fixes without App Review, and an update can never reach a build with different native code |
 
 ## Released versions
 

@@ -13,15 +13,13 @@ Tasks belong in GitHub, lasting facts in `PROJECT_KNOWLEDGE.md`, and past work i
 - Agents run in Claude Code from `~/Dev/JustBreatheBro/Breath`, started with `claude-personal`; otherwise
   `.mcp.json` is not loaded. Simulator taps use its servers.
 
-## Decided for this release (Michael, 2026-12-26; not built yet)
+## When getting ready to release 3.1.0 (still in development)
 
-- Let other music keep playing, and keep the screen awake during a session.
-- Pause the session when the app goes to the background; keep the controls visible while paused.
-- Hide the home timer until it can end a session.
-
-## Next
-
-Agree the ordered release list with Michael, then build it. No code before his go-ahead.
+1. Michael: check the App Store privacy answers against the new policy, since the Global Room uses country.
+2. Michael: set up free Namecheap forwarding for `hello@breathbro.app`, then confirm a test email arrives.
+3. Production build on Expo 58, the first one, then TestFlight (Michael approves both).
+4. Tier C on a real iPhone, plus: screen stays awake, music mixes, spoken phases, a feedback email, one EAS Update.
+5. "Release verification" in `IOS_STANDARDS.md`. The minimum iOS rises from 15.1 to 16.4.
 
 ## Later
 
@@ -34,8 +32,8 @@ Agree the ordered release list with Michael, then build it. No code before his g
 
 ## Waiting on Michael
 
-- Go-ahead on the release list.
-- The Terms of Service link in `SupportSheet.tsx` opens a YouTube video. It needs a real page.
+- Revoke the Sentry token that is public on the `old-main-backup` branch, and replace it locally and in EAS.
+- Merge the backend smoke script (backend PR #4) and the privacy policy update (`brethbro-privacy` PR #1).
 
 ## Known broken
 
